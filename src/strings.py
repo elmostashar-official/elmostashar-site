@@ -2,7 +2,7 @@
 YEAR=2026
 BRAND={'ar':'المستشار - منصة معرفة مبسطة: شرح مواد، كورسات، كتب صوتية وملازم. نبدأ بمواد كلية الحقوق. إعداد: أحمد سامي',
 'en':'Al-Mostashar - a simple knowledge platform: course explanations, courses, audiobooks and study notes. We start with Faculty of Law subjects. By Ahmed Sami'}
-T={'ar':dict(name='المستشار',home='الرئيسية',blog='المدونة',about='من نحن',contact='التواصل معنا',years='الفرق',apps='متجر التطبيقات',ext='متجر الإضافات',lib='المكتبة',search='بحث',ph='ابحث في المستشار',ph2='ابحث عن باب أو مادة أو ملزمة',
+T={'ar':dict(sectionslabel='الأقسام',verlabel='الإصدارات',addlabel='الإضافات',toolslabel='الأدوات',artlabel='مقالات',dlofficial='تحميل من المصدر الرسمي',notes_link='ملاحظات الإصدار',official_label='روابط رسمية',latest_tag='أحدث إصدار مستقر',vsrc='الإصدارات بتتحدّث من المصادر الرسمية.',secsoon='هنضيف هنا قريبًا.',tech='تقنيات مساعدة',name='المستشار',home='الرئيسية',blog='المدونة',about='من نحن',contact='التواصل معنا',years='الفرق',apps='متجر التطبيقات',ext='متجر الإضافات',lib='المكتبة',search='بحث',ph='ابحث في المستشار',ph2='ابحث عن باب أو مادة أو ملزمة',
  rights=f'جميع الحقوق محفوظة © المستشار {YEAR}',follow='تابعنا',lang='English',soon='قريبًا',videos='فيديوهات',notes='ملازم',pods='بودكاست',pick='اختار فرقتك',latest='آخر الفيديوهات',podsec='بودكاست القضاء الإداري',allv='كل الفيديوهات ←',allp='كل الحلقات ←',
  video='فيديو',podcast='بودكاست',share='شارك:',wa='واتساب',tg='تليجرام',copy='نسخ الرابط',copied='اتنسخ',like='إعجاب',dl='تحميل الحلقة',by='بقلم',author='أحمد سامي',
  slogan='استشاراتك في المعرفة',tagline='كل ما يتعلق بالمعرفة هتلاقيه هنا: شرح مواد، كورسات، كتب صوتية وملازم.',tag2='نبدأ بمواد كلية الحقوق. إعداد: أحمد سامي',
@@ -18,7 +18,7 @@ T={'ar':dict(name='المستشار',home='الرئيسية',blog='المدون�
  notfound='الصفحة مش موجودة',back='الرجوع للرئيسية',
  cwords='تابع المستشار وتواصل معانا على المنصات دي. أسرع رد بيكون على تليجرام.',
  ytnote='تقدر تتابع باقي السلسلة على قناة المستشار.',ytlink='قناة المستشار',home_stores='قريبًا'),
-'en':dict(name='Al-Mostashar',home='Home',blog='Blog',about='About us',contact='Contact us',years='Years',apps='Apps store',ext='Extensions store',lib='Library',search='Search',ph='Search Al-Mostashar',ph2='Search for a chapter, subject or note',
+'en':dict(sectionslabel='Sections',verlabel='Versions',addlabel='Add-ons',toolslabel='Tools',artlabel='Articles',dlofficial='Download from the official source',notes_link='Release notes',official_label='Official links',latest_tag='Latest stable',vsrc='Versions follow the official sources.',secsoon='Coming soon.',tech='Accessibility',name='Al-Mostashar',home='Home',blog='Blog',about='About us',contact='Contact us',years='Years',apps='Apps store',ext='Extensions store',lib='Library',search='Search',ph='Search Al-Mostashar',ph2='Search for a chapter, subject or note',
  rights=f'All rights reserved © Al-Mostashar {YEAR}',follow='Follow us',lang='العربية',soon='Coming soon',videos='Videos',notes='Study notes',pods='Podcasts',pick='Choose your year',latest='Latest videos',podsec='Administrative Judiciary podcast',allv='All videos →',allp='All episodes →',
  video='Video',podcast='Podcast',share='Share:',wa='WhatsApp',tg='Telegram',copy='Copy link',copied='Copied',like='Like',dl='Download episode',by='By',author='Ahmed Sami',
  slogan='Your consultations in knowledge',tagline='Everything about knowledge, in one place: course explanations, courses, audiobooks and study notes.',tag2='We start with Faculty of Law subjects. By Ahmed Sami',

@@ -1,12 +1,118 @@
-{"hosting":{"public":"public","ignore":["firebase.json","**/.*"],"cleanUrls":true,"trailingSlash":false,
-"redirects":[
-{"source":"/","destination":"/ar","type":302},
-{"source":"/home","destination":"/ar","type":301},
-{"source":"/blog","destination":"/ar/blog","type":301},
-{"source":"/about","destination":"/ar/about","type":301},
-{"source":"/contact","destination":"/ar/contact","type":301},
-{"source":"/library","destination":"/ar/library","type":301},
-{"source":"/apps","destination":"/ar/apps","type":301},
-{"source":"/extensions","destination":"/ar/extensions","type":301},
-{"source":"/search","destination":"/ar/search","type":301},
-{"source":"/en/home","destination":"/en","type":301}]}}
+{
+ "hosting": {
+  "public": "public",
+  "ignore": [
+   "firebase.json",
+   "**/.*"
+  ],
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+   {
+    "source": "/",
+    "destination": "/ar",
+    "type": 302
+   },
+   {
+    "source": "/home",
+    "destination": "/ar",
+    "type": 301
+   },
+   {
+    "source": "/blog",
+    "destination": "/ar/blog",
+    "type": 301
+   },
+   {
+    "source": "/about",
+    "destination": "/ar/about",
+    "type": 301
+   },
+   {
+    "source": "/contact",
+    "destination": "/ar/contact",
+    "type": 301
+   },
+   {
+    "source": "/library",
+    "destination": "/ar/library",
+    "type": 301
+   },
+   {
+    "source": "/apps",
+    "destination": "/ar/store/apps",
+    "type": 301
+   },
+   {
+    "source": "/extensions",
+    "destination": "/ar/store/extensions",
+    "type": 301
+   },
+   {
+    "source": "/search",
+    "destination": "/ar/search",
+    "type": 301
+   },
+   {
+    "source": "/en/home",
+    "destination": "/en",
+    "type": 301
+   },
+   {
+    "source": "/store/apps",
+    "destination": "/ar/store/apps",
+    "type": 302
+   },
+   {
+    "source": "/store/extensions",
+    "destination": "/ar/store/extensions",
+    "type": 302
+   },
+   {
+    "source": "/en/apps",
+    "destination": "/en/store/apps",
+    "type": 301
+   },
+   {
+    "source": "/en/extensions",
+    "destination": "/en/store/extensions",
+    "type": 301
+   },
+   {
+    "source": "/nvda",
+    "destination": "/ar/nvda",
+    "type": 302
+   },
+   {
+    "source": "/jieshuo",
+    "destination": "/ar/jieshuo",
+    "type": 302
+   },
+   {
+    "source": "/books",
+    "destination": "/ar/books",
+    "type": 302
+   },
+   {
+    "source": "/android",
+    "destination": "/ar/android",
+    "type": 302
+   },
+   {
+    "source": "/windows",
+    "destination": "/ar/windows",
+    "type": 302
+   },
+   {
+    "source": "/devices",
+    "destination": "/ar/devices",
+    "type": 302
+   },
+   {
+    "source": "/sections",
+    "destination": "/ar/sections",
+    "type": 302
+   }
+  ]
+ }
+}
