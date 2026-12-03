@@ -50,3 +50,15 @@ footer p{max-width:720px;margin:.8rem auto 0;font-size:.88rem;color:var(--mut)}.
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){:root{--glass:rgba(255,255,255,.92);--glass2:#fff}[data-theme=dark]{--glass:#162626;--glass2:#1c3231}}
 @media(max-width:700px){.top{position:static}.hero{padding:2.2rem 1rem}.sbox input{min-width:0;flex:1}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}}
+
+/* header layout: row 1 = logo, search, controls (fixed at the far end); row 2 = nav tabs */
+.top{display:block;padding:.6rem 1rem .5rem}
+.top .bar{display:flex;align-items:center;gap:1rem}
+.top .bar .sbox{flex:1;max-width:520px;margin-inline:auto}.top .bar .sbox input{flex:1;min-width:0}
+.top .ctrl{display:flex;align-items:center;gap:.5rem;flex:none;margin-inline-start:auto}
+.top .ctrl .theme,.top .ctrl .langs summary{height:2.4rem;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}
+.top .ctrl .theme{width:2.4rem;padding:0}
+.top nav.main{display:flex;flex-wrap:nowrap;gap:.25rem;margin-top:.5rem;padding-top:.5rem;border-top:1px solid var(--line);overflow-x:auto;scrollbar-width:none;justify-content:flex-start}
+.top nav.main::-webkit-scrollbar{display:none}
+.top nav.main a{white-space:nowrap;flex:none;padding:.35rem .8rem}
+@media(max-width:700px){.top .bar{flex-wrap:wrap}.top .bar .sbox{order:3;flex-basis:100%;max-width:none}.top .ctrl{margin-inline-start:auto}}
