@@ -19,7 +19,8 @@ from articles10 import A10
 from articles11 import A11
 from articles12 import A12
 from articles13 import A13
-ARTICLES=A1+A2+A3+A4+A5+A6+A7+A8+A9+A10+A11+A12+A13
+from articles14 import A14
+ARTICLES=A1+A2+A3+A4+A5+A6+A7+A8+A9+A10+A11+A12+A13+A14
 # interleave for variety: newest-added first is decided by sequence number
 for _n,_a in enumerate(ARTICLES): _a['seq']=_n; _a['date']='2026-12-03'
 CATS={'law':('القانون','شروحات وملخصات من مواد كلية الحقوق'),'study':('المذاكرة والتعلم','طرق مذاكرة وخطط مراجعة'),'nvda':('NVDA','قارئ الشاشة على ويندوز'),'jieshuo':('جي شو','قارئ الشاشة على أندرويد'),'android':('أندرويد','إعدادات ونصايح للموبايل'),'windows':('ويندوز','اختصارات وصيانة ونصايح'),'books':('الكتب','ملخصات ومراجعات'),'devices':('الأجهزة','مميزات وعيوب واختيار'),}
