@@ -116,7 +116,7 @@
   ],
   "headers": [
    {
-    "source": "**/*.@(css|js)",
+    "source": "**/*.@(css|js|html|json)",
     "headers": [
      {
       "key": "Cache-Control",
