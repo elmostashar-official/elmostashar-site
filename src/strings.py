@@ -34,3 +34,26 @@ T={'ar':dict(sectionslabel='الأقسام',verlabel='الإصدارات',addlab
  notfound='Page not found',back='Back to home',
  cwords='Follow Al-Mostashar and reach us on these platforms. Telegram is the fastest way to get a reply.',
  ytnote='You can follow the rest of the series on the Al-Mostashar channel.',ytlink='Al-Mostashar channel',home_stores='Soon')}
+
+# ---- all languages: English base + per-language overrides from src/lang/ ----
+import importlib,os,sys
+sys.path.insert(0,os.path.dirname(__file__))
+from lang import KEYS,LANGS
+class FB(dict):
+    """dict that falls back to English for a missing language key."""
+    def __missing__(self,k): return self['en']
+_ar=T['ar']; _en=T['en']
+T={'ar':_ar,'en':_en}
+for _c in LANGS:
+    if _c in ('ar','en'): continue
+    _v=dict(zip(KEYS,importlib.import_module('lang.'+_c).V))
+    _t=dict(_en)
+    _t.update({k:v for k,v in _v.items()})
+    _t['name']='المستشار' if _c=='fa' else 'Al-Mostashar'
+    _t['yrs']={1:_v['y1'],2:_v['y2'],3:_v['y3'],4:_v['y4']}
+    _t['aboutt']=_v['about']; _t['contactt']=_v['contact']; _t['blogt']=_v['blog']; _t['posts_label']=_v['artlabel']
+    _t['series']=_v['admjud']+' - '+_v['y3']; _t['podsec']=_v['podcast']+': '+_v['admjud']
+    _t['stores']={'apps':(_v['apps'],''),'extensions':(_v['ext'],''),'library':(_v['lib'],'')}
+    _t['home_stores']=_v['soon']
+    T[_c]=_t
+BRAND=FB(BRAND)

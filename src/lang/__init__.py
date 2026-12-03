@@ -1,0 +1,6 @@
+"""UI translations. Each language lists the same keys in the same order (see KEYS).
+Anything missing falls back to English. Content titles for languages other than ar/en
+fall back to English until translated (see content.py)."""
+KEYS=['home','blog','about','contact','years','apps','ext','lib','search','ph','ph2','rights','soon','videos','notes','pods','pick','latest','allv','allp','video','podcast','share','copy','copied','like','dl','by','slogan','tagline','tag2','y1','y2','y3','y4','vsoon','nsoon','psoon','dur','content','results','typeq','section','authorlabel','sectionslabel','tech','secsoon','verlabel','addlabel','toolslabel','artlabel','dlofficial','notes_link','official_label','latest_tag','back','notfound','admjud']
+# code: (native name, direction, og locale)
+LANGS={'ar':('العربية','rtl','ar_AR'),'en':('English','ltr','en_US'),'fr':('Français','ltr','fr_FR'),'it':('Italiano','ltr','it_IT'),'de':('Deutsch','ltr','de_DE'),'es':('Español','ltr','es_ES'),'fa':('فارسی','rtl','fa_IR'),'sw':('Kiswahili','ltr','sw_KE'),'hi':('हिन्दी','ltr','hi_IN'),'zh':('中文','ltr','zh_CN'),'ko':('한국어','ltr','ko_KR'),'uk':('Українська','ltr','uk_UA'),'ru':('Русский','ltr','ru_RU'),'ja':('日本語','ltr','ja_JP')}

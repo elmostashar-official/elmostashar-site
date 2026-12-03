@@ -18,3 +18,12 @@ URLs: `/ar/...` Arabic, `/en/...` English (`/ar/blog`, `/en/library`, `/ar/video
 
 ## Later phase
 Global counters, age ratings and hosted downloads for the stores need a backend (Firestore or Supabase) and file storage.
+
+## Languages
+14 languages: ar, en, fr, it, de, es, fa, sw, hi, zh, ko, uk, ru, ja. Each has the same URL tree (`/fr/blog`, `/ja/nvda`...). UI texts live in `src/lang/<code>.py` (same key order as `src/lang/__init__.py` KEYS); missing keys fall back to English. Video, episode and blog titles are translated for ar/en only so far.
+
+## Sections
+Add or edit sections (NVDA, Jieshuo, books, android, windows, devices) in `SECTIONS` inside `src/content.py`.
+
+## Theme
+Light/dark toggle in the header, saved per device in localStorage.

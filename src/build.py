@@ -4,11 +4,21 @@ import sys; sys.path.insert(0,os.path.dirname(__file__))
 from strings import *
 from icons import *
 from content import *
+from lang import LANGS
+POSTS=[FB(p) for p in POSTS]
+eps=[FB(e) for e in eps]
+for _s in SECTIONS.values():
+    _s['name']=FB(_s['name']); _s['intro']=FB(_s['intro'])
+SOC=[(k,FB(n),u) for k,n,u in SOC]
+RTL=lambda L: LANGS[L][1]=='rtl'
+ARW=lambda L: '←' if RTL(L) else '→'
 BASE='https://elmostashar.web.app'
 OUT='public'
 shutil.rmtree(OUT,ignore_errors=True); os.makedirs(OUT)
 E=html.escape
 shutil.copy('src/static/style.css',OUT); shutil.copy('src/static/app.js',OUT)
+import hashlib
+VER=hashlib.md5(open('src/static/style.css','rb').read()+open('src/static/app.js','rb').read()).hexdigest()[:8]
 PREFIX=os.environ.get('SITE_PREFIX','')
 def route(name):
     stem=name[:-5]
@@ -27,21 +37,21 @@ def write(L,name,content):
 def page(L,name,title,body,desc=None):
     t=T[L]; d=desc or BRAND[L]
     nav=''.join(f'<a href="{fn(h,L)}">{x}</a>' for h,x in [('index.html',t['home']),('blog.html',t['blog']),('about.html',t['about']),('contact.html',t['contact']),('year-3.html',t['years']),('sections.html',t['sectionslabel']),('apps.html',t['apps']),('extensions.html',t['ext']),('library.html',t['lib'])])
-    other='en' if L=='ar' else 'ar'
-    sw=f'<a class="lang" href="{fn(name,other)}" hreflang="{other}">{t["lang"]}</a>'
+    sw='<details class="langs"><summary aria-label="Language">🌐 '+LANGS[L][0]+'</summary><div>'+''.join(f'<a href="{fn(name,c)}" hreflang="{c}" lang="{c}">{v[0]}</a>' for c,v in LANGS.items())+'</div></details><button type="button" class="theme" id="theme" aria-label="Light / Dark">◐</button>'
     soc=''.join(f'<a href="{u}" rel="noopener" target="_blank" aria-label="{n[L]}" title="{n[L]}">{svg(k)}</a>' for k,n,u in SOC)
-    dr='rtl' if L=='ar' else 'ltr'
+    dr=LANGS[L][1]
+    alts=''.join(f'<link rel="alternate" hreflang="{c}" href="{BASE}{fn(name,c)}">' for c in LANGS)
     h=f'''<!doctype html>
 <html lang="{L}" dir="{dr}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{E(title)} | {t['name']}</title><meta name="description" content="{E(d)}">
-<meta property="og:title" content="{E(title)} | {t['name']}"><meta property="og:description" content="{E(d)}"><meta property="og:locale" content="{'ar_AR' if L=='ar' else 'en_US'}"><meta property="og:type" content="website">
-<link rel="alternate" hreflang="ar" href="{BASE}{fn(name,'ar')}"><link rel="alternate" hreflang="en" href="{BASE}{fn(name,'en')}">
-<link rel="icon" href="{PREFIX}/icon.svg"><link rel="stylesheet" href="{PREFIX}/style.css"></head><body>
-<header class="top"><a class="logo" href="{fn('index.html',L)}"><span class="mark">{'م' if L=='ar' else 'M'}</span><span>{t['name']}</span></a><nav>{nav}</nav>
+<meta property="og:title" content="{E(title)} | {t['name']}"><meta property="og:description" content="{E(d)}"><meta property="og:locale" content="{LANGS[L][2]}"><meta property="og:type" content="website">
+{alts}
+<script>try{{var th=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=th}}catch(e){{}}</script><link rel="icon" href="{PREFIX}/icon.svg"><link rel="stylesheet" href="{PREFIX}/style.css?v={VER}"></head><body>
+<header class="top"><a class="logo" href="{fn('index.html',L)}"><span class="mark">{'م' if L in ('ar','fa') else 'M'}</span><span>{t['name']}</span></a><nav>{nav}</nav>
 <form class="sbox" action="{fn('search.html',L)}" method="get"><input type="search" name="q" placeholder="{t['ph']}" aria-label="{t['search']}"><button>{t['search']}</button></form>{sw}</header>
 <main>{body}</main>
 <footer><div class="soc">{soc}</div><p class="rights">{t['rights']}</p><p>{E(BRAND[L])}</p></footer>
-<script>window.MS={{copied:"{t['copied']}",lang:"{L}"}}</script><script src="{PREFIX}/app.js"></script></body></html>'''
+<script>window.MS={{copied:"{t['copied']}",lang:"{L}"}}</script><script src="{PREFIX}/app.js?v={VER}"></script></body></html>'''
     write(L,name,h)
 def share(L,name,title):
     t=T[L]; u=BASE+fn(name,L); tt=up.quote(title+' - '+t['name']); l=up.quote(u)
@@ -51,8 +61,8 @@ def card(L,href,title,sub,thumb=None):
     return f'<a class="card" href="{fn(href,L)}">{im}<h3>{E(title)}</h3><p>{E(sub)}</p></a>'
 def th(v): return f'https://i.ytimg.com/vi/{v}/hqdefault.jpg'
 def vembed(v,t): return f'<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/{v}" title="{E(t)}" loading="lazy" allowfullscreen></iframe></div>'
-S={'ar':[],'en':[]}
-for L in ('ar','en'):
+S={c:[] for c in LANGS}
+for L in LANGS:
     t=T[L]; i18=0 if L=='ar' else 1
     vt=lambda x: x[1] if L=='ar' else x[2]
     et=lambda e: e[L]
@@ -111,8 +121,8 @@ for L in ('ar','en'):
     hub=''.join(card(L,k+'.html',v['name'][L],v['intro'][L]) for k,v in SECTIONS.items())
     page(L,'sections.html',t['sectionslabel'],f'<h1>{t["sectionslabel"]}</h1><div class="grid">{hub}</div>'); S[L].append(dict(t=t['sectionslabel'],u=fn('sections.html',L),k=t['section'],y=''))
     # about
-    ab={'ar':['المستشار منصة معرفة عامة ومبسطة: كل ما يتعلق بالمعرفة هتلاقيه هنا. بنشرح المواد باب بباب بلغة سهلة، ومعاها ملازم وكورسات وكتب صوتية.','نبدأ بمواد كلية الحقوق كأول محتوى، وأول مادة هي القضاء الإداري للفرقة التالتة بالفيديو والبودكاست. وبعدها مجالات تانية.','الهدف إن المذاكرة تبقى أبسط وأوضح، وإن كل حاجة تلاقيها في مكان واحد ومجانًا.','إعداد: أحمد سامي.'],
-        'en':['Al-Mostashar is a general, simple knowledge platform: everything about knowledge is here. We explain subjects chapter by chapter in plain language, with study notes, courses and audiobooks.','We start with Faculty of Law subjects as the first content. The first subject is Administrative Judiciary for the third year, as video and podcast. More fields follow.','The goal is to make studying simpler and clearer, with everything in one place and free.','By Ahmed Sami.']}[L]
+    ab=FB({'ar':['المستشار منصة معرفة عامة ومبسطة: كل ما يتعلق بالمعرفة هتلاقيه هنا. بنشرح المواد باب بباب بلغة سهلة، ومعاها ملازم وكورسات وكتب صوتية.','نبدأ بمواد كلية الحقوق كأول محتوى، وأول مادة هي القضاء الإداري للفرقة التالتة بالفيديو والبودكاست. وبعدها مجالات تانية.','الهدف إن المذاكرة تبقى أبسط وأوضح، وإن كل حاجة تلاقيها في مكان واحد ومجانًا.','إعداد: أحمد سامي.'],
+        'en':['Al-Mostashar is a general, simple knowledge platform: everything about knowledge is here. We explain subjects chapter by chapter in plain language, with study notes, courses and audiobooks.','We start with Faculty of Law subjects as the first content. The first subject is Administrative Judiciary for the third year, as video and podcast. More fields follow.','The goal is to make studying simpler and clearer, with everything in one place and free.','By Ahmed Sami.']})[L]
     page(L,'about.html',t['aboutt'],f'<article class="art"><h1>{t["aboutt"]}</h1><p class="lead">{t["name"]} - {t["slogan"]}</p><p>{E(BRAND[L])}</p>'+''.join(f'<p>{E(x)}</p>' for x in ab)+'</article>'); S[L].append(dict(t=t['aboutt'],u=fn('about.html',L),k=t['section'],y=''))
     cl=''.join(f'<a class="ccard" href="{u}" target="_blank" rel="noopener">{svg(k)}<span>{n[L]}</span></a>' for k,n,u in SOC)
     page(L,'contact.html',t['contactt'],f'<article class="art"><h1>{t["contactt"]}</h1><p>{t["cwords"]}</p><div class="cgrid">{cl}</div></article>'); S[L].append(dict(t=t['contactt'],u=fn('contact.html',L),k=t['section'],y=''))
@@ -128,8 +138,8 @@ for L in ('ar','en'):
 <section><h2>{t['pick']}</h2><div class="years">{fy}</div></section>
 <section><h2>{t['latest']}</h2><div class="grid">{hv}</div><p><a href="{fn('year-3.html',L)}#videos">{t['allv']}</a></p></section>
 <section><h2>{t['podsec']}</h2><div class="grid">{hp}</div><p><a href="{fn('year-3.html',L)}#pods">{t['allp']}</a></p></section>
-<section><h2>{t['blog']}</h2><div class="grid">{hb}</div><p><a href="{fn('blog.html',L)}">{t['blog']} {'←' if L=='ar' else '→'}</a></p></section>
-<section><h2>{t['sectionslabel']}</h2><div class="years">{tc}</div><p><a href="{fn('sections.html',L)}">{t['sectionslabel']} {'←' if L=='ar' else '→'}</a></p></section>
+<section><h2>{t['blog']}</h2><div class="grid">{hb}</div><p><a href="{fn('blog.html',L)}">{t['blog']} {ARW(L)}</a></p></section>
+<section><h2>{t['sectionslabel']}</h2><div class="years">{tc}</div><p><a href="{fn('sections.html',L)}">{t['sectionslabel']} {ARW(L)}</a></p></section>
 <section class="stores">{st}</section>'''
     page(L,'index.html',t['home'],body)
     page(L,'search.html',t['search'],f'<h1>{t["search"]}</h1><div id="results" data-src="{PREFIX}/search-{L}.json" data-res="{t["results"]}" data-empty="{t["typeq"]}"></div>')
