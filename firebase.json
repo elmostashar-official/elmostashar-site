@@ -1,0 +1,12 @@
+{"hosting":{"public":"public","ignore":["firebase.json","**/.*"],"cleanUrls":true,"trailingSlash":false,
+"redirects":[
+{"source":"/","destination":"/ar","type":302},
+{"source":"/home","destination":"/ar","type":301},
+{"source":"/blog","destination":"/ar/blog","type":301},
+{"source":"/about","destination":"/ar/about","type":301},
+{"source":"/contact","destination":"/ar/contact","type":301},
+{"source":"/library","destination":"/ar/library","type":301},
+{"source":"/apps","destination":"/ar/apps","type":301},
+{"source":"/extensions","destination":"/ar/extensions","type":301},
+{"source":"/search","destination":"/ar/search","type":301},
+{"source":"/en/home","destination":"/en","type":301}]}}

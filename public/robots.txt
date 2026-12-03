@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://elmostashar.web.app/sitemap.xml
