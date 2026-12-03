@@ -1,0 +1,122 @@
+{
+ "buildCommand": "python3 src/build.py",
+ "outputDirectory": "public",
+ "cleanUrls": true,
+ "redirects": [
+  {
+   "source": "/",
+   "destination": "/ar",
+   "permanent": false
+  },
+  {
+   "source": "/home",
+   "destination": "/ar",
+   "permanent": false
+  },
+  {
+   "source": "/blog",
+   "destination": "/ar/blog",
+   "permanent": false
+  },
+  {
+   "source": "/about",
+   "destination": "/ar/about",
+   "permanent": false
+  },
+  {
+   "source": "/contact",
+   "destination": "/ar/contact",
+   "permanent": false
+  },
+  {
+   "source": "/library",
+   "destination": "/ar/library",
+   "permanent": false
+  },
+  {
+   "source": "/apps",
+   "destination": "/ar/store/apps",
+   "permanent": false
+  },
+  {
+   "source": "/extensions",
+   "destination": "/ar/store/extensions",
+   "permanent": false
+  },
+  {
+   "source": "/search",
+   "destination": "/ar/search",
+   "permanent": false
+  },
+  {
+   "source": "/en/home",
+   "destination": "/en",
+   "permanent": false
+  },
+  {
+   "source": "/store/apps",
+   "destination": "/ar/store/apps",
+   "permanent": false
+  },
+  {
+   "source": "/store/extensions",
+   "destination": "/ar/store/extensions",
+   "permanent": false
+  },
+  {
+   "source": "/en/apps",
+   "destination": "/en/store/apps",
+   "permanent": false
+  },
+  {
+   "source": "/en/extensions",
+   "destination": "/en/store/extensions",
+   "permanent": false
+  },
+  {
+   "source": "/nvda",
+   "destination": "/ar/nvda",
+   "permanent": false
+  },
+  {
+   "source": "/jieshuo",
+   "destination": "/ar/jieshuo",
+   "permanent": false
+  },
+  {
+   "source": "/books",
+   "destination": "/ar/books",
+   "permanent": false
+  },
+  {
+   "source": "/android",
+   "destination": "/ar/android",
+   "permanent": false
+  },
+  {
+   "source": "/windows",
+   "destination": "/ar/windows",
+   "permanent": false
+  },
+  {
+   "source": "/devices",
+   "destination": "/ar/devices",
+   "permanent": false
+  },
+  {
+   "source": "/sections",
+   "destination": "/ar/sections",
+   "permanent": false
+  },
+  {
+   "source": "/terms",
+   "destination": "/ar/terms",
+   "permanent": false
+  },
+  {
+   "source": "/privacy",
+   "destination": "/ar/privacy",
+   "permanent": false
+  }
+ ]
+}

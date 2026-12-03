@@ -1,0 +1,151 @@
+[build]
+  command = "python3 src/build.py"
+  publish = "public"
+
+[[redirects]]
+  from = "/"
+  to = "/ar"
+  status = 302
+
+[[redirects]]
+  from = "/"
+  to = "/ar"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/home"
+  to = "/ar"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/blog"
+  to = "/ar/blog"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/about"
+  to = "/ar/about"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/contact"
+  to = "/ar/contact"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/library"
+  to = "/ar/library"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/apps"
+  to = "/ar/store/apps"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/extensions"
+  to = "/ar/store/extensions"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/search"
+  to = "/ar/search"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/en/home"
+  to = "/en"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/store/apps"
+  to = "/ar/store/apps"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/store/extensions"
+  to = "/ar/store/extensions"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/en/apps"
+  to = "/en/store/apps"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/en/extensions"
+  to = "/en/store/extensions"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/nvda"
+  to = "/ar/nvda"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/jieshuo"
+  to = "/ar/jieshuo"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/books"
+  to = "/ar/books"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/android"
+  to = "/ar/android"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/windows"
+  to = "/ar/windows"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/devices"
+  to = "/ar/devices"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/sections"
+  to = "/ar/sections"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/terms"
+  to = "/ar/terms"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/privacy"
+  to = "/ar/privacy"
+  status = 302
+  force = true
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
