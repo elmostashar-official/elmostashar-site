@@ -126,7 +126,7 @@ for L in LANGS:
 <p><a class="btn" href="{E(e['url'])}" download>{t['dl']}</a></p>{share(L,name,ti)}</article>'''
         page(L,name,ti,body,f'{ti} - {t["name"]}'); S[L].append(dict(t=ti,u=fn(name,L),k=t['podcast'],y=t['yrs'][3]))
     # videos page: every video embedded in place, every episode playable in place
-    vcards=''.join(f'<div class="vcard"><div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/{v["id"]}" title="{E(v["title"])}" loading="lazy" allowfullscreen></iframe></div><h3>{E(v["title"])}</h3><time datetime="{v["published"]}">{v["published"]}</time></div>' for v in YTV)
+    vcards=''.join(f'<div class="vcard"><div class="vid play" data-id="{v["id"]}" role="button" tabindex="0" aria-label="{E(v["title"])}"><img src="https://i.ytimg.com/vi/{v["id"]}/hqdefault.jpg" alt="{E(v["title"])}" loading="lazy"><span class="pbtn" aria-hidden="true">&#9654;</span></div><h3>{E(v["title"])}</h3><time datetime="{v["published"]}">{v["published"]}</time></div>' for v in YTV)
     pcards=''.join(f'<li><h3>{E(p["title"])}</h3><audio controls preload="none" src="{E(p["url"])}"></audio><p class="meta">{t["dur"]} {E(p["dur"])} · <a href="{E(p["url"])}" download>{t["dl"]}</a></p></li>' for p in PODS)
     vbody=(f'<h1>{t["videos"]}</h1><p class="lede">{t["vidintro"]}</p>'
            f'<section id="yt"><h2>{t["vsec"]}</h2>'+(f'<div class="vgrid">{vcards}</div>' if YTV else f'<p class="empty">{t["vsoon"]}</p>')+'</section>'
