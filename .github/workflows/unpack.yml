@@ -2,7 +2,7 @@ name: unpack
 on:
   push:
     paths:
-      - '*bundle.tgz'
+      - 'bundle.b64'
 permissions:
   contents: write
 jobs:
@@ -11,9 +11,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          f=$(ls *bundle.tgz | head -1)
-          tar xzf "$f"
-          rm "$f"
+          base64 -d bundle.b64 | tar xz
+          rm bundle.b64
           git config user.name elmostashar-official
           git config user.email elmostashar.official@gmail.com
           git add -A
