@@ -28,6 +28,10 @@ for _n,_a in enumerate(ARTICLES): _a['seq']=_n; _a['date']='2026-12-03'
 CATS={'law':('القانون','شروحات وملخصات من مواد كلية الحقوق'),'study':('المذاكرة والتعلم','طرق مذاكرة وخطط مراجعة'),'nvda':('NVDA','قارئ الشاشة على ويندوز'),'jieshuo':('جي شو','قارئ الشاشة على أندرويد'),'android':('أندرويد','إعدادات ونصايح للموبايل'),'windows':('ويندوز','اختصارات وصيانة ونصايح'),'books':('الكتب','ملخصات ومراجعات'),'devices':('الأجهزة','مميزات وعيوب واختيار'),}
 ART_LABEL={'ar':'مقالات','en':'Articles (in Arabic)'}
 LATEST_LABEL={'ar':'آخر المحتوى','en':'Latest content'}
+# Live feeds (YouTube channel + podcast RSS), fetched at build time with an on-disk cache fallback.
+from feeds import youtube_videos, podcast_episodes
+YTV=youtube_videos()
+PODS=podcast_episodes()
 POSTS=[FB(p) for p in POSTS]
 eps=[FB(e) for e in eps]
 for _s in SECTIONS.values():
@@ -61,7 +65,7 @@ def write(L,name,content):
     os.makedirs(os.path.dirname(p),exist_ok=True); open(p,'w',encoding='utf-8').write(content)
 def page(L,name,title,body,desc=None,kind='website',ld=None,canon=None):
     t=T[L]; d=desc or BRAND[L]
-    nav=''.join(f'<a href="{fn(h,L)}">{x}</a>' for h,x in [('index.html',t['home']),('blog.html',t['blog']),('about.html',t['about']),('contact.html',t['contact']),('year-3.html',t['years']),('sections.html',t['sectionslabel']),('apps.html',t['apps']),('extensions.html',t['ext']),('library.html',t['lib'])])
+    nav=''.join(f'<a href="{fn(h,L)}">{x}</a>' for h,x in [('index.html',t['home']),('blog.html',t['blog']),('about.html',t['about']),('contact.html',t['contact']),('year-3.html',t['years']),('sections.html',t['sectionslabel']),('apps.html',t['apps']),('extensions.html',t['ext']),('library.html',t['lib']),('videos.html',t['videos'])])
     sw='<details class="langs"><summary aria-label="Language">🌐 '+LANGS[L][0]+'</summary><div>'+''.join(f'<a href="{fn(name,c)}" hreflang="{c}" lang="{c}">{v[0]}</a>' for c,v in LANGS.items())+'</div></details><button type="button" class="theme" id="theme" aria-label="Light / Dark">◐</button>'
     soc=''.join(f'<a href="{u}" rel="noopener" target="_blank" aria-label="{n[L]}" title="{n[L]}">{svg(k)}</a>' for k,n,u in SOC)
     dr=LANGS[L][1]
@@ -121,6 +125,13 @@ for L in LANGS:
 <audio controls preload="none" src="{E(e['url'])}"></audio>
 <p><a class="btn" href="{E(e['url'])}" download>{t['dl']}</a></p>{share(L,name,ti)}</article>'''
         page(L,name,ti,body,f'{ti} - {t["name"]}'); S[L].append(dict(t=ti,u=fn(name,L),k=t['podcast'],y=t['yrs'][3]))
+    # videos page: every video embedded in place, every episode playable in place
+    vcards=''.join(f'<div class="vcard"><div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/{v["id"]}" title="{E(v["title"])}" loading="lazy" allowfullscreen></iframe></div><h3>{E(v["title"])}</h3><time datetime="{v["published"]}">{v["published"]}</time></div>' for v in YTV)
+    pcards=''.join(f'<li><h3>{E(p["title"])}</h3><audio controls preload="none" src="{E(p["url"])}"></audio><p class="meta">{t["dur"]} {E(p["dur"])} · <a href="{E(p["url"])}" download>{t["dl"]}</a></p></li>' for p in PODS)
+    vbody=(f'<h1>{t["videos"]}</h1><p class="lede">{t["vidintro"]}</p>'
+           f'<section id="yt"><h2>{t["vsec"]}</h2>'+(f'<div class="vgrid">{vcards}</div>' if YTV else f'<p class="empty">{t["vsoon"]}</p>')+'</section>'
+           f'<section id="pod"><h2>{t["podsec"]}</h2>'+(f'<ul class="eplist">{pcards}</ul>' if PODS else f'<p class="empty">{t["psoon"]}</p>')+'</section>')
+    page(L,'videos.html',t['videos'],vbody,t['vidintro']); S[L].append(dict(t=t['videos'],u=fn('videos.html',L),k=t['videos'],y=''))
     for y,yn in t['yrs'].items():
         def sec(key,cards,empty):
             lab={'videos':t['videos'],'notes':t['notes'],'pods':t['pods']}[key]

@@ -76,3 +76,16 @@ footer p{max-width:720px;margin:.8rem auto 0;font-size:.88rem;color:var(--mut)}.
 .cdesc{color:var(--mut);margin-top:-.4rem}.art h3{margin:.9rem 0 .2rem}.art ul{padding-inline-start:1.3rem;line-height:1.9}.related{margin-top:2rem}
 @media(max-width:800px){.featured{grid-template-columns:1fr}}
 .flinks a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+
+/* videos page */
+.lede{color:var(--mut);font-size:1.02rem;max-width:60ch}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.1rem}
+.vcard{background:var(--glass);border:1px solid var(--edge);border-radius:var(--r);padding:.7rem;box-shadow:var(--shadow)}
+.vcard .vid{margin:0}
+.vcard h3{margin:.7rem .2rem .1rem;font-size:.98rem;line-height:1.5}
+.vcard time{display:block;margin:0 .2rem .3rem;color:var(--mut);font-size:.8rem}
+.eplist{list-style:none;padding:0;margin:0;display:grid;gap:.9rem}
+.eplist li{background:var(--glass);border:1px solid var(--edge);border-radius:var(--r);padding:.9rem 1rem;box-shadow:var(--shadow)}
+.eplist h3{margin:0 0 .2rem;font-size:1rem;line-height:1.5}
+.eplist audio{margin:.4rem 0 .2rem}
+.eplist .meta{margin:0;color:var(--mut);font-size:.82rem}
