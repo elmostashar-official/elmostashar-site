@@ -3,6 +3,7 @@ name: Refresh videos and deploy
 # Keeps the videos page current: re-reads the YouTube channel feed and the
 # podcast RSS, rebuilds the site, and pushes it to every host that can take a
 # deploy from CI. Runs once a day, and on demand from the Actions tab.
+# Each host step is independent: one host failing does not stop the others.
 
 on:
   schedule:
@@ -23,6 +24,7 @@ jobs:
       FIREBASE_TOKEN: ${{ secrets.FIREBASE_TOKEN }}
       NETLIFY_TOKEN: ${{ secrets.NETLIFY_TOKEN }}
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
       SURGE_LOGIN: ${{ secrets.SURGE_LOGIN }}
       SURGE_TOKEN: ${{ secrets.SURGE_TOKEN }}
       INFINITYFREE_FTP_PW: ${{ secrets.INFINITYFREE_FTP_PW }}
@@ -50,20 +52,25 @@ jobs:
 
       - name: Firebase
         if: env.FIREBASE_TOKEN != ''
+        continue-on-error: true
         run: npx --yes firebase-tools@13 deploy --only hosting --project elmostashar --non-interactive
 
       - name: Netlify
         if: env.NETLIFY_TOKEN != ''
+        continue-on-error: true
         run: npx --yes netlify-cli@17 deploy --prod --dir=public --site c1e00b67-0c8a-4911-8ddd-543e665f0548 --auth "$NETLIFY_TOKEN" --message "auto $(date -u +%F)"
 
       - name: Cloudflare Pages
         if: env.CLOUDFLARE_API_TOKEN != ''
-        run: npx --yes wrangler@3 pages deploy public --project-name elmostashar --branch main --commit-dirty=true
+        continue-on-error: true
+        run: npx --yes wrangler@3 pages deploy public --project-name elmostashar --branch main --account-id "$CLOUDFLARE_ACCOUNT_ID" --commit-dirty=true
 
       - name: Surge
         if: env.SURGE_TOKEN != ''
+        continue-on-error: true
         run: npx --yes surge ./public elmostashar.surge.sh
 
       - name: InfinityFree (FTP)
         if: env.INFINITYFREE_FTP_PW != ''
+        continue-on-error: true
         run: python3 deploy-infinityfree.py
