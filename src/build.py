@@ -206,3 +206,4 @@ open(OUT+'/robots.txt','w').write('User-agent: *\nAllow: /\nSitemap: '+BASE+'/si
 urls=[s['u'] for L in S for s in S[L]]+['/ar','/en']
 open(OUT+'/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{BASE}{u}</loc><lastmod>2026-12-03</lastmod></url>' for u in dict.fromkeys(urls))+'</urlset>')
 
+open(OUT+'/index.html','w',encoding='utf-8').write('<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta http-equiv="refresh" content="0;url='+PREFIX+'/ar/"><title>المستشار | El Mostashar</title><body><a href="'+PREFIX+'/ar/">المستشار</a>')
