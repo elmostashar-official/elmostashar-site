@@ -112,6 +112,16 @@
     "source": "/sections",
     "destination": "/ar/sections",
     "type": 302
+   },
+   {
+    "source": "/terms",
+    "destination": "/ar/terms",
+    "type": 302
+   },
+   {
+    "source": "/privacy",
+    "destination": "/ar/privacy",
+    "type": 302
    }
   ],
   "headers": [

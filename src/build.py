@@ -5,6 +5,16 @@ from strings import *
 from icons import *
 from content import *
 from lang import LANGS
+from legal import LEGAL
+from articles1 import A1
+from articles2 import A2
+from articles3 import A3
+ARTICLES=A1+A2+A3
+# interleave for variety: newest-added first is decided by sequence number
+for _n,_a in enumerate(ARTICLES): _a['seq']=_n; _a['date']='2026-12-03'
+CATS={'law':('القانون','شروحات وملخصات من مواد كلية الحقوق'),'study':('المذاكرة والتعلم','طرق مذاكرة وخطط مراجعة'),'nvda':('NVDA','قارئ الشاشة على ويندوز'),'jieshuo':('جي شو','قارئ الشاشة على أندرويد'),'android':('أندرويد','إعدادات ونصايح للموبايل'),'windows':('ويندوز','اختصارات وصيانة ونصايح'),'books':('الكتب','ملخصات ومراجعات'),'devices':('الأجهزة','مميزات وعيوب واختيار'),}
+ART_LABEL={'ar':'مقالات','en':'Articles (in Arabic)'}
+LATEST_LABEL={'ar':'آخر المحتوى','en':'Latest content'}
 POSTS=[FB(p) for p in POSTS]
 eps=[FB(e) for e in eps]
 for _s in SECTIONS.values():
@@ -15,11 +25,13 @@ ARW=lambda L: '←' if RTL(L) else '→'
 BASE='https://elmostashar.web.app'
 OUT='public'
 shutil.rmtree(OUT,ignore_errors=True); os.makedirs(OUT)
-E=html.escape
-shutil.copy('src/static/style.css',OUT); shutil.copy('src/static/app.js',OUT)
+E=html.escape; [shutil.copy(p,OUT) for p in __import__('glob').glob('src/static/google*.html')]
+shutil.copy('src/static/style.css',OUT); shutil.copy('src/static/app.js',OUT); shutil.copy('src/static/og.png',OUT)
 import hashlib
 VER=hashlib.md5(open('src/static/style.css','rb').read()+open('src/static/app.js','rb').read()).hexdigest()[:8]
 PREFIX=os.environ.get('SITE_PREFIX','')
+CREDIT={"ar":"تم التطوير بواسطة المستشار","en":"Developed by El Mostashar","fr":"Développé par El Mostashar","it":"Sviluppato da El Mostashar","de":"Entwickelt von El Mostashar","es":"Desarrollado por El Mostashar","fa":"توسعه‌یافته توسط المستشار","sw":"Imetengenezwa na El Mostashar","hi":"El Mostashar द्वारा विकसित","zh":"由 El Mostashar 开发","ko":"El Mostashar 개발","uk":"Розроблено El Mostashar","ru":"Разработано El Mostashar","ja":"開発:El Mostashar"}
+
 def route(name):
     stem=name[:-5]
     if stem=='index': return ''
@@ -34,7 +46,7 @@ def fn(name,L): return f'{PREFIX}/{L}{route(name)}'
 def write(L,name,content):
     p=OUT+f'/{L}'+(route(name) or '/index')+'.html'
     os.makedirs(os.path.dirname(p),exist_ok=True); open(p,'w',encoding='utf-8').write(content)
-def page(L,name,title,body,desc=None):
+def page(L,name,title,body,desc=None,kind='website',ld=None,canon=None):
     t=T[L]; d=desc or BRAND[L]
     nav=''.join(f'<a href="{fn(h,L)}">{x}</a>' for h,x in [('index.html',t['home']),('blog.html',t['blog']),('about.html',t['about']),('contact.html',t['contact']),('year-3.html',t['years']),('sections.html',t['sectionslabel']),('apps.html',t['apps']),('extensions.html',t['ext']),('library.html',t['lib'])])
     sw='<details class="langs"><summary aria-label="Language">🌐 '+LANGS[L][0]+'</summary><div>'+''.join(f'<a href="{fn(name,c)}" hreflang="{c}" lang="{c}">{v[0]}</a>' for c,v in LANGS.items())+'</div></details><button type="button" class="theme" id="theme" aria-label="Light / Dark">◐</button>'
@@ -44,13 +56,13 @@ def page(L,name,title,body,desc=None):
     h=f'''<!doctype html>
 <html lang="{L}" dir="{dr}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{E(title)} | {t['name']}</title><meta name="description" content="{E(d)}">
-<meta property="og:title" content="{E(title)} | {t['name']}"><meta property="og:description" content="{E(d)}"><meta property="og:locale" content="{LANGS[L][2]}"><meta property="og:type" content="website">
+<meta property="og:title" content="{E(title)} | {t['name']}"><meta property="og:description" content="{E(d)}"><meta property="og:locale" content="{LANGS[L][2]}"><meta property="og:type" content="{kind}"><meta property="og:url" content="{BASE}{fn(name,L)}"><meta property="og:site_name" content="{t['name']}"><meta property="og:image" content="{BASE}/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{E(title)} | {t['name']}"><meta name="twitter:description" content="{E(d)}"><meta name="twitter:image" content="{BASE}/og.png"><link rel="canonical" href="{BASE}{canon or fn(name,L)}"><link rel="alternate" hreflang="x-default" href="{BASE}{fn(name,'ar')}"><meta name="theme-color" content="#0f3d3e"><script type="application/ld+json">{json.dumps(ld or {"@context":"https://schema.org","@type":"WebSite","name":t['name'],"url":BASE+"/ar","inLanguage":L},ensure_ascii=False)}</script>
 {alts}
 <script>try{{var th=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=th}}catch(e){{}}</script><link rel="icon" href="{PREFIX}/icon.svg"><link rel="stylesheet" href="{PREFIX}/style.css?v={VER}"></head><body>
 <header class="top"><div class="bar"><a class="logo" href="{fn('index.html',L)}"><span class="mark">{'م' if L in ('ar','fa') else 'M'}</span><span>{t['name']}</span></a>
 <form class="sbox" action="{fn('search.html',L)}" method="get"><input type="search" name="q" placeholder="{t['ph']}" aria-label="{t['search']}"><button>{t['search']}</button></form><div class="ctrl">{sw}</div></div><nav class="main">{nav}</nav></header>
 <main>{body}</main>
-<footer><div class="soc">{soc}</div><p class="rights">{t['rights']}</p><p>{E(BRAND[L])}</p></footer>
+<footer><div class="soc">{soc}</div><p class="rights">{t['rights']}</p><p>{E(BRAND[L])}</p><p class="flinks"><a href="{fn('terms.html',L)}">{LEGAL[L][0]}</a> · <a href="{fn('privacy.html',L)}">{LEGAL[L][1]}</a></p><p class="credit">{E(CREDIT.get(L,CREDIT["en"]))}</p></footer>
 <script>window.MS={{copied:"{t['copied']}",lang:"{L}"}}</script><script src="{PREFIX}/app.js?v={VER}"></script></body></html>'''
     write(L,name,h)
 def share(L,name,title):
@@ -61,6 +73,22 @@ def card(L,href,title,sub,thumb=None):
     return f'<a class="card" href="{fn(href,L)}">{im}<h3>{E(title)}</h3><p>{E(sub)}</p></a>'
 def th(v): return f'https://i.ytimg.com/vi/{v}/hqdefault.jpg'
 def vembed(v,t): return f'<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/{v}" title="{E(t)}" loading="lazy" allowfullscreen></iframe></div>'
+
+def render(lines):
+    out=[];ul=[]
+    def flush():
+        if ul: out.append('<ul>'+''.join(f'<li>{E(x)}</li>' for x in ul)+'</ul>'); ul.clear()
+    for ln in lines:
+        if ln.startswith('- '): ul.append(ln[2:]); continue
+        flush()
+        if ln.startswith('## '): out.append(f'<h2>{E(ln[3:])}</h2>')
+        elif ln.endswith(':') and len(ln)<22: out.append(f'<h3>{E(ln[:-1])}</h3>')
+        else: out.append(f'<p>{E(ln)}</p>')
+    flush(); return ''.join(out)
+def acard(L,a,tag=True):
+    hue=(list(CATS).index(a['cat'])*47+150)%360
+    tg=f'<span class="tag">{CATS[a["cat"]][0]}</span>' if tag else ''
+    return f'<a class="card acard" href="{fn(a["id"]+".html",L)}"><div class="cover" style="--h:{hue}">{CATS[a["cat"]][0]}</div>{tg}<h3>{E(a["t"])}</h3><p>{E(a["d"])}</p><time datetime="{a["date"]}">{a["date"]}</time></a>'
 S={c:[] for c in LANGS}
 for L in LANGS:
     t=T[L]; i18=0 if L=='ar' else 1
@@ -102,8 +130,22 @@ for L in LANGS:
         body=f'''<article class="art"><nav class="crumb"><a href="{home}">{t['home']}</a> / <a href="{fn('blog.html',L)}">{t['blog']}</a></nav><h1>{E(c['t'])}</h1><p class="meta">{p['date']} · {t['by']} <a href="{fn(AUTHOR_ID+'.html',L)}">{t['author']}</a></p>
 {paras}{vembed(p['vid'],c['t'])}{links}{share(L,name,c['t'])}</article>'''
         page(L,name,c['t'],body,c['d']); S[L].append(dict(t=c['t'],u=fn(name,L),k=t['posts_label'],y=''))
+    # articles (Arabic text, shown inside every language shell; canonical is the Arabic page)
+    for a in ARTICLES:
+        name=a['id']+'.html'; rel=[x for x in ARTICLES if x['cat']==a['cat'] and x is not a][:3]
+        ld={"@context":"https://schema.org","@type":"Article","headline":a['t'],"description":a['d'],"datePublished":a['date'],"inLanguage":"ar","author":{"@type":"Person","name":"أحمد سامي"},"publisher":{"@type":"Organization","name":"المستشار"},"image":BASE+"/og.png","mainEntityOfPage":BASE+fn(name,'ar')}
+        vid=vembed(a['vid'],a['t']) if a.get('vid') else ''
+        relh=('<section class="related"><h2>'+('اقرأ كمان' if True else '')+'</h2><div class="grid">'+''.join(acard(L,x) for x in rel)+'</div></section>') if rel else ''
+        body=f'''<article class="art" lang="ar" dir="rtl"><nav class="crumb"><a href="{home}">{t['home']}</a> / <a href="{fn('blog.html',L)}">{t['blog']}</a> / <a href="{fn('blog.html',L)}#{a['cat']}">{CATS[a['cat']][0]}</a></nav><h1>{E(a['t'])}</h1><p class="meta"><time datetime="{a['date']}">{a['date']}</time> · {CATS[a['cat']][0]} · {t['by']} <a href="{fn(AUTHOR_ID+'.html',L)}">{t['author']}</a></p>
+{render(a['b'])}{vid}{share(L,name,a['t'])}{relh}</article>'''
+        page(L,name,a['t'],body,a['d'],'article',ld,fn(name,'ar')); S[L].append(dict(t=a['t'],u=fn(name,L),k=CATS[a['cat']][0],y=''))
+    chips=f'<a href="#all">الكل</a>'+''.join(f'<a href="#{k}">{v[0]}</a>' for k,v in CATS.items())
+    lat=sorted(ARTICLES,key=lambda x:-x['seq'])
+    f0=lat[0]; side=''.join(f'<a href="{fn(x["id"]+".html",L)}"><b>{E(x["t"])}</b><span>{CATS[x["cat"]][0]} · {x["date"]}</span></a>' for x in lat[1:6])
+    feat=f'<section class="featured" id="all" lang="ar" dir="rtl"><a class="big" href="{fn(f0["id"]+".html",L)}"><span class="tag">{CATS[f0["cat"]][0]}</span><h2>{E(f0["t"])}</h2><p>{E(f0["d"])}</p><time>{f0["date"]}</time></a><div class="side">{side}</div></section>'
+    secs=''.join(f'<section id="{k}" lang="ar" dir="rtl"><h2>{v[0]}</h2><p class="cdesc">{v[1]}</p><div class="grid">'+''.join(acard(L,x,False) for x in lat if x['cat']==k)+'</div></section>' for k,v in CATS.items())
     bl=''.join(card(L,p['id']+'.html',p[L]['t'],p[L]['d'],th(p['vid'])) for p in POSTS)
-    page(L,'blog.html',t['blogt'],f'<h1>{t["blogt"]}</h1><div class="grid">{bl}</div>'); S[L].append(dict(t=t['blogt'],u=fn('blog.html',L),k=t['section'],y=''))
+    page(L,'blog.html',t['blogt'],f'<h1>{t["blogt"]}</h1><nav class="catnav" lang="ar" dir="rtl">{chips}</nav>{feat}{secs}<section id="site"><h2>{t["name"]}</h2><div class="grid">{bl}</div></section>'); S[L].append(dict(t=t['blogt'],u=fn('blog.html',L),k=t['section'],y=''))
     # assistive sections
     for key,sec in SECTIONS.items():
         rows=''
@@ -111,7 +153,9 @@ for L in LANGS:
             tag=f' <span class="tag">{t["latest_tag"]}</span>' if n==0 else ''
             btn=f'<a class="btn" href="{dl}" rel="noopener" target="_blank">{t["dlofficial"]}</a> ' if dl else ''
             rows+=f'<li><b dir="ltr">{lab}</b> · {date}{tag}<br>{btn}<a href="{nl}" rel="noopener" target="_blank">{t["notes_link"] if dl or key=="nvda" else t["dlofficial"]}</a></li>'
-        blocks=''.join(f'<h2 id="b{i}">{x[0] if L=="ar" else x[1]}</h2><p class="empty">{t["secsoon"]}</p>' for i,x in enumerate(sec['blocks']))
+        mine=[x for x in lat if x['cat']==key]
+        blocks=''.join(f'<h2 id="b{i}">{x[0] if L=="ar" else x[1]}</h2><p class="empty">{t["secsoon"]}</p>' for i,x in enumerate(sec['blocks']) if not (mine and x[1] in ('Articles','Pros and cons')))
+        if mine: blocks+=f'<h2 id="articles">{t["blog"]}</h2><div class="grid" lang="ar" dir="rtl">'+''.join(acard(L,x,False) for x in mine)+'</div>'
         vers=f'<h2 id="versions">{t["verlabel"]}</h2><ul class="vlist">{rows}</ul><p class="note">{t["vsrc"]}</p>' if sec['versions'] else ''
         offh=f'<h2>{t["official_label"]}</h2><ul>'+''.join(f'<li><a href="{u}" rel="noopener" target="_blank">{x}</a></li>' for x,u in sec['official'])+'</ul>' if sec['official'] else ''
         off=''.join(f'<li><a href="{u}" rel="noopener" target="_blank">{x}</a></li>' for x,u in sec['official'])
@@ -120,6 +164,10 @@ for L in LANGS:
         page(L,key+'.html',sec['name'][L],body,sec['intro'][L]); S[L].append(dict(t=sec['name'][L],u=fn(key+'.html',L),k=t['tech'],y=''))
     hub=''.join(card(L,k+'.html',v['name'][L],v['intro'][L]) for k,v in SECTIONS.items())
     page(L,'sections.html',t['sectionslabel'],f'<h1>{t["sectionslabel"]}</h1><div class="grid">{hub}</div>'); S[L].append(dict(t=t['sectionslabel'],u=fn('sections.html',L),k=t['section'],y=''))
+    # legal pages
+    for key,ti,idx in (('terms',LEGAL[L][0],3),('privacy',LEGAL[L][1],4)):
+        items=''.join(f'<h2>{E(h)}</h2><p>{E(p)}</p>' for h,p in LEGAL[L][idx])
+        page(L,key+'.html',ti,f'<article class="art"><h1>{E(ti)}</h1>{items}<p class="meta">{E(LEGAL[L][2])}</p></article>',LEGAL[L][idx][0][1]); S[L].append(dict(t=ti,u=fn(key+'.html',L),k=t['section'],y=''))
     # about
     ab=FB({'ar':['المستشار منصة معرفة عامة ومبسطة: كل ما يتعلق بالمعرفة هتلاقيه هنا. بنشرح المواد باب بباب بلغة سهلة، ومعاها ملازم وكورسات وكتب صوتية.','نبدأ بمواد كلية الحقوق كأول محتوى، وأول مادة هي القضاء الإداري للفرقة التالتة بالفيديو والبودكاست. وبعدها مجالات تانية.','الهدف إن المذاكرة تبقى أبسط وأوضح، وإن كل حاجة تلاقيها في مكان واحد ومجانًا.','إعداد: أحمد سامي.'],
         'en':['Al-Mostashar is a general, simple knowledge platform: everything about knowledge is here. We explain subjects chapter by chapter in plain language, with study notes, courses and audiobooks.','We start with Faculty of Law subjects as the first content. The first subject is Administrative Judiciary for the third year, as video and podcast. More fields follow.','The goal is to make studying simpler and clearer, with everything in one place and free.','By Ahmed Sami.']})[L]
@@ -127,6 +175,13 @@ for L in LANGS:
     cl=''.join(f'<a class="ccard" href="{u}" target="_blank" rel="noopener">{svg(k)}<span>{n[L]}</span></a>' for k,n,u in SOC)
     page(L,'contact.html',t['contactt'],f'<article class="art"><h1>{t["contactt"]}</h1><p>{t["cwords"]}</p><div class="cgrid">{cl}</div></article>'); S[L].append(dict(t=t['contactt'],u=fn('contact.html',L),k=t['section'],y=''))
     # home
+    feed=[('v',x) for x in V]+[('e',x) for x in eps]+[('p',x) for x in POSTS]+[('a',x) for x in ARTICLES]
+    def fcard(k,x):
+        if k=='v': return card(L,f'video-{x[0]}.html',vt(x),t['video'],th(x[0]))
+        if k=='e': return card(L,x['slug']+'.html',et(x),t['podcast'])
+        if k=='p': return card(L,x['id']+'.html',x[L]['t'],x[L]['d'],th(x['vid']))
+        return acard(L,x)
+    last5=''.join(fcard(k,x) for k,x in feed[::-1][:5])
     hv=''.join(card(L,f'video-{x[0]}.html',vt(x),t['video'],th(x[0])) for x in V[:4])
     hp=''.join(card(L,e['slug']+'.html',et(e),t['podcast']) for e in eps[:4])
     fy=''.join(f'<a class="ycard" href="{fn(f"year-{k}.html",L)}">{v}</a>' for k,v in t['yrs'].items())
@@ -136,6 +191,7 @@ for L in LANGS:
     body=f'''<section class="hero"><h1>{t['name']}</h1><p class="slogan">{t['slogan']}</p><p>{t['tagline']}</p><p class="sub">{t['tag2']}</p>
 <form class="sbox big" action="{fn('search.html',L)}" method="get"><input type="search" name="q" placeholder="{t['ph2']}" aria-label="{t['search']}"><button>{t['search']}</button></form></section>
 <section><h2>{t['pick']}</h2><div class="years">{fy}</div></section>
+<section><h2>{LATEST_LABEL.get(L,LATEST_LABEL['en'])}</h2><div class="grid">{last5}</div></section>
 <section><h2>{t['latest']}</h2><div class="grid">{hv}</div><p><a href="{fn('year-3.html',L)}#videos">{t['allv']}</a></p></section>
 <section><h2>{t['podsec']}</h2><div class="grid">{hp}</div><p><a href="{fn('year-3.html',L)}#pods">{t['allp']}</a></p></section>
 <section><h2>{t['blog']}</h2><div class="grid">{hb}</div><p><a href="{fn('blog.html',L)}">{t['blog']} {ARW(L)}</a></p></section>
@@ -148,5 +204,5 @@ open(OUT+'/icon.svg','w').write('<svg xmlns="http://www.w3.org/2000/svg" viewBox
 open(OUT+'/404.html','w',encoding='utf-8').write('<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><title>الصفحة مش موجودة | Page not found</title><body style="font-family:sans-serif;text-align:center;padding:4rem"><h1>الصفحة مش موجودة</h1><p>Page not found</p><a href="/ar">الرئيسية</a> · <a href="/en">Home</a>')
 open(OUT+'/robots.txt','w').write('User-agent: *\nAllow: /\nSitemap: '+BASE+'/sitemap.xml\n')
 urls=[s['u'] for L in S for s in S[L]]+['/ar','/en']
-open(OUT+'/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{BASE}{u}</loc></url>' for u in dict.fromkeys(urls))+'</urlset>')
+open(OUT+'/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{BASE}{u}</loc><lastmod>2026-12-03</lastmod></url>' for u in dict.fromkeys(urls))+'</urlset>')
 
