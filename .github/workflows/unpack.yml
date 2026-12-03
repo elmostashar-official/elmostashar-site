@@ -1,0 +1,21 @@
+name: unpack
+on:
+  push:
+    paths:
+      - '*bundle.tgz'
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          f=$(ls *bundle.tgz | head -1)
+          tar xzf "$f"
+          rm "$f"
+          git config user.name elmostashar-official
+          git config user.email elmostashar.official@gmail.com
+          git add -A
+          git commit -m "ملفات الموقع"
+          git push
