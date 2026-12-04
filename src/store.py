@@ -60,6 +60,9 @@ T = {
         'books': 'متجر الكتب',
         'other_platform': 'منصات تانية',
         'appsintro': 'تطبيقات وإضافات للمستشار على ويندوز ولينكس وأندرويد. الإضافات والامتدادات نوع لوحده.',
+        'download': 'تحميل مجاني',
+        'pages': 'صفحة',
+        'free': 'مجاني',
         'empty': 'مفيش منتجات منشورة هنا لسه. أول ما ينزل منتج هيظهر في المكان ده.',
         'booksintro': 'كتب ومراجع قانونية بصيغة PDF، تنزيل فوري بعد الطلب. حسابات الناشرين منفصلة عن المتجر الرئيسي.',
         'apps': 'التطبيقات',
@@ -183,6 +186,8 @@ def kind_label(p, L):
 
 
 def price_label(p, L):
+    if p.get('free') or p.get('price') == 0:
+        return t(L, 'free')
     if p.get('price'):
         return f"{p['price']} EGP"
     return t(L, 'price_on_request')
@@ -220,6 +225,7 @@ def product_body(L, p, fn):
 <p class="plead">{E(desc)}</p>
 <div class="pbox">
   <div class="ppricebig">{E(price_label(p, L))}</div>
+  {download_btn(p, L)}
   <button type="button" class="btn add" data-id="{E(p["id"])}" data-title="{E(title)}" data-kind="{E(kind_label(p, L))}" data-price="{E(price_label(p, L))}">{E(t(L, "add"))}</button>
   <a class="btn ghost" href="{CONTACT_BOT}?text={E(html.escape(bot_msg, quote=True))}" target="_blank" rel="noopener">{E(t(L, "order_via_bot"))}</a>
 </div>
@@ -248,6 +254,16 @@ def apps_body(L, fn, products=None):
     if other:
         out.append('<section class="platsec" id="other"><h2>' + E(t(L, 'other_platform')) + '</h2>' + store_index_body(L, fn, other) + '</section>')
     return ''.join(out)
+
+
+def download_btn(p, L):
+    """Free products with a hosted file get a direct download from our own domain."""
+    f = p.get('file')
+    if not f:
+        return ''
+    pages = p.get('pages')
+    label = t(L, 'download') + (f' ({pages} ' + t(L, 'pages') + ')' if pages else '')
+    return f'<a class="btn" href="{E(f)}" download rel="noopener">{E(label)}</a>'
 
 
 def cart_body(L, fn):

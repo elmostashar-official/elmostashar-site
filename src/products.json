@@ -105,6 +105,96 @@
         ]
       },
       "price": null
+    },
+    {
+      "id": "book-judicial-admin-simplified",
+      "kind": "book",
+      "draft": false,
+      "seller": "mostashar",
+      "price": 0,
+      "free": true,
+      "file": "/dl/judicial-admin-simplified.pdf",
+      "pages": 67,
+      "title": {
+        "ar": "شرح مبسط - القضاء الإداري",
+        "en": "Simplified Explanation - Administrative Judiciary"
+      },
+      "desc": {
+        "ar": "شرح مبسط لمادة القضاء الإداري، 67 صفحة. مجاني للجميع والتحميل من موقعنا.",
+        "en": "A simplified walk through Administrative Judiciary, 67 pages. Free, downloaded from our own site."
+      },
+      "features": {
+        "ar": [
+          "67 صفحة",
+          "PDF جاهز للطباعة",
+          "تحميل مباشر من موقع المستشار"
+        ],
+        "en": [
+          "67 pages",
+          "Print-ready PDF",
+          "Direct download from El Mostashar"
+        ]
+      }
+    },
+    {
+      "id": "book-judicial-admin-question-bank",
+      "kind": "book",
+      "draft": false,
+      "seller": "mostashar",
+      "price": 0,
+      "free": true,
+      "file": "/dl/judicial-admin-question-bank.pdf",
+      "pages": 666,
+      "title": {
+        "ar": "بنك الأسئلة - القضاء الإداري",
+        "en": "Question Bank - Administrative Judiciary"
+      },
+      "desc": {
+        "ar": "بنك أسئلة القضاء الإداري: 628 سؤال مقالي و366 موضوعي، 666 صفحة. مجاني والتحميل من موقعنا.",
+        "en": "Administrative Judiciary question bank: 628 essay and 366 objective questions, 666 pages. Free from our own site."
+      },
+      "features": {
+        "ar": [
+          "628 سؤال مقالي",
+          "366 سؤال موضوعي",
+          "666 صفحة"
+        ],
+        "en": [
+          "628 essay questions",
+          "366 objective questions",
+          "666 pages"
+        ]
+      }
+    },
+    {
+      "id": "book-judicial-admin-summary",
+      "kind": "book",
+      "draft": false,
+      "seller": "mostashar",
+      "price": 0,
+      "free": true,
+      "file": "/dl/judicial-admin-final-summary.pdf",
+      "pages": 8,
+      "title": {
+        "ar": "ملخص المراجعة الأخيرة - القضاء الإداري",
+        "en": "Final Review Summary - Administrative Judiciary"
+      },
+      "desc": {
+        "ar": "ملخص 8 صفحات للمراجعة الأخيرة قبل الامتحان. مجاني والتحميل من موقعنا.",
+        "en": "An 8-page summary for the last review before the exam. Free from our own site."
+      },
+      "features": {
+        "ar": [
+          "8 صفحات",
+          "مراجعة سريعة قبل الامتحان",
+          "تحميل مباشر"
+        ],
+        "en": [
+          "8 pages",
+          "Fast pre-exam review",
+          "Direct download"
+        ]
+      }
     }
   ]
 }

@@ -64,6 +64,9 @@ shutil.copy('src/static/style.css',OUT); shutil.copy('src/static/app.js',OUT); s
 import os as _os
 _os.makedirs(OUT+'/ar/library/books',exist_ok=True)
 shutil.copy('src/static/library-books-ar.html',OUT+'/ar/library/books/index.html');
+_os.makedirs(OUT+'/dl',exist_ok=True)
+for _f in __import__('glob').glob('src/downloads/*.pdf'):
+    shutil.copy(_f,OUT+'/dl')
 for _L in LANGS:
     try: _os.remove(OUT+f'/{_L}/store/books.html')
     except OSError: pass
@@ -287,7 +290,8 @@ for L in LANGS:
     for sel in SL.SELLERS:
         for role in sel['roles']:
             store_key = SL.ROLE[role]['store']
-            mine = [p for p in ST.PRODUCTS if ST.store_of(p) == store_key]
+            mine = [p for p in ST.PRODUCTS if ST.store_of(p) == store_key
+                    and (p.get('seller') or 'ahmed-sami') == sel['id']]
             rn = SL.ROLE[role]['ar'] if L=='ar' else SL.ROLE[role]['en']
             sn = sel['name']['ar'] if L=='ar' else sel['name']['en']
             bio = sel['bio']['ar'] if L=='ar' else sel['bio']['en']

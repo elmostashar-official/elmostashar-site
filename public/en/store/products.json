@@ -68,6 +68,54 @@
       "price_egp": null,
       "currency": "EGP",
       "url": "https://elmostashar.pages.dev/en/store/civil-law-book"
+    },
+    {
+      "id": "book-judicial-admin-simplified",
+      "kind": "book",
+      "deliverable": "file",
+      "draft": false,
+      "title": "Simplified Explanation - Administrative Judiciary",
+      "description": "A simplified walk through Administrative Judiciary, 67 pages. Free, downloaded from our own site.",
+      "features": [
+        "67 pages",
+        "Print-ready PDF",
+        "Direct download from El Mostashar"
+      ],
+      "price_egp": 0,
+      "currency": "EGP",
+      "url": "https://elmostashar.pages.dev/en/store/book-judicial-admin-simplified"
+    },
+    {
+      "id": "book-judicial-admin-question-bank",
+      "kind": "book",
+      "deliverable": "file",
+      "draft": false,
+      "title": "Question Bank - Administrative Judiciary",
+      "description": "Administrative Judiciary question bank: 628 essay and 366 objective questions, 666 pages. Free from our own site.",
+      "features": [
+        "628 essay questions",
+        "366 objective questions",
+        "666 pages"
+      ],
+      "price_egp": 0,
+      "currency": "EGP",
+      "url": "https://elmostashar.pages.dev/en/store/book-judicial-admin-question-bank"
+    },
+    {
+      "id": "book-judicial-admin-summary",
+      "kind": "book",
+      "deliverable": "file",
+      "draft": false,
+      "title": "Final Review Summary - Administrative Judiciary",
+      "description": "An 8-page summary for the last review before the exam. Free from our own site.",
+      "features": [
+        "8 pages",
+        "Fast pre-exam review",
+        "Direct download"
+      ],
+      "price_egp": 0,
+      "currency": "EGP",
+      "url": "https://elmostashar.pages.dev/en/store/book-judicial-admin-summary"
     }
   ]
 }

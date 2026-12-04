@@ -68,6 +68,54 @@
       "price_egp": null,
       "currency": "EGP",
       "url": "https://elmostashar.pages.dev/ja/store/civil-law-book"
+    },
+    {
+      "id": "book-judicial-admin-simplified",
+      "kind": "book",
+      "deliverable": "file",
+      "draft": false,
+      "title": "شرح مبسط - القضاء الإداري",
+      "description": "شرح مبسط لمادة القضاء الإداري، 67 صفحة. مجاني للجميع والتحميل من موقعنا.",
+      "features": [
+        "67 صفحة",
+        "PDF جاهز للطباعة",
+        "تحميل مباشر من موقع المستشار"
+      ],
+      "price_egp": 0,
+      "currency": "EGP",
+      "url": "https://elmostashar.pages.dev/ja/store/book-judicial-admin-simplified"
+    },
+    {
+      "id": "book-judicial-admin-question-bank",
+      "kind": "book",
+      "deliverable": "file",
+      "draft": false,
+      "title": "بنك الأسئلة - القضاء الإداري",
+      "description": "بنك أسئلة القضاء الإداري: 628 سؤال مقالي و366 موضوعي، 666 صفحة. مجاني والتحميل من موقعنا.",
+      "features": [
+        "628 سؤال مقالي",
+        "366 سؤال موضوعي",
+        "666 صفحة"
+      ],
+      "price_egp": 0,
+      "currency": "EGP",
+      "url": "https://elmostashar.pages.dev/ja/store/book-judicial-admin-question-bank"
+    },
+    {
+      "id": "book-judicial-admin-summary",
+      "kind": "book",
+      "deliverable": "file",
+      "draft": false,
+      "title": "ملخص المراجعة الأخيرة - القضاء الإداري",
+      "description": "ملخص 8 صفحات للمراجعة الأخيرة قبل الامتحان. مجاني والتحميل من موقعنا.",
+      "features": [
+        "8 صفحات",
+        "مراجعة سريعة قبل الامتحان",
+        "تحميل مباشر"
+      ],
+      "price_egp": 0,
+      "currency": "EGP",
+      "url": "https://elmostashar.pages.dev/ja/store/book-judicial-admin-summary"
     }
   ]
 }
