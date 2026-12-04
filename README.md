@@ -238,7 +238,10 @@ Scope:
    store, one for the apps store, one for the books store - same catalogue, same rules, same product
    ids. The store must exist identically on Telegram and on the web. `src/products.json` stays the one
    source: the bots read it, they never hold a second copy of the data.
-7. **The apps store covers Windows, Linux and Android**, and add-ons and extensions are their own kind
+8. **Publisher account المستشار on the books store** (owner, 2026-12-04): it publishes the ملازم and
+   the 8-page summary, both **free for everyone**, and every download is served from our own site -
+   never from a third-party host. Same catalogue source as the web store and the Telegram bot.
+9. **The apps store covers Windows, Linux and Android**, and add-ons and extensions are their own kind
    (`app`, `ext`) rather than sub-types of anything else.
 8. **The AI product is a hosted site like any other** (owner, 2026-12-04): its own page, its own admin
    panel, its own URL in the same shape as every other hosted site. It is not a separate product surface
