@@ -234,6 +234,10 @@ Scope:
    subscribers. Paid templates are a **one-off purchase** the customer then owns and can download.
 5. A hosted site for **اتوم**, plus an apps-store account and a developer account under its own name, the
    same as the أحمد سامي ones.
+6. **The AI product is a hosted site like any other** (owner, 2026-12-04): its own page, its own admin
+   panel, its own URL in the same shape as every other hosted site. It is not a separate product surface
+   bolted onto the main site; it joins the hosted-site workstream with the same account type, dashboard
+   and URL scheme as the rest.
 
 ## Podcast platform
 
