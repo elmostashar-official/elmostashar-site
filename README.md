@@ -167,6 +167,26 @@ El Mostashar blog, not only the owner. Scope:
 - Moderation: **open decision for the owner** - review before publish, or publish-then-report. He did
   not specify it; do not decide it silently, ask when the blog work starts.
 
+## Subscription plans
+
+The platform has subscription plans covering hosting, ads and features. Tier names given by the owner,
+in the order he listed them:
+
+- برونزي (bronze)
+- فضي (silver)
+- ذهبي (gold)
+- بلاتينيوم (platinum)
+- ياقوتي (ruby)
+- ماسي (diamond)
+- Premium
+- Pro
+
+The list may be incomplete - his voice note cut off. Order, and what each tier includes (storage, ad
+share, features, price), are NOT specified yet. Do not invent limits or prices; ask when the plan work
+starts.
+
+Hypothesis only (not confirmed): the higher the plan, the bigger the site owner's ad revenue share.
+
 ## Advertising
 
 Hosting is not free for us, so ads are the platform's revenue: ad slots on the blog, the store, and
