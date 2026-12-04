@@ -57,7 +57,7 @@ PUB=os.environ.get('SITE_PUBLIC_ORIGIN','https://elmostashar.pages.dev')
 OUT='public'
 shutil.rmtree(OUT,ignore_errors=True); os.makedirs(OUT)
 E=html.escape; [shutil.copy(p,OUT) for p in __import__('glob').glob('src/static/google*.html')]
-shutil.copy('src/static/style.css',OUT); shutil.copy('src/static/app.js',OUT); shutil.copy('src/static/store.js',OUT); shutil.copy('src/static/account.js',OUT); shutil.copy('src/static/ai.js',OUT); shutil.copy('src/static/og.png',OUT)
+shutil.copy('src/static/style.css',OUT); shutil.copy('src/static/app.js',OUT); shutil.copy('src/static/store.js',OUT); shutil.copy('src/static/account.js',OUT); shutil.copy('src/static/ai.js',OUT);shutil.copy('src/static/listen.js',OUT); shutil.copy('src/static/og.png',OUT)
 import hashlib
 VER=hashlib.md5(open('src/static/style.css','rb').read()+open('src/static/app.js','rb').read()).hexdigest()[:8]
 PREFIX=os.environ.get('SITE_PREFIX','')
@@ -96,7 +96,7 @@ def page(L,name,title,body,desc=None,kind='website',ld=None,canon=None):
 <form class="sbox" action="{fn('search.html',L)}" method="get"><input type="search" name="q" placeholder="{t['ph']}" aria-label="{t['search']}"><button>{t['search']}</button></form><div class="ctrl">{sw}</div></div><nav class="main">{nav}</nav></header>
 <main>{body}</main>
 <footer><div class="soc">{soc}</div><p class="rights">{t['rights']}</p><p>{E(BRAND[L])}</p><p class="flinks"><a href="{fn('terms.html',L)}">{LEGAL[L][0]}</a> · <a href="{fn('privacy.html',L)}">{LEGAL[L][1]}</a></p><p class="credit">{E(CREDIT.get(L,CREDIT["en"]))}</p></footer>
-<script>window.MS={{copied:"{t['copied']}",lang:"{L}"}}</script><script src="{PREFIX}/app.js?v={VER}"></script><script src="{PREFIX}/store.js?v={VER}"></script><script data-goatcounter="https://elmostashar.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></body></html>'''
+<script>window.MS={{copied:"{t['copied']}",lang:"{L}"}}</script><script src="{PREFIX}/app.js?v={VER}"></script><script src="{PREFIX}/listen.js?v={VER}"></script><script src="{PREFIX}/store.js?v={VER}"></script><script data-goatcounter="https://elmostashar.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></body></html>'''
     write(L,name,h)
 def share(L,name,title):
     t=T[L]; u=BASE+fn(name,L); tt=up.quote(title+' - '+t['name']); l=up.quote(u)
@@ -195,7 +195,7 @@ for L in LANGS:
         ld={"@context":"https://schema.org","@type":"Article","headline":a['t'],"description":a['d'],"datePublished":a['date'],"inLanguage":"ar","author":{"@type":"Person","name":"أحمد سامي"},"publisher":{"@type":"Organization","name":"المستشار"},"image":BASE+"/og.png","mainEntityOfPage":BASE+fn(name,'ar')}
         vid=vembed(a['vid'],a['t']) if a.get('vid') else ''
         relh=('<section class="related"><h2>'+('اقرأ كمان' if True else '')+'</h2><div class="grid">'+''.join(acard(L,x) for x in rel)+'</div></section>') if rel else ''
-        body=f'''<article class="art" lang="ar" dir="rtl"><nav class="crumb"><a href="{home}">{t['home']}</a> / <a href="{fn('blog.html',L)}">{t['blog']}</a> / <a href="{fn('blog.html',L)}#{a['cat']}">{CATS[a['cat']][0]}</a></nav><h1>{E(a['t'])}</h1><p class="meta"><time datetime="{a['date']}">{a['date']}</time> · {CATS[a['cat']][0]} · {t['by']} <a href="{fn(AUTHOR_ID+'.html',L)}">{t['author']}</a></p>
+        body=f'''<article class="art" lang="ar" dir="rtl"><nav class="crumb"><a href="{home}">{t['home']}</a> / <a href="{fn('blog.html',L)}">{t['blog']}</a> / <a href="{fn('blog.html',L)}#{a['cat']}">{CATS[a['cat']][0]}</a></nav><h1>{E(a['t'])}</h1><p class="meta"><time datetime="{a['date']}">{a['date']}</time> · {CATS[a['cat']][0]} · {t['by']} <a href="{fn(AUTHOR_ID+'.html',L)}">{t['author']}</a></p><p class="listenrow"><button type="button" class="btn ghost" id="art-listen" data-key="{a['id']}">{t['listen']}</button></p>
 {render(a['b'])}{vid}{share(L,name,a['t'])}{relh}</article>'''
         page(L,name,a['t'],body,a['d'],'article',ld,fn(name,'ar')); S[L].append(dict(t=a['t'],u=fn(name,L),k=CATS[a['cat']][0],y=''))
     chips=f'<a href="#all">الكل</a>'+''.join(f'<a href="#{k}">{v[0]}</a>' for k,v in CATS.items())
