@@ -58,7 +58,7 @@ for _s in SECTIONS.values():
 SOC=[(k,FB(n),u) for k,n,u in SOC]
 RTL=lambda L: LANGS[L][1]=='rtl'
 ARW=lambda L: '←' if RTL(L) else '→'
-BASE='https://elmostashar.web.app'
+BASE='https://elmostashar.pages.dev'
 # Public origin used inside the exported JSON (products catalogue, article index).
 PUB=os.environ.get('SITE_PUBLIC_ORIGIN','https://elmostashar.pages.dev')
 OUT='public'
@@ -135,7 +135,7 @@ def page_html(L,name,title,body,desc=None,kind='website',ld=None,canon=None):
 <form class="sbox" action="{fn('search.html',L)}" method="get"><input type="search" name="q" placeholder="{t['ph']}" aria-label="{t['search']}"><button>{t['search']}</button></form><div class="ctrl">{sw}</div></div><nav class="main">{nav}</nav></header>
 <main>{('<div class="sboxwrap" id="store-search"><input type="search" placeholder="ابحث في المتجر" aria-label="بحث في المتجر" autocomplete="off"><div class="sresults" role="listbox" hidden></div></div>' if name.startswith(('storepage','books','apps','extensions','seller-')) else '')}{body}</main>
 <footer><div class="soc">{soc}</div><p class="rights">{t['rights']}</p><p>{E(BRAND[L])}</p><p class="flinks"><a href="{fn('terms.html',L)}">{LEGAL[L][0]}</a> · <a href="{fn('privacy.html',L)}">{LEGAL[L][1]}</a> · <a href="{fn('legal.html',L)}">{LR.IDX['ar'][0] if L=='ar' else LR.IDX['en'][0]}</a> · <a href="/ar/terms-privacy/">الشروط وسياسة الخصوصية (استخدام المحتوى)</a> · <a href="https://mostashar-bots.elmostashar-official.workers.dev/credits" rel="noopener">المصادر والشكر</a></p><p class="credit">{E(CREDIT.get(L,CREDIT["en"]))}</p></footer>
-<script>window.MS={{copied:"{t['copied']}",lang:"{L}"}}</script><script src="{PREFIX}/app.js?v={VER}"></script><script src="{PREFIX}/listen.js?v={VER}"></script><script src="{PREFIX}/laws.js?v={VER}"></script><script src="{PREFIX}/store.js?v={VER}"></script><script src="{PREFIX}/ads.js?v={VER}" defer></script><script src="{PREFIX}/detail.js?v={VER}" defer></script><script src="{PREFIX}/search.js?v={VER}" defer></script><script data-goatcounter="https://elmostashar.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></body></html>'''
+<script>window.MS={{copied:"{t['copied']}",lang:"{L}"}}</script><script src="{PREFIX}/app.js?v={VER}"></script><script src="{PREFIX}/listen.js?v={VER}"></script><script src="{PREFIX}/laws.js?v={VER}"></script><script src="{PREFIX}/store.js?v={VER}"></script><script src="{PREFIX}/ads.js?v={VER}" defer></script><script src="{PREFIX}/detail.js?v={VER}" defer></script><script src="{PREFIX}/search.js?v={VER}" defer></script><script>window.goatcounter={{path:function(p){{return location.hostname+p}}}}</script><script data-goatcounter="https://elmostashar.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></body></html>'''
     return h
 
 
