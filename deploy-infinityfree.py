@@ -5,6 +5,7 @@ InfinityFree has no git deploy and no rsync, so this walks public/ and
 uploads every file. Parallel connections keep it to a few minutes.
 """
 import ftplib
+import hashlib
 import os
 import sys
 import time
@@ -47,6 +48,10 @@ def conn():
 def upload(task):
     dirpath, name, parts = task
     key = '/'.join(parts + [name])
+    try:
+        key = key + '|' + hashlib.md5(open(os.path.join(dirpath, name), 'rb').read()).hexdigest()[:10]
+    except Exception:
+        pass
     if key in done or (BUDGET and time.time() - start > BUDGET):
         return
     try:
