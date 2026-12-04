@@ -24,7 +24,16 @@ from articles13 import A13
 from articles14 import A14
 from articles15 import A15
 from articles16 import A16
-ARTICLES=A1+A2+A3+A4+A5+A6+A7+A8+A9+A10+A11+A12+A13+A14+A15+A16
+from articles17 import A17
+ARTICLES=A1+A2+A3+A4+A5+A6+A7+A8+A9+A10+A11+A12+A13+A14+A15+A16+A17
+# auto-load any later parts (articles18.py, articles19.py, ...) so new content
+# only needs a new file, not a build.py edit
+import importlib as _il
+_n=18
+while True:
+    try: ARTICLES+=getattr(_il.import_module(f'articles{_n}'),f'A{_n}')
+    except ModuleNotFoundError: break
+    _n+=1
 # interleave for variety: newest-added first is decided by sequence number
 for _n,_a in enumerate(ARTICLES): _a['seq']=_n; _a['date']='2026-12-03'
 CATS={'law':('القانون','شروحات وملخصات من مواد كلية الحقوق'),'study':('المذاكرة والتعلم','طرق مذاكرة وخطط مراجعة'),'nvda':('NVDA','قارئ الشاشة على ويندوز'),'jieshuo':('جي شو','قارئ الشاشة على أندرويد'),'android':('أندرويد','إعدادات ونصايح للموبايل'),'windows':('ويندوز','اختصارات وصيانة ونصايح'),'books':('الكتب','ملخصات ومراجعات'),'devices':('الأجهزة','مميزات وعيوب واختيار'),}
