@@ -1,8 +1,8 @@
 /* Instant store search: books, apps, seller pages. Arabic + English, keyboard and phone friendly. */
 (function () {
-  var data = window.MS_SEARCH || [];
   var box = document.getElementById('store-search');
-  if (!box || !data.length) return;
+  if (!box) return;
+  var data = window.MS_SEARCH || [];
   var input = box.querySelector('input');
   var panel = box.querySelector('.sresults');
 
@@ -12,7 +12,10 @@
       .replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي')
       .replace(/ة/g, 'ه').replace(/\s+/g, ' ').trim();
   }
-  data.forEach(function (it) { it._n = norm(it.t_ar) + ' ' + norm(it.t_en) + ' ' + norm(it.kind); });
+  function prepare() {
+    data.forEach(function (it) { it._n = norm(it.t_ar) + ' ' + norm(it.t_en) + ' ' + norm(it.kind) + ' ' + norm(it.id); });
+  }
+  if (data.length) prepare();
 
   var sel = -1, lastMs = 0, lastCount = 0;
   function run() {
@@ -38,6 +41,7 @@
     rows.forEach(function (r, i) { r.classList.toggle('sel', i === sel); });
     rows[sel].scrollIntoView({ block: 'nearest' });
   }
+  function bind() {
   input.addEventListener('input', run);
   input.addEventListener('focus', run);
   input.addEventListener('keydown', function (e) {
@@ -51,4 +55,10 @@
   document.addEventListener('click', function (e) {
     if (!box.contains(e.target)) panel.hidden = true;
   });
+  }
+  if (data.length) { bind(); return; }
+  fetch('/store/search.json', { cache: 'force-cache' })
+    .then(function (r) { return r.json(); })
+    .then(function (j) { data = window.MS_SEARCH = j || []; prepare(); bind(); })
+    .catch(function () {});
 })();
