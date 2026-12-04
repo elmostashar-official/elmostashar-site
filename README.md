@@ -113,6 +113,9 @@ The three stores:
    (developer).
 
 Each account type gets its own registration flow and its own dashboard, appropriate to its store.
+Seller accounts are **siloed per store**: a developer account reaches only the apps and add-ons store,
+a publisher account only the books store, a merchant account only the main products store. There is no
+cross-store access.
 
 Platform commission on sales is 1-2%; the drafted terms state **2%** and the owner can adjust it.
 The legal pages are drafted early since they block nothing.
