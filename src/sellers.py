@@ -7,6 +7,12 @@ SELLERS = [
       bio={'ar': 'مؤسس منصة المستشار ومعد محتواها. طالب في كلية الحقوق، بينشر شروحات مواد وملازم وأدوات بتساعد الطلبة.',
            'en': 'Founder of El Mostashar and its content editor. A law student publishing subject explanations, study notes and tools for students.'},
       since='2026'),
+ dict(id='mostashar',
+      name={'ar': 'المستشار', 'en': 'El Mostashar'},
+      roles=['publisher', 'developer'],
+      bio={'ar': 'حساب المستشار الرسمي على متجر الكتب ومتجر التطبيقات. بينشر الملازم والملخصات والتطبيقات مجانًا للجميع، والتحميل كله من موقعنا نفسه.',
+           'en': 'The official El Mostashar account on the books store and the apps store. Publishes the study notes, summaries and apps free for everyone, with every download served from our own site.'},
+      since='2026'),
 ]
 ROLE = {
  'developer': {'ar': 'حساب مطور', 'en': 'Developer account', 'store': 'apps'},

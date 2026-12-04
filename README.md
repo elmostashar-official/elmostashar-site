@@ -238,12 +238,11 @@ Scope:
    store, one for the apps store, one for the books store - same catalogue, same rules, same product
    ids. The store must exist identically on Telegram and on the web. `src/products.json` stays the one
    source: the bots read it, they never hold a second copy of the data.
-9. **Naming - superseded reading, on hold (owner, 2026-12-04).** First reading: developer account and
-   developer page under أحمد سامي, books publisher page under المستشار. Correction straight from him:
-   **both identities exist on both stores** - the books store gets two publisher pages (المستشار and
-   أحمد سامي) and the apps store gets two developer pages (المستشار and أحمد سامي). He is confirming
-   the reading; **do not build either version until he does.** Whatever the outcome, the two
-   identities are always separate pages with separate slugs, never merged into one.
+9. **Naming - CONFIRMED (owner, 2026-12-04): both identities exist on both stores.** Books store has
+   two publisher pages (المستشار and أحمد سامي), apps store has two developer pages (المستشار and
+   أحمد سامي), all separate pages with separate Latin slugs. Built: `seller-mostashar-publisher`,
+   `seller-mostashar-developer` alongside the existing `seller-ahmed-sami-*` pages. Never merge the
+   two identities into one page or one slug.
 10. **Publisher account المستشار on the books store** (owner, 2026-12-04): it publishes the ملازم and
    the 8-page summary, both **free for everyone**, and every download is served from our own site -
    never from a third-party host. Same catalogue source as the web store and the Telegram bot.
