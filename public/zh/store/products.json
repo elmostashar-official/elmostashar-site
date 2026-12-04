@@ -116,6 +116,22 @@
       "price_egp": 0,
       "currency": "EGP",
       "url": "https://elmostashar.pages.dev/zh/store/book-judicial-admin-summary"
+    },
+    {
+      "id": "mostashar-app",
+      "kind": "app",
+      "deliverable": "file",
+      "draft": true,
+      "title": "تطبيق المستشار",
+      "description": "تطبيق المستشار للموبايل: الملازم والكتب والقوانين في مكان واحد. قيد الإنشاء.",
+      "features": [
+        "واجهة عربية",
+        "تحميل الملازم",
+        "قارئ القوانين"
+      ],
+      "price_egp": 0,
+      "currency": "EGP",
+      "url": "https://elmostashar.pages.dev/zh/store/mostashar-app"
     }
   ]
 }

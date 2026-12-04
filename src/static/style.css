@@ -143,3 +143,52 @@ footer p{max-width:720px;margin:.8rem auto 0;font-size:.88rem;color:var(--mut)}.
 .adlink span{color:#5b6675;font-size:.9rem;display:block}
 [data-theme="dark"] .adcard{background:#151a22;border-color:#26303d}
 [data-theme="dark"] .adlink span{color:#9aa6b5}
+
+/* Google-shaped detail pages (books + apps), El Mostashar branding */
+.gplay{max-width:900px;margin:0 auto}
+.ghead{display:flex;gap:22px;align-items:flex-start;flex-wrap:wrap;margin:18px 0 26px}
+.cover{width:180px;border-radius:10px;box-shadow:0 6px 20px rgba(15,61,62,.18);display:block}
+.appicon{width:104px;height:104px;border-radius:22px;box-shadow:0 6px 18px rgba(15,61,62,.18);display:block;object-fit:cover}
+.cover.ph,.appicon.ph{display:flex;align-items:center;justify-content:center;background:#eef4f4;color:#5b6675;font-size:.85rem;text-align:center;padding:10px}
+.gmeta{flex:1;min-width:240px}
+.gmeta h1{margin:.1em 0 .2em;font-size:1.7rem;line-height:1.4}
+.gauthor{margin:0 0 8px;color:#0f4c81;font-weight:700}
+.gauthor a{color:inherit;text-decoration:none}
+.rate{display:flex;align-items:center;gap:8px;margin:6px 0}
+.stars{color:#e2a400;letter-spacing:2px}
+.stars.empty{color:#c9d1d9}
+.gfmt{margin:6px 0;color:#5b6675;font-size:.92rem}
+.price{font-size:1.15rem;font-weight:700;margin:8px 0}
+.price.free{color:#0a7d43}
+.gcta{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.btn.big{padding:11px 26px;border-radius:999px;font-weight:700}
+.gsec{border-top:1px solid #e3e7ee;padding:20px 0}
+.gsec h2{font-size:1.15rem;margin:0 0 12px}
+.dlist{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px 24px;margin:0}
+.drow{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed #eef1f5;padding:6px 0}
+.drow dt{color:#5b6675;margin:0}
+.drow dd{margin:0;font-weight:600}
+.grow{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.gcard{display:block;text-decoration:none;color:inherit;border:1px solid #e3e7ee;border-radius:12px;padding:10px;background:#fff}
+.gcard h3{font-size:.95rem;margin:8px 0 4px;line-height:1.4}
+.gcard p{font-size:.82rem;color:#5b6675;margin:0}
+.thumb{width:100%;border-radius:8px;display:block}
+.thumb.ph{aspect-ratio:3/4;display:flex;align-items:center;justify-content:center;background:#eef4f4;font-size:.75rem;color:#5b6675}
+.shots{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px}
+.shots img{height:220px;border-radius:10px;border:1px solid #e3e7ee}
+[data-theme="dark"] .gcard{background:#151a22;border-color:#26303d}
+[data-theme="dark"] .gsec{border-color:#26303d}
+[data-theme="dark"] .drow{border-color:#26303d}
+
+/* store search */
+.sboxwrap{position:relative;max-width:520px;margin:14px 0 22px}
+.sboxwrap input{width:100%;padding:12px 16px;border:1px solid #d7dee8;border-radius:999px;font:inherit;background:#fff}
+.sresults{position:absolute;z-index:40;inset-inline:0;top:calc(100% + 6px);background:#fff;border:1px solid #e3e7ee;border-radius:12px;box-shadow:0 12px 30px rgba(15,61,62,.14);overflow:hidden}
+.srow{display:flex;justify-content:space-between;gap:10px;padding:11px 14px;text-decoration:none;color:inherit;border-bottom:1px solid #f1f4f8}
+.srow:last-child{border-bottom:0}
+.srow span{color:#5b6675;font-size:.8rem}
+.srow.sel,.srow:hover{background:#eef4fb}
+.srow.empty{color:#5b6675;justify-content:center}
+[data-theme="dark"] .sresults{background:#151a22;border-color:#26303d}
+[data-theme="dark"] .srow{border-color:#26303d}
+[data-theme="dark"] .sboxwrap input{background:#151a22;border-color:#26303d;color:#e8eef5}

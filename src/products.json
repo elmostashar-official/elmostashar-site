@@ -134,7 +134,8 @@
           "Print-ready PDF",
           "Direct download from El Mostashar"
         ]
-      }
+      },
+      "cover": "/covers/judicial-admin-simplified.jpg"
     },
     {
       "id": "book-judicial-admin-question-bank",
@@ -164,7 +165,8 @@
           "366 objective questions",
           "666 pages"
         ]
-      }
+      },
+      "cover": "/covers/judicial-admin-question-bank.jpg"
     },
     {
       "id": "book-judicial-admin-summary",
@@ -193,6 +195,39 @@
           "8 pages",
           "Fast pre-exam review",
           "Direct download"
+        ]
+      },
+      "cover": "/covers/judicial-admin-summary.jpg"
+    },
+    {
+      "id": "mostashar-app",
+      "kind": "app",
+      "draft": true,
+      "seller": "mostashar",
+      "platform": "android",
+      "price": 0,
+      "free": true,
+      "version": "0.1",
+      "size": "—",
+      "downloads": "0",
+      "title": {
+        "ar": "تطبيق المستشار",
+        "en": "El Mostashar app"
+      },
+      "desc": {
+        "ar": "تطبيق المستشار للموبايل: الملازم والكتب والقوانين في مكان واحد. قيد الإنشاء.",
+        "en": "The El Mostashar mobile app: notes, books and laws in one place. In progress."
+      },
+      "features": {
+        "ar": [
+          "واجهة عربية",
+          "تحميل الملازم",
+          "قارئ القوانين"
+        ],
+        "en": [
+          "Arabic UI",
+          "Notes downloads",
+          "Laws reader"
         ]
       }
     }

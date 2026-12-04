@@ -8,6 +8,7 @@ import store as ST
 import laws as LW
 import legal_roles as LR
 import sellers as SL
+import detail as DT
 import account as AC
 import ai as AI
 from lang import LANGS
@@ -67,6 +68,11 @@ shutil.copy('src/static/library-books-ar.html',OUT+'/ar/library/books/index.html
 _os.makedirs(OUT+'/dl',exist_ok=True)
 for _f in __import__('glob').glob('src/downloads/*.pdf'):
     shutil.copy(_f,OUT+'/dl')
+_os.makedirs(OUT+'/covers',exist_ok=True)
+for _f in __import__('glob').glob('src/covers/*.jpg'):
+    shutil.copy(_f,OUT+'/covers')
+for _f in ('detail.js','search.js'):
+    shutil.copy('src/static/'+_f,OUT)
 for _L in LANGS:
     try: _os.remove(OUT+f'/{_L}/store/books.html')
     except OSError: pass
@@ -92,10 +98,16 @@ def route(name):
     if stem.startswith('p-'): return '/store/'+stem[2:]
     return '/'+stem
 def fn(name,L): return f'{PREFIX}/{L}{route(name)}'
+def write_at(L, path, content):
+    """Write a page at an explicit path under /<L>/, e.g. /store/books/details/<slug>/."""
+    p=OUT+f'/{L}'+path+('index.html' if path.endswith('/') else '')
+    os.makedirs(os.path.dirname(p),exist_ok=True); open(p,'w',encoding='utf-8').write(content)
+    return p
+
 def write(L,name,content):
     p=OUT+f'/{L}'+(route(name) or '/index')+'.html'
     os.makedirs(os.path.dirname(p),exist_ok=True); open(p,'w',encoding='utf-8').write(content)
-def page(L,name,title,body,desc=None,kind='website',ld=None,canon=None):
+def page_html(L,name,title,body,desc=None,kind='website',ld=None,canon=None):
     t=T[L]; d=desc or BRAND[L]
     nav=''.join(f'<a href="{fn(h,L)}">{x}</a>' for h,x in [('index.html',t['home']),('blog.html',t['blog']),('about.html',t['about']),('contact.html',t['contact']),('year-3.html',t['years']),('sections.html',t['sectionslabel']),('apps.html',t['apps']),('extensions.html',t['ext']),('books.html',ST.t(L,'books')),('library.html',t['lib']),('videos.html',t['videos']),('laws.html','القوانين' if L=='ar' else 'Laws'),('ai.html','AI')])
     sw='<details class="langs"><summary aria-label="Language">🌐 '+LANGS[L][0]+'</summary><div>'+''.join(f'<a href="{fn(name,c)}" hreflang="{c}" lang="{c}">{v[0]}</a>' for c,v in LANGS.items())+'</div></details><button type="button" class="theme" id="theme" aria-label="Light / Dark">◐</button>'
@@ -110,10 +122,22 @@ def page(L,name,title,body,desc=None,kind='website',ld=None,canon=None):
 <script>try{{var th=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=th}}catch(e){{}}</script><link rel="icon" href="{PREFIX}/icon.svg"><link rel="stylesheet" href="{PREFIX}/style.css?v={VER}"></head><body>
 <header class="top"><div class="bar"><a class="logo" href="{fn('index.html',L)}"><span class="mark">{'م' if L in ('ar','fa') else 'M'}</span><span>{t['name']}</span></a>
 <form class="sbox" action="{fn('search.html',L)}" method="get"><input type="search" name="q" placeholder="{t['ph']}" aria-label="{t['search']}"><button>{t['search']}</button></form><div class="ctrl">{sw}</div></div><nav class="main">{nav}</nav></header>
-<main>{body}</main>
+<main>{('<div class="sboxwrap" id="store-search"><input type="search" placeholder="ابحث في المتجر" aria-label="بحث في المتجر" autocomplete="off"><div class="sresults" role="listbox" hidden></div></div>' if name.startswith(('storepage','books','apps','extensions','seller-')) else '')}{body}</main>
 <footer><div class="soc">{soc}</div><p class="rights">{t['rights']}</p><p>{E(BRAND[L])}</p><p class="flinks"><a href="{fn('terms.html',L)}">{LEGAL[L][0]}</a> · <a href="{fn('privacy.html',L)}">{LEGAL[L][1]}</a> · <a href="{fn('legal.html',L)}">{LR.IDX['ar'][0] if L=='ar' else LR.IDX['en'][0]}</a></p><p class="credit">{E(CREDIT.get(L,CREDIT["en"]))}</p></footer>
-<script>window.MS={{copied:"{t['copied']}",lang:"{L}"}}</script><script src="{PREFIX}/app.js?v={VER}"></script><script src="{PREFIX}/listen.js?v={VER}"></script><script src="{PREFIX}/laws.js?v={VER}"></script><script src="{PREFIX}/store.js?v={VER}"></script><script src="{PREFIX}/ads.js?v={VER}" defer></script><script data-goatcounter="https://elmostashar.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></body></html>'''
-    write(L,name,h)
+<script>window.MS={{copied:"{t['copied']}",lang:"{L}"}}</script><script src="{PREFIX}/app.js?v={VER}"></script><script src="{PREFIX}/listen.js?v={VER}"></script><script src="{PREFIX}/laws.js?v={VER}"></script><script src="{PREFIX}/store.js?v={VER}"></script><script src="{PREFIX}/ads.js?v={VER}" defer></script><script src="{PREFIX}/detail.js?v={VER}" defer></script><script src="{PREFIX}/search.js?v={VER}" defer></script><script data-goatcounter="https://elmostashar.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></body></html>'''
+    return h
+
+
+def page(L,name,title,body,desc=None,kind='website',ld=None,canon=None):
+    write(L,name,page_html(L,name,title,body,desc,kind,ld,canon))
+
+
+def page_at(L,path,title,body,desc=None,kind='website',ld=None,canon=None):
+    """Write a page at an explicit path; language alternates are rewritten to that path."""
+    h=page_html(L,'index.html',title,body,desc,kind,ld,canon)
+    for c in LANGS:
+        h=h.replace(BASE+fn('index.html',c), BASE+f'{PREFIX}/{c}{path}')
+    return write_at(L,path,h)
 def share(L,name,title):
     t=T[L]; u=BASE+fn(name,L); tt=up.quote(title+' - '+t['name']); l=up.quote(u)
     return f'<div class="share"><span>{t["share"]}</span><a target="_blank" rel="noopener" href="https://wa.me/?text={tt}%20{l}">{t["wa"]}</a><a target="_blank" rel="noopener" href="https://t.me/share/url?url={l}&text={tt}">{t["tg"]}</a><button type="button" data-copy="{E(u)}">{t["copy"]}</button><button type="button" class="like" data-like="{E(fn(name,"ar"))}" data-liketxt="{t["like"]}">♡ <b>{t["like"]}</b></button></div>'
@@ -146,7 +170,7 @@ for _a in ARTICLES:
 for _l in ('storepage','apps','extensions','cart','account'):
     pass
 _rl += ['/ar/storepage /ar/store/ 301','/ar/apps /ar/store/apps 301','/ar/extensions /ar/store/extensions 301']
-open(OUT+'/_redirects','w',encoding='utf-8').write('\n'.join(_rl)+'\n')
+open(OUT+'/_redirects','w',encoding='utf-8').write('\n'.join(dict.fromkeys(_rl))+'\n')
 
 S={c:[] for c in LANGS}
 for L in LANGS:
@@ -221,6 +245,70 @@ for L in LANGS:
                          'title':ST.pick(_p['title'],L),'description':ST.pick(_p['desc'],L),'features':ST.pick(_p['features'],L) or [],
                          'price_egp':_p.get('price'),'currency':'EGP','url':PUB+'/'+L+route(f'p-{_p["id"]}.html')} for _p in ST.PRODUCTS]}
     open(OUT+f'/{L}/store/products.json','w',encoding='utf-8').write(json.dumps(_prods,ensure_ascii=False,indent=2))
+    # ---- Google-shaped routes: book details per title, apps details/dev and publisher by query id ----
+    _books=[x for x in ST.PRODUCTS if ST.store_of(x)=='books']
+    _apps=[x for x in ST.PRODUCTS if x.get('kind')=='app']
+    _bslug=lambda x: (x['id'][5:] if x['id'].startswith('book-') else x['id'])
+    _bpath=lambda x: f'/store/books/details/{_bslug(x)}'
+    _bcanon=lambda x: f'{PREFIX}/{L}{_bpath(x)}?id={x["id"]}'
+    for _x in _books:
+        _others=[y for y in _books if y['id']!=_x['id']]
+        _pub=[y for y in _others if (y.get('seller') or 'ahmed-sami')==(_x.get('seller') or 'ahmed-sami')]
+        _sim=[y for y in _others if y not in _pub][:4]
+        _b=DT.book_detail_body(L,_x,fn,siblings=_sim,more_from=_pub[:4],
+                               href_of=lambda y: f'{PREFIX}/{L}{_bpath(y)}')
+        page_at(L,_bpath(_x)+'/',ST.pick(_x['title'],L),_b,desc=ST.pick(_x.get('desc'),L),kind='product',canon=_bcanon(_x))
+        S[L].append(dict(t=ST.pick(_x['title'],L),u=_bcanon(_x),k=t['section'],y=''))
+    _amap={x['id']: DT.app_detail_body(L,x,fn,siblings=[y for y in _apps if y['id']!=x['id']][:4],
+            href_of=lambda y: f'{PREFIX}/{L}/store/apps/details?id={y["id"]}',
+            dev_href=f'{PREFIX}/{L}/store/apps/dev?id={x.get("seller") or "mostashar"}') for x in _apps}
+    page_at(L,'/store/apps/details/',ST.t(L,'apps'),
+            '<div id="detail-host"></div><script>window.MS_DETAILS='+json.dumps(_amap,ensure_ascii=False)+
+            ';window.MS_LISTTITLE='+json.dumps(ST.t(L,'apps'),ensure_ascii=False)+'</script>',
+            canon=f'{PREFIX}/{L}/store/apps/details')
+    _dmap={}
+    _pmap={}
+    for _sel in SL.SELLERS:
+        _mine_apps=[x for x in _apps if (x.get('seller') or 'ahmed-sami')==_sel['id']]
+        _mine_books=[x for x in _books if (x.get('seller') or 'ahmed-sami')==_sel['id']]
+        _nm=_sel['name']['ar'] if L=='ar' else _sel['name']['en']
+        _bio=_sel['bio']['ar'] if L=='ar' else _sel['bio']['en']
+        if 'developer' in _sel['roles']:
+            _dmap[_sel['id']]=(f'<h1>{E(_nm)}</h1><p class="meta"><span class="tag">{E(SL.ROLE["developer"]["ar"] if L=="ar" else SL.ROLE["developer"]["en"])}</span></p>'
+                               f'<p>{E(_bio)}</p>'+(ST.store_index_body(L,fn,_mine_apps) if _mine_apps else f'<p class="note">{SL.tx(L,"none")}</p>'))
+        if 'publisher' in _sel['roles']:
+            _pmap[_sel['id']]=(f'<h1>{E(_nm)}</h1><p class="meta"><span class="tag">{E(SL.ROLE["publisher"]["ar"] if L=="ar" else SL.ROLE["publisher"]["en"])}</span></p>'
+                               f'<p>{E(_bio)}</p>'+(ST.store_index_body(L,fn,_mine_books) if _mine_books else f'<p class="note">{SL.tx(L,"none")}</p>'))
+    page_at(L,'/store/apps/dev/',ST.t(L,'apps'),
+            '<div id="detail-host"></div><script>window.MS_DETAILS='+json.dumps(_dmap,ensure_ascii=False)+'</script>',
+            canon=f'{PREFIX}/{L}/store/apps/dev')
+    page_at(L,'/store/books/publisher/',ST.t(L,'books'),
+            '<div id="detail-host"></div><script>window.MS_DETAILS='+json.dumps(_pmap,ensure_ascii=False)+'</script>',
+            canon=f'{PREFIX}/{L}/store/books/publisher')
+    # store search index (one file, all three stores + seller pages)
+    _si=[]
+    for _x in ST.PRODUCTS:
+        if ST.store_of(_x)=='books': _u=f'{PREFIX}/{L}{_bpath(_x)}?id={_x["id"]}'
+        elif _x.get('kind')=='app': _u=f'{PREFIX}/{L}/store/apps/details?id={_x["id"]}'
+        else: _u=fn(f'p-{_x["id"]}.html',L)
+        _si.append(dict(t_ar=ST.pick(_x['title'],'ar'),t_en=ST.pick(_x['title'],'en'),kind=ST.kind_label(_x,L),url=_u,store=ST.store_of(_x)))
+    for _sel in SL.SELLERS:
+        for _role in _sel['roles']:
+            if _role=='developer': _u=f'{PREFIX}/{L}/store/apps/dev?id={_sel["id"]}'
+            elif _role=='publisher': _u=f'{PREFIX}/{L}/store/books/publisher?id={_sel["id"]}'
+            else: continue
+            _si.append(dict(t_ar=_sel['name']['ar']+' - '+SL.ROLE[_role]['ar'],t_en=_sel['name']['en']+' - '+SL.ROLE[_role]['en'],
+                            kind=SL.ROLE[_role]['ar'],url=_u,store='seller'))
+    _os.makedirs(OUT+'/store',exist_ok=True)
+    open(OUT+'/store/search.json','w',encoding='utf-8').write(json.dumps(_si,ensure_ascii=False))
+    # redirects from the old store shapes to the Google shapes
+    for _x in _books:
+        _rl.append(f'/{L}/store/{_bslug(_x)} /{L}{_bpath(_x)}?id={_x["id"]} 301')
+        _rl.append(f'/{L}/store/p-{_x["id"]} /{L}{_bpath(_x)}?id={_x["id"]} 301')
+    for _sel in SL.SELLERS:
+        if 'developer' in _sel['roles']: _rl.append(f'/{L}/seller-{_sel["id"]}-developer /{L}/store/apps/dev?id={_sel["id"]} 301')
+        if 'publisher' in _sel['roles']: _rl.append(f'/{L}/seller-{_sel["id"]}-publisher /{L}/store/books/publisher?id={_sel["id"]} 301')
+
     body=f'<h1>{t["author"]}</h1><p>{t["authorbio"]}</p><h2>{t["content"]}</h2><div class="grid">'+''.join(card(L,f'video-{x[0]}.html',vt(x),t['video'],th(x[0])) for x in V)+'</div>'
     page(L,AUTHOR_ID+'.html',t['author'],body); S[L].append(dict(t=t['author'],u=fn(AUTHOR_ID+'.html',L),k=t['authorlabel'],y=''))
     # blog
