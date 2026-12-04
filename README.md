@@ -70,10 +70,21 @@ The owner wants Google-Play-shaped URLs, from two Play links he sent:
     /store/apps/details?id=<app-id>
     /store/apps/dev?id=<developer-id>
 
-He is confirming the exact shape. Plan once confirmed: the same pattern for the three stores -
-apps `details`/`dev`, books `details`/`publisher`, and the audio store `details`/`author` - with every
-old path 301/308 redirecting to the new one so nothing already published or linked breaks. Nothing is
-committed to these routes until he confirms; the current paths (`/ar/store/<slug>`) stay live.
+**CONFIRMED by the owner (2026-12-04):** Google-Play shape with a readable Latin slug instead of a
+numeric id. Approved examples: `/store/apps/details?id=mostashar-notes` and
+`/store/apps/dev?id=ahmed-samy`. The Arabic display name lives on the page; the URL slug is Latin so it
+survives every transport.
+
+Mirror for all three stores:
+
+    apps:   /store/apps/details?id=<slug>     /store/apps/dev?id=<developer-slug>
+    books:  /store/books/details?id=<slug>    /store/books/publisher?id=<publisher-slug>
+    audio:  /store/audio/details?id=<slug>    /store/audio/author?id=<author-slug>
+
+Every old path keeps working: static redirects (Pages `_redirects`, 301/308) from `/ar/store/<slug>`,
+`/ar/store/p-<slug>` and the pre-store paths to the new URLs, so nothing already published or linked
+breaks. The query-string routes are rendered client-side from `store/products.json` (one file, so the
+page and the bot never disagree).
 
 ## Pending work
 
@@ -105,6 +116,11 @@ Carried over / housekeeping:
   `elmostashar-official.github.io`.
 - Store polish: cart empty state needs a "browse the store" link; the store landing heading still says
   "متجر التطبيقات" and should become "المتجر" once the real catalogue lands.
+- Three-store state (2026-12-04): main store `/ar/store/` live; books store `/ar/store/books` live with
+  its own catalogue filter (`kind: book`, publisher account type); apps `/ar/store/apps` and add-ons
+  `/ar/store/extensions` are live but empty until products of those kinds exist (they now filter by
+  kind instead of showing the whole catalogue, and show an empty-state line). Books store has one
+  draft book product as the shape reference. Store landing heading fix still open.
 
 ## Three stores and platform terms
 
