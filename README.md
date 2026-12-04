@@ -162,8 +162,23 @@ El Mostashar blog, not only the owner. Scope:
 - Author accounts, and an article editor / dashboard per author.
 - Author attribution on every article: "written by <author name>", plus the publish date and time and a
   last-edited date and time, all in the article template.
+- Clicking an author's name opens their author page, listing all of that author's articles like a
+  personal blog.
 - Moderation: **open decision for the owner** - review before publish, or publish-then-report. He did
   not specify it; do not decide it silently, ask when the blog work starts.
+
+## Advertising
+
+Hosting is not free for us, so ads are the platform's revenue: ad slots on the blog, the store, and
+every hosted site (and sub-blogs). This is a platform capability, not a per-page patch.
+
+Open decisions for the owner, do not settle silently:
+
+- Which ad network (AdSense, an alternative, or direct/sponsor slots).
+- The revenue split with hosted-site owners.
+
+Keep AdSense-style policy compliance in mind, especially alongside open publishing - user-generated
+content on pages with ads needs moderation that satisfies the network's rules.
 
 ## Legal coverage across the platform
 
