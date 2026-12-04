@@ -323,8 +323,8 @@ for L in LANGS:
             title=_x.get('title'), description=_x.get('desc'), features=_x.get('features'),
             price=_x.get('price'), currency='EGP', free=bool(_x.get('free') or _x.get('price')==0),
             draft=bool(_x.get('draft')), seller=_x.get('seller') or 'ahmed-sami',
-            pages=_x.get('pages'), cover=(BASE+_x['cover']) if _x.get('cover') else None,
-            download_url=(BASE+_x['file']) if _x.get('file') else None,
+            pages=_x.get('pages'), cover=((_x['cover'] if str(_x['cover']).startswith('http') else BASE+_x['cover']) if _x.get('cover') else None),
+            download_url=(_x['file'] if str(_x['file']).startswith('http') else BASE+_x['file']) if _x.get('file') else None,
             url=BASE+_url))
     open(OUT+'/store/catalogue.json','w',encoding='utf-8').write(json.dumps(_cat,ensure_ascii=False,indent=2))
     # redirects from the old store shapes to the Google shapes

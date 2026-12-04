@@ -329,8 +329,8 @@
         "en": "El Mostashar for Desktop"
       },
       "description": {
-        "ar": "تطبيق ويندوز بيجمع كل حاجة على المستشار في مكان واحد: المقالات، والملازم، والقوانين، والأدوات. نافذة واحدة، وسجل خطوات بيوريك كل خطوة بتتنفذ.\n\nالملف مش موقّع رقميًا، فوندوز هيعرض تحذير SmartScreen أول مرة تفتحه. ده طبيعي: دوس More info وبعدين Run anyway.\n\nالإصدار 0.3، لوندوز ١٠ و١١ (٦٤ بت).",
-        "en": "The El Mostashar desktop app for Windows: articles, study notes, laws and tools in one window, without a browser.\n\nThe file is not code-signed, so Windows shows a SmartScreen warning on first run. That is expected: click More info, then Run anyway.\n\nVersion 0.3, Windows 10 and 11 (64-bit)."
+        "ar": "تطبيق ويندوز بيجمع كل حاجة على المستشار في مكان واحد: المقالات، والملازم، والقوانين، والأدوات. نافذة واحدة، وسجل خطوات بيوريك كل خطوة بتتنفذ.\n\nالملف مش موقّع رقميًا، فوندوز هيعرض تحذير SmartScreen أول مرة تفتحه. ده طبيعي: دوس More info وبعدين Run anyway.\n\nالإصدار 0.4، لوندوز ١٠ و١١ (٦٤ بت). نسخة ويندوز 0.4 اتبنت بس لسه ما اتشغلتش عندنا؛ اللي اتجرب فعليًا نسخة لينكس.",
+        "en": "The El Mostashar desktop app for Windows: articles, study notes, laws and tools in one window, without a browser.\n\nThe file is not code-signed, so Windows shows a SmartScreen warning on first run. That is expected: click More info, then Run anyway.\n\nVersion 0.4, Windows 10 and 11 (64-bit). The Windows build has not been run by us yet; the Linux build is the tested one."
       },
       "features": {
         "ar": [
@@ -353,7 +353,7 @@
       "seller": "mostashar",
       "pages": null,
       "cover": null,
-      "download_url": "https://elmostashar.web.apphttps://mostashar-bots.elmostashar-official.workers.dev/dl/MostasharDesktop-0.3.exe",
+      "download_url": "https://mostashar-bots.elmostashar-official.workers.dev/dl/MostasharDesktop-0.4.exe",
       "url": "https://elmostashar.web.app/ja/store/apps/details?id=mostashar-desktop"
     },
     {
@@ -366,8 +366,8 @@
         "en": "El Mostashar for Desktop (Linux)"
       },
       "description": {
-        "ar": "نفس تطبيق المستشار للكمبيوتر، نسخة لينكس ٦٤ بت. الملف تنفيذي مباشر: نزّله، واعمله chmod +x، وشغّله.\n\nالإصدار 0.3.",
-        "en": "The same desktop app for Linux, 64-bit. The download is the binary itself: chmod +x and run.\n\nVersion 0.3."
+        "ar": "نفس تطبيق المستشار للكمبيوتر، نسخة لينكس ٦٤ بت. الملف تنفيذي مباشر: نزّله، واعمله chmod +x، وشغّله.\n\nالإصدار 0.4.",
+        "en": "The same desktop app for Linux, 64-bit. The download is the binary itself: chmod +x and run.\n\nVersion 0.4."
       },
       "features": {
         "ar": [
@@ -388,7 +388,7 @@
       "seller": "mostashar",
       "pages": null,
       "cover": null,
-      "download_url": "https://elmostashar.web.apphttps://mostashar-bots.elmostashar-official.workers.dev/dl/MostasharDesktop-0.3-linux",
+      "download_url": "https://mostashar-bots.elmostashar-official.workers.dev/dl/MostasharDesktop-0.4-linux",
       "url": "https://elmostashar.web.app/ja/store/apps/details?id=mostashar-desktop-linux"
     }
   ]

@@ -155,7 +155,7 @@
       "deliverable": "file",
       "draft": false,
       "title": "El Mostashar for Desktop",
-      "description": "The El Mostashar desktop app for Windows: articles, study notes, laws and tools in one window, without a browser.\n\nThe file is not code-signed, so Windows shows a SmartScreen warning on first run. That is expected: click More info, then Run anyway.\n\nVersion 0.3, Windows 10 and 11 (64-bit).",
+      "description": "The El Mostashar desktop app for Windows: articles, study notes, laws and tools in one window, without a browser.\n\nThe file is not code-signed, so Windows shows a SmartScreen warning on first run. That is expected: click More info, then Run anyway.\n\nVersion 0.4, Windows 10 and 11 (64-bit). The Windows build has not been run by us yet; the Linux build is the tested one.",
       "features": [
         "Windows 10 and 11 (64-bit)",
         "11.5 MB",
@@ -172,7 +172,7 @@
       "deliverable": "file",
       "draft": false,
       "title": "El Mostashar for Desktop (Linux)",
-      "description": "The same desktop app for Linux, 64-bit. The download is the binary itself: chmod +x and run.\n\nVersion 0.3.",
+      "description": "The same desktop app for Linux, 64-bit. The download is the binary itself: chmod +x and run.\n\nVersion 0.4.",
       "features": [
         "Linux 64-bit",
         "10.9 MB",

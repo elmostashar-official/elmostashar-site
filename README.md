@@ -629,10 +629,13 @@ The group around the owner's community work:
   in Arabic), console build, SHA-256 of all three 0.3 files, version list, plus an English block.
   Copy comes from `src/products.json`; download links are the bots-worker `/dl/` files.
 - Deploy: `CLOUDFLARE_API_TOKEN=$(cat deploy-secrets/cloudflare_token.txt) npx wrangler@3 pages deploy desktop --project-name mostashar-desktop --branch main`
-- Open: real screenshots. The page says they are being prepared. A headless Linux run of
-  `MostasharDesktop-0.3-linux` under Xvfb opens the sign-in window, but Arabic labels render in
-  reversed letter order (shaped, not bidi-reordered), so that screenshot is not page material until
-  the app itself is checked on a normal desktop.
+- Version 0.4 (2026-12-04): the page and both store listings carry 0.4 links, sizes and SHA-256.
+  `desktop/screenshot-login.png` is the real sign-in window shot from the 0.4 Linux build under Xvfb;
+  0.4 fixes the reversed Arabic that 0.3 showed. The page states plainly that the Windows builds are
+  compiled but have not been run by us.
+- Fix in the same pass: `src/build.py` was prefixing the site base onto absolute `file`/`cover`
+  values, so `/store/catalogue.json` (and the public store API reading it) served doubled
+  `download_url`s like `https://elmostashar.web.apphttps://...`. Absolute URLs now pass through.
 
 ## Desktop app listings (live)
 
