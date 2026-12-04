@@ -202,7 +202,7 @@
         '<td><b>' + esc(p.title) + '</b><div class="note">' + esc((p.description || '').slice(0, 70)) + '</div></td>' +
         '<td>' + money(p.price, p.currency) + '</td><td>' + (p.qty || 0) + '</td>' +
         '<td><span class="st ' + p.status + '">' + (L[p.status] || p.status) + '</span></td>' +
-        '<td><a href="/atharha/p/' + esc(p.slug) + '?id=' + p.id + '" target="_blank" class="note">/atharha/p/' + esc(p.slug) + '</a> ' +
+        '<td><a href="/atharha/p/?s=' + esc(p.slug) + '&id=' + p.id + '" target="_blank" class="note">/atharha/p/?s=' + esc(p.slug) + '</a> ' +
         '<button class="btn ghost sm" data-copy="/atharha/p/?s=' + esc(p.slug) + '&id=' + p.id + '">' + L.copy + '</button></td>' +
         '<td><button class="btn ghost sm" data-edit="' + p.id + '">' + L.edit + '</button> ' +
         (can('product.delete.any') ? '<button class="btn ghost sm" data-del="' + p.id + '">' + L.del + '</button>' : '') + '</td></tr>';
@@ -217,7 +217,7 @@
     var rows = S.articles.map(function (a) {
       return '<tr><td><b>' + esc(a.title) + '</b></td><td>' + esc(a.author_name || '') + '</td>' +
         '<td><span class="st ' + a.status + '">' + (L[a.status] || a.status) + '</span></td>' +
-        '<td><a class="note" href="/atharha/a/' + esc(a.slug) + '?id=' + a.id + '" target="_blank">/atharha/a/' + esc(a.slug) + '</a></td>' +
+        '<td><a class="note" href="/atharha/a/?s=' + esc(a.slug) + '&id=' + a.id + '" target="_blank">/atharha/a/?s=' + esc(a.slug) + '</a></td>' +
         '<td><button class="btn ghost sm" data-eart="' + a.id + '">' + L.edit + '</button></td></tr>';
     }).join('');
     b.innerHTML = '<div class="adm-card"><div class="adm-row between"><h2>' + L.articles + '</h2>' +
