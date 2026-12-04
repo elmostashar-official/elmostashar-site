@@ -17,7 +17,7 @@ E = html.escape
 # POST /order, JSON body {type, text, contact, chat}, header X-Order-Key.
 # The form stays disabled until the key is relayed; the Telegram button always works.
 WORKER_ENDPOINT = 'https://mostashar-bots.elmostashar-official.workers.dev/order'
-WORKER_KEY = ''
+WORKER_KEY = 'BthGNLGqkDPY5mdw0I11LQjf4VNwuS'
 ORDER_LIVE = bool(WORKER_ENDPOINT and WORKER_KEY)
 # product kind -> delivery type the bot understands
 DELIVERY = {'pdf': 'file', 'audio': 'audio', 'course': 'video', 'app': 'file', 'ext': 'file'}
