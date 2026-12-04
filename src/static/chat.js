@@ -157,5 +157,10 @@
   });
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(function () {});
 
-  init();
+  init().catch(function (e) {
+    var a = document.getElementById('app');
+    if (a) a.hidden = true;
+    var g = document.getElementById('gate');
+    if (g) { g.hidden = false; var m = document.getElementById('g-msg'); if (m) m.textContent = 'مش عارف أحمّل المحادثة. حدّث الصفحة أو ادخل تاني.'; }
+  });
 })();

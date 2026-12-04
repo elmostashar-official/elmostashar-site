@@ -80,7 +80,7 @@ header a,header button{color:#fff;background:rgba(255,255,255,.14);border:0;bord
   <p class="note">نفس حساب المستشار اللي على الموقع.</p></div>
 </div>
 
-<div id="app" hidden style="display:flex;flex-direction:column;flex:1;min-height:0">
+<div id="app" style="display:flex;flex-direction:column;flex:1;min-height:0">
   <div id="msgs" aria-live="polite"></div>
   <form id="composer">
     <button class="ico" type="button" id="attach" title="إرفاق ملف" aria-label="إرفاق ملف">📎</button>
