@@ -201,6 +201,63 @@ A podcast platform parallel to the videos platform: browse shows and episodes, p
 podcast is the first show; it opens to others later the same way the videos platform is planned.
 Queued after videos tab phase 1.
 
+## Scaling to a million articles (and ten million)
+
+The owner's target is a million articles, with ten million mentioned. The current architecture cannot
+get there: the build emits one static file per article per language, so 1,000 articles are already 9,000
+article files inside a 15,038-file, 240MB deployment. A million articles would be roughly nine million
+files, and a Pages deployment tops out far below that.
+
+So the article corpus has to stop being static. Plan:
+
+- **Static stays** for the shell and the marketing pages: home, about, contact, store landing, AI page,
+  laws, legal, account. Those are few, they change rarely, and static is free and fast.
+- **Articles move to a database** - Supabase Postgres (already our accounts backend) or D1 - with
+  `slug`, `lang`, `title`, `body`, `author`, `published_at`, `updated_at` and a full-text index.
+- **Rendering happens on request** in a Worker that returns server-rendered HTML, behind Cloudflare's
+  edge cache. Hot articles are cached and cost nothing to serve; cold ones render in milliseconds.
+- **Search** starts on Postgres full-text (tsvector + GIN), which is fine to a few hundred thousand
+  rows, then moves to a dedicated index when it stops being fine.
+- **Sitemaps shard** dynamically (50,000 URLs per file) instead of being written at build time.
+- **Listing and pagination** become dynamic too; they are the first thing that breaks with a million
+  rows.
+
+Migration stages, with the current 1,000 articles working throughout:
+
+1. Make the database the source of truth for articles, but keep emitting static pages exactly as today.
+   Nothing visible changes; it only proves the data path.
+2. Turn on the dynamic route `/ar/blog/<slug>` served by the Worker, edge-cached, and compare it against
+   the static page for a sample of articles.
+3. Stop emitting article pages from the build; keep a small set of pre-rendered pages as cache warmers.
+4. Move listing, search and sitemaps to dynamic.
+5. Only then raise the corpus size.
+
+### What the ceiling and the cost look like
+
+Verified 4 December 2026:
+
+- **Cloudflare Workers free**: 100,000 requests/day and 10ms CPU per request
+  (https://developers.cloudflare.com/workers/platform/limits/). 100k/day is about 3M/month - search
+  engine crawlers alone can pass that on a large article site, so paid Workers ($5/month) is the
+  realistic floor once articles go dynamic.
+- **Supabase free**: 500MB database, 5GB egress, unlimited API requests, projects paused after a week of
+  inactivity, 2 active projects (https://supabase.com/pricing).
+
+Rough arithmetic, to be re-checked before committing to anything:
+
+| Corpus | Text at ~4KB/article | Fits free Supabase (500MB)? | Realistic shape |
+|---|---|---|---|
+| 1,000 (today) | ~4MB | yes | static build, as now |
+| 50,000 | ~200MB | yes, with room for indexes | dynamic, Workers free/paid boundary |
+| 1,000,000 | ~4GB | no - 8x over | bodies in object storage, index in Postgres, paid Workers |
+| 10,000,000 | ~40GB | no | sharded search index, bodies in object storage, real monthly bill |
+
+At a million articles the free tier is over: the database alone is several GB, and the traffic needs a
+paid Workers plan. Ten million is an infrastructure project with a monthly bill in the tens to low
+hundreds of dollars, not a free-tier site. The honest statement to give the owner: 1,000 and 50,000 are
+free-tier comfortable; a million is a paid, architected system; ten million is a different company
+problem.
+
 ## Download architecture
 
 Settled with the owner on 4 December 2026:
