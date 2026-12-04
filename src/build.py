@@ -500,6 +500,16 @@ _rl += ATH.redirects()
 open(OUT+'/_redirects','w',encoding='utf-8').write('\n'.join(dict.fromkeys(_rl))+'\n')
 
 
+# the atharha seller page on the store shows the same live products as the hosted site
+try:
+    _sp = OUT + '/ar/seller-atharha-merchant.html'
+    _h = open(_sp, encoding='utf-8').read()
+    _h = _h.replace('</article>', '<div id="live-products"></div></article>', 1)
+    _h = _h.replace('</body>', '<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="/atharha-public.js"></script></body>', 1)
+    open(_sp, 'w', encoding='utf-8').write(_h)
+except OSError:
+    pass
+
 # hosted site: أثرها, served from our own infrastructure at /atharha/
 for _rel, _html in ATH.pages():
     _p = OUT + '/' + _rel
