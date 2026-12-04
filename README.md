@@ -182,6 +182,12 @@ Scope:
 
 **Moderation policy - CONFIRMED by the owner:** publish first, enforce after.
 
+## Unscoped idea: an archive
+
+The owner wants "something like Internet Archive". No scope yet - it could be an archive of our own
+books, laws, podcast and videos, or a public archive others contribute to. Do not build; he is being
+asked what it should archive.
+
 ## Subscription plans
 
 The platform has subscription plans covering hosting, ads and features. Tier names given by the owner,
