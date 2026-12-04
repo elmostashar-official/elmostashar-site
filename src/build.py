@@ -64,6 +64,9 @@ shutil.copy('src/static/style.css',OUT); shutil.copy('src/static/app.js',OUT); s
 import os as _os
 _os.makedirs(OUT+'/ar/library/books',exist_ok=True)
 shutil.copy('src/static/library-books-ar.html',OUT+'/ar/library/books/index.html');
+for _L in LANGS:
+    try: _os.remove(OUT+f'/{_L}/store/books.html')
+    except OSError: pass
 shutil.copy('src/static/og.png',OUT)
 import glob as _g, os as _os
 _os.makedirs(OUT+'/laws',exist_ok=True)
@@ -367,3 +370,10 @@ urls=[s['u'] for L in S for s in S[L]]+['/ar','/en']
 open(OUT+'/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{BASE}{u}</loc><lastmod>2026-12-03</lastmod></url>' for u in dict.fromkeys(urls))+'</urlset>')
 
 open(OUT+'/index.html','w',encoding='utf-8').write('<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta http-equiv="refresh" content="0;url='+PREFIX+'/ar/"><title>المستشار | El Mostashar</title><body><a href="'+PREFIX+'/ar/">المستشار</a>')
+
+
+# /ar/store/books must be the books store: drop any stray page file that shadows the directory index.
+for _L in LANGS:
+    for _p in (f'{OUT}/{_L}/store/books.html',):
+        try: os.remove(_p)
+        except OSError: pass

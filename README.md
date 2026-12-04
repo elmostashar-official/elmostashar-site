@@ -234,7 +234,13 @@ Scope:
    subscribers. Paid templates are a **one-off purchase** the customer then owns and can download.
 5. A hosted site for **اتوم**, plus an apps-store account and a developer account under its own name, the
    same as the أحمد سامي ones.
-6. **The AI product is a hosted site like any other** (owner, 2026-12-04): its own page, its own admin
+6. **Telegram store bots mirror the web stores exactly** (owner, 2026-12-04): one bot for the main
+   store, one for the apps store, one for the books store - same catalogue, same rules, same product
+   ids. The store must exist identically on Telegram and on the web. `src/products.json` stays the one
+   source: the bots read it, they never hold a second copy of the data.
+7. **The apps store covers Windows, Linux and Android**, and add-ons and extensions are their own kind
+   (`app`, `ext`) rather than sub-types of anything else.
+8. **The AI product is a hosted site like any other** (owner, 2026-12-04): its own page, its own admin
    panel, its own URL in the same shape as every other hosted site. It is not a separate product surface
    bolted onto the main site; it joins the hosted-site workstream with the same account type, dashboard
    and URL scheme as the rest.
