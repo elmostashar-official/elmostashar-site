@@ -108,9 +108,11 @@ template for the rest:
 - **Owner admin panel:** every hosted site gets one, scoped to that site - the owner logs in and
   publishes/edits content and manages the site without us. Reusable capability, not a one-off.
 
-Upcoming hosted sites (names confirmed by the owner; content direction still to come, no build yet):
+Upcoming hosted sites (names confirmed by the owner; content briefs below, no build yet):
 
-- اثارها
-- كنوز الـ27
-- نوت يارو
-- اتوم
+- **اثرها** - a community project for economic empowerment of women: women with disabilities,
+  breadwinner women, and mothers of people with disabilities, taught handicrafts as a livelihood.
+- **اتوم** - the technical arm of اثرها (the tech entity behind the women's-empowerment work).
+- **كنوز الـ27** - a national initiative spreading archaeological and cultural awareness among young
+  people and youth.
+- **نوت يارو** - brief still pending from the owner.
