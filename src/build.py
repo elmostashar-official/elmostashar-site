@@ -173,7 +173,7 @@ for L in LANGS:
             'note':'Single source of truth for the catalogue. price_egp null means price on request; draft true means a placeholder product. deliverable is the file type the bot sends.',
             'products':[{'id':_p['id'],'kind':_p['kind'],'deliverable':ST.DELIVERY.get(_p['kind'],'file'),'draft':bool(_p.get('draft')),
                          'title':ST.pick(_p['title'],L),'description':ST.pick(_p['desc'],L),'features':ST.pick(_p['features'],L) or [],
-                         'price_egp':_p.get('price'),'currency':'EGP','url':PUB+fn(f'p-{_p["id"]}.html',L)} for _p in ST.PRODUCTS]}
+                         'price_egp':_p.get('price'),'currency':'EGP','url':PUB+'/'+L+route(f'p-{_p["id"]}.html')} for _p in ST.PRODUCTS]}
     open(OUT+f'/{L}/store/products.json','w',encoding='utf-8').write(json.dumps(_prods,ensure_ascii=False,indent=2))
     body=f'<h1>{t["author"]}</h1><p>{t["authorbio"]}</p><h2>{t["content"]}</h2><div class="grid">'+''.join(card(L,f'video-{x[0]}.html',vt(x),t['video'],th(x[0])) for x in V)+'</div>'
     page(L,AUTHOR_ID+'.html',t['author'],body); S[L].append(dict(t=t['author'],u=fn(AUTHOR_ID+'.html',L),k=t['authorlabel'],y=''))
@@ -263,7 +263,7 @@ def _plain(blocks):
     return '\n'.join(out)
 _ai={'version':1,'updated':'2026-12-04','lang':'ar','site':PUB,'count':len(ARTICLES),
      'articles':[{'id':a['id'],'cat':a['cat'],'cat_name':CATS[a['cat']][0],'title':a['t'],'description':a['d'],
-                  'url':PUB+fn(a['id']+'.html','ar'),'date':a['date'],'body':_plain(a['b'])} for a in ARTICLES]}
+                  'url':PUB+'/ar'+route(a['id']+'.html'),'date':a['date'],'body':_plain(a['b'])} for a in ARTICLES]}
 _aj=json.dumps(_ai,ensure_ascii=False)
 open(OUT+'/ar/articles.index.json','w',encoding='utf-8').write(_aj)
 open(OUT+'/articles.index.json','w',encoding='utf-8').write(_aj)
