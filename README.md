@@ -115,14 +115,15 @@ template for the rest:
 - **Owner admin panel:** every hosted site gets one, scoped to that site - the owner logs in and
   publishes/edits content and manages the site without us. Reusable capability, not a one-off.
 
-Upcoming hosted sites (names confirmed by the owner; content briefs below, no build yet):
+Upcoming hosted sites (names confirmed by the owner; content briefs below, no build yet).
+The group around the owner's community work:
 
-- **اثرها** - a community project for economic empowerment of women: women with disabilities,
-  breadwinner women, and mothers of people with disabilities, taught handicrafts as a livelihood.
-- **اتوم** - the technical arm of اثرها (the tech entity behind the women's-empowerment work).
+- **نوتيار** - an entity specialized in sustainable development fields (مجالات التنمية المستدامة).
+- **اتوم** - an entity specialized in technology and software solutions; the tech arm serving نوتيار
+  and اثرها.
+- **اثرها** - community project for economic empowerment of women: women with disabilities, breadwinner
+  women, and mothers of people with disabilities, taught handicrafts. Works in 6th of October / Giza.
+- **مدار** - like اثرها but based in Cairo. Teaches perfume-making to blind women and mothers of people
+  with disabilities; the women make and sell the perfumes.
 - **كنوز الـ27** - a national initiative spreading archaeological and cultural awareness among young
   people and youth.
-- **مدار** - a community project like اثرها but based in Cairo (اثرها works in 6th of October / Giza).
-  Teaches perfume-making to blind women and mothers of people with disabilities; the women make and
-  sell the perfumes.
-- **نوت يارو** - brief still pending from the owner.
