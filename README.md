@@ -63,6 +63,18 @@ order per cart item to the Telegram-bot Worker:
 `type` comes from the product kind via `DELIVERY` in `src/store.py`. Payment is arranged after
 the order reaches the bot (Vodafone Cash / InstaPay); no card gateway yet.
 
+### Store URL scheme (planned, waiting on the owner's confirmation)
+
+The owner wants Google-Play-shaped URLs, from two Play links he sent:
+
+    /store/apps/details?id=<app-id>
+    /store/apps/dev?id=<developer-id>
+
+He is confirming the exact shape. Plan once confirmed: the same pattern for the three stores -
+apps `details`/`dev`, books `details`/`publisher`, and the audio store `details`/`author` - with every
+old path 301/308 redirecting to the new one so nothing already published or linked breaks. Nothing is
+committed to these routes until he confirms; the current paths (`/ar/store/<slug>`) stay live.
+
 ## Pending work
 
 Queue, in the owner's order (4 December 2026):
@@ -387,6 +399,19 @@ Open decisions for the owner, do not settle silently:
   - **Customer hosted sites**: the site owner gets a share. That number is **still open**, the owner
     is being asked; the config keeps `platform` and `owner` as `null` with `status: "open"`.
   - Earlier readings of 3% / 97% are discarded. Do not publish numbers until he confirms them.
+
+Pipeline (live 2026-12-04):
+
+- Tables in Supabase Postgres: `public.ads` (surface, slot, advertiser, title, body, image, target,
+  weight, active; RLS read for active rows) and `public.ad_events` (ad_id, surface, slot,
+  impression/click, page, ts; insert-only for anon). Split percentages live only in `src/ads_config.json`.
+- Worker `mostashar-api` serves `GET /ads?surface=&slot=` (weighted pick), `POST /ads/event`
+  (impression/click, called with sendBeacon), and `GET /ads/stats` behind an admin token held as a
+  worker secret (service key is a worker secret too, never in the repo).
+- Slots are live on blog articles, the blog index, store pages, videos and podcast episodes:
+  `<div class="adslot" data-surface="blog|store|videos|podcast" data-slot="inline|leaderboard">` plus
+  `src/static/ads.js`. House ads are seeded so every surface shows something real today.
+- AdSense stays alongside, as the owner confirmed.
 
 Keep AdSense-style policy compliance in mind, especially alongside open publishing - user-generated
 content on pages with ads needs moderation that satisfies the network's rules.
