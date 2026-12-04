@@ -36,6 +36,13 @@ ORDER_LIVE = bool(WORKER_ENDPOINT and WORKER_KEY)
 # product kind -> delivery type the bot understands
 DELIVERY = {'pdf': 'file', 'audio': 'audio', 'course': 'video', 'app': 'file', 'ext': 'file'}
 
+
+KIND_STORE = {'pdf': 'main', 'audio': 'main', 'course': 'main', 'book': 'books', 'app': 'apps', 'ext': 'apps'}
+
+def store_of(p):
+    """Which of the three stores a product belongs to, derived from its kind."""
+    return KIND_STORE.get((p.get('kind') or '').lower(), 'main')
+
 CONTACT_BOT = 'https://t.me/ElMostasharContact_bot'
 
 # Product kinds drive the icon and the delivery wording.

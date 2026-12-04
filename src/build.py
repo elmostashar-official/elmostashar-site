@@ -7,6 +7,7 @@ from content import *
 import store as ST
 import laws as LW
 import legal_roles as LR
+import sellers as SL
 import account as AC
 import ai as AI
 from lang import LANGS
@@ -250,6 +251,21 @@ for L in LANGS:
                   f'<h1>{E(tt)}</h1><p class="meta">{LR.UPD["ar"] if L=="ar" else LR.UPD["en"]}</p>{secs}</article>')
             page(L,'legal-'+rk+'-'+which+'.html',tt,body,tt)
             S[L].append(dict(t=tt,u=fn('legal-'+rk+'-'+which+'.html',L),k=t['section'],y=''))
+    # seller pages: one per (seller, role) - developer, publisher, merchant
+    for sel in SL.SELLERS:
+        for role in sel['roles']:
+            store_key = SL.ROLE[role]['store']
+            mine = [p for p in ST.PRODUCTS if ST.store_of(p) == store_key]
+            rn = SL.ROLE[role]['ar'] if L=='ar' else SL.ROLE[role]['en']
+            sn = sel['name']['ar'] if L=='ar' else sel['name']['en']
+            bio = sel['bio']['ar'] if L=='ar' else sel['bio']['en']
+            listing = ST.store_index_body(L, fn, mine) if mine else f'<p class="note">{SL.tx(L,"none")}</p>'
+            body = (f'<article class="art" lang="{"ar" if L=="ar" else "en"}" dir="{"rtl" if L=="ar" else "ltr"}">'
+                    f'<nav class="crumb"><a href="{home}">{t["home"]}</a> / <a href="{fn(SL.ROLE[role]["store"]+".html",L)}">{E(SL.STORE[store_key]["ar"] if L=="ar" else SL.STORE[store_key]["en"])}</a></nav>'
+                    f'<h1>{E(sn)}</h1><p class="meta"><span class="tag">{E(rn)}</span> · {SL.tx(L,"since")} {sel["since"]}</p>'
+                    f'<h2>{SL.tx(L,"bio")}</h2><p>{E(bio)}</p><h2>{SL.tx(L,"items")}</h2>{listing}</article>')
+            page(L,'seller-'+sel['id']+'-'+role+'.html',sn+' - '+rn,body,bio)
+            S[L].append(dict(t=sn+' - '+rn,u=fn('seller-'+sel['id']+'-'+role+'.html',L),k=t['section'],y=''))
     # assistive sections
     for key,sec in SECTIONS.items():
         rows=''
