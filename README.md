@@ -174,8 +174,8 @@ every hosted site (and sub-blogs). This is a platform capability, not a per-page
 
 Open decisions for the owner, do not settle silently:
 
-- Which ad network (AdSense, an alternative, or direct/sponsor slots). The owner has been asked whether
-  AdSense is dropped in favour of our own ad system; answer pending.
+- Ad network: CONFIRMED by the owner - **both systems side by side**. AdSense stays and we add our own
+  ad system alongside it.
 - The revenue split with hosted-site owners. He stated a fixed **3% of ad profits**, described as
   competitive with other platforms. PROVISIONAL reading, pending his confirmation: the platform keeps 3%
   and the site owner keeps 97%. Do not build or publish this split until he confirms it.
@@ -213,8 +213,9 @@ template for the rest:
 - **Architecture:** keep builds host-agnostic so moving a site onto our own infrastructure is a
   deploy step, not a rewrite.
 - **Credit badge:** hosted sites and sub-blogs show a "Powered by المستشار" credit in the footer,
-  linking back to the platform, the way WordPress sites do. PROVISIONAL reading of the owner's
-  "El Mostashar must appear like WordPress does", pending his confirmation.
+  linking back to the platform, the way WordPress sites do. CONFIRMED by the owner.
+- **Upload security:** hosted sites restrict JavaScript so nobody can upload malicious JS that harms the
+  platform. Policy for hosted-site uploads: strict CSP, scan and limit custom JS, isolation per site.
 - **Owner admin panel:** every hosted site gets one, scoped to that site - the owner logs in and
   publishes/edits content and manages the site without us. Reusable capability, not a one-off.
 
