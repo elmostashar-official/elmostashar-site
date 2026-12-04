@@ -107,10 +107,11 @@ there are eight in total - مطور (developer), ناشر (publisher), تاجر 
 The three stores:
 
 1. **المتجر** - the main products store (videos, images, files, text, audio; delivery via the Telegram
-   bot). Seller account type: **حساب تاجر** (merchant).
-2. **متجر الكتب** - the books store. Seller account type: **حساب ناشر** (publisher).
+   bot). Seller account type: **حساب تاجر** (merchant). UX reference: **Amazon**.
+2. **متجر الكتب** - the books store. Seller account type: **حساب ناشر** (publisher). UX reference:
+   **Amazon Kindle / Google Play Books**.
 3. **متجر التطبيقات والإضافات** - the apps and add-ons store. Seller account type: **حساب مطور**
-   (developer).
+   (developer). UX reference: **Google Play / Amazon Appstore**.
 
 Each account type gets its own registration flow and its own dashboard, appropriate to its store.
 Seller accounts are **siloed per store**: a developer account reaches only the apps and add-ons store,
