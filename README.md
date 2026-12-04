@@ -102,9 +102,13 @@ Carried over / housekeeping:
 The platform runs three separate stores, each with its own Arabic Terms of Service (بنود الخدمة) and
 Privacy Policy (سياسة الخصوصية) pages:
 
-1. **المتجر** - the main products store (videos, images, files, text, audio; delivery via the Telegram bot).
-2. **متجر الكتب** - the books store.
-3. **متجر التطبيقات والإضافات** - the apps and add-ons store.
+1. **المتجر** - the main products store (videos, images, files, text, audio; delivery via the Telegram
+   bot). Seller account type: **حساب تاجر** (merchant).
+2. **متجر الكتب** - the books store. Seller account type: **حساب ناشر** (publisher).
+3. **متجر التطبيقات والإضافات** - the apps and add-ons store. Seller account type: **حساب مطور**
+   (developer).
+
+Each account type gets its own registration flow and its own dashboard, appropriate to its store.
 
 Platform commission on sales is 1-2%; the drafted terms state **2%** and the owner can adjust it.
 The legal pages are drafted early since they block nothing.
