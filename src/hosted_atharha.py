@@ -121,7 +121,8 @@ def pages():
 </section>'''
     products = f'''
 <h1>المنتجات <span class="badge">{E(PH)}</span></h1>
-<p class="lead">كل الكروت دي مبدئية. لما تبعتلنا القائمة الحقيقية (اسم، وصف، سعر، صورة) بنستبدلها ونربطها بصفحة البيع على المتجر.</p>
+<p class="lead">المنتجات المنشورة من لوحة التحكم بتظهر هنا تلقائيًا. الكروت اللي تحت مبدئية لحد ما تضيف منتجاتك.</p>
+<div id="live-products"></div>
 <div class="grid">
   <div class="card"><div class="ph">صورة</div><h3>منتج يدوي ١</h3><p class="lead">الوصف - محتاج النص</p><p><b>السعر:</b> محتاج</p></div>
   <div class="card"><div class="ph">صورة</div><h3>منتج يدوي ٢</h3><p class="lead">الوصف - محتاج النص</p><p><b>السعر:</b> محتاج</p></div>
@@ -140,7 +141,9 @@ def pages():
 <div class="ph">رقم واتساب / انستجرام / فيسبوك - محتاجينهم</div>
 <p><a class="btn" href="/ar/contact">تواصل مع المستشار</a></p>'''
     out.append(('atharha/index.html', shell('الرئيسية', home)))
-    out.append(('atharha/products.html', shell('المنتجات', products)))
+    _pp = shell('المنتجات', products)
+    _pp = _pp.replace('</main>', '<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="/atharha-public.js"></script></main>')
+    out.append(('atharha/products.html', _pp))
     out.append(('atharha/about.html', shell('الحكاية', about)))
     out.append(('atharha/contact.html', shell('تواصل', contact)))
     out.append(('atharha/admin/index.html', admin_page()))

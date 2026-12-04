@@ -55,5 +55,17 @@
       }).join('') + '</div>' : '<p class="lead">مفيش مقالات منشورة لسه.</p>');
     document.title = p.display_name + ' | أثرها';
   }
+  async function liveList() {
+    var box = document.getElementById('live-products');
+    if (!box) return;
+    var r = await sb.from('seller_products').select('slug,title,price,currency,qty,image_url').eq('status', 'published').order('created_at', { ascending: false }).limit(24);
+    if (!r.data || !r.data.length) return;
+    box.innerHTML = '<div class="grid">' + r.data.map(function (p) {
+      return '<a class="card" href="/atharha/p/?s=' + esc(p.slug) + '">' +
+        (p.image_url ? '<img src="' + esc(p.image_url) + '" alt="" style="width:100%;border-radius:12px">' : '<div class="ph">صورة منتج</div>') +
+        '<h3>' + esc(p.title) + '</h3><p class="lead">' + money(p.price, p.currency) + '</p></a>';
+    }).join('') + '</div>';
+  }
+  if (document.getElementById('live-products')) { liveList(); return; }
   (kind === 'p' ? product : kind === 'a' ? article : kind === 'u' ? author : function () { miss(); })();
 })();
