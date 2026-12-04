@@ -188,6 +188,20 @@ A podcast platform parallel to the videos platform: browse shows and episodes, p
 podcast is the first show; it opens to others later the same way the videos platform is planned.
 Queued after videos tab phase 1.
 
+## Download architecture
+
+Settled with the owner on 4 December 2026:
+
+- **Hot files** - anything downloaded regularly - are served from our own domain on Cloudflare, so the
+  user's browser downloads straight from us: no server hop, no third-party page, no cost per download.
+- **Drive is the source of truth** for stored files; **Terabox is a cold mirror only**, never primary and
+  never on the critical path. If a mirror cannot be fetched server-side, it stays a backup copy and
+  serving falls back to Drive.
+- **No user-facing path ever opens a third-party link.** Every download URL is ours. A route on our side
+  fetches the file and streams it, so no Terabox link, ad page or interstitial ever reaches a user.
+- Static files that ship with the build (the law PDFs, for example) are already in this position: they
+  are served from `/laws/<file>` on our own domain.
+
 ## Storage proposal: a Telegram channel as the file backend
 
 The owner's proposal for the archive and large files: keep files in a Telegram channel through a bot
@@ -206,9 +220,21 @@ Assessment (checked 4 December 2026):
   lawyer's read, not ours. A channel takedown would take every file with it.
 - **User-uploaded content.** A bad fit. We would be holding other people's files in a channel under our
   account, with no access control, no audit trail, and full liability for whatever is uploaded.
-- **Recommendation:** do not use Telegram as the primary store. For cheap object storage, R2 is the right
-  shape (free tier, no egress fees - check the current limits before relying on them). Telegram could at
-  most be a secondary mirror for our own public files.
+- **Decision (owner, 4 December 2026):** **Google Drive is the primary storage.** Telegram is at most a
+  mirror of our own public files, never primary and never for other people's uploads. **Terabox is
+  approved as an extra mirror only** - not primary, not on the critical path, manual or scripted uploads
+  are fine, and nothing may depend on it. **R2 is off the table** (no card rule).
+
+### Free-tier ceiling
+
+A Google account gets **15 GB shared across Gmail, Drive and Photos** - verified 4 December 2026 at
+https://support.google.com/drive/answer/9312312. Every stored file comes out of that same 15 GB,
+together with whatever the mailbox already uses.
+
+At the ceiling Google stops accepting uploads; it does not bill us. So the storage layer must check
+remaining quota before accepting a file, refuse cleanly with a clear message instead of failing
+mid-upload, and show usage to the admin. When we approach it, the options are cleanup, a second Google
+account as a separate store, or an approved mirror - not an upgrade.
 
 ## Unscoped idea: an archive
 
