@@ -181,6 +181,8 @@ for L in LANGS:
         if y==3: body+=f'<p class="note">{t["first"]}<a href="https://www.youtube.com/@amostashar" target="_blank" rel="noopener">{t["fulllist"]}</a></p>'
         page(L,f'year-{y}.html',yn,body); S[L].append(dict(t=yn,u=fn(f'year-{y}.html',L),k=t['section'],y=''))
     for s,(n,d) in t['stores'].items():
+        if s=='books':
+            continue
         want={'apps':('app',),'extensions':('ext',)}.get(s,())
         prods=[x for x in ST.PRODUCTS if (x.get('kind') or '') in want] if want else ST.PRODUCTS
         sbody=f'<h1>{n}</h1><p>{d}</p>'+ST.store_index_body(L,fn,prods)+f'<p class="note"><a href="{fn("cart.html",L)}">{ST.t(L,"cart")}</a></p>'
