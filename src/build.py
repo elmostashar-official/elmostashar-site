@@ -296,6 +296,13 @@ for L in LANGS:
             sn = sel['name']['ar'] if L=='ar' else sel['name']['en']
             bio = sel['bio']['ar'] if L=='ar' else sel['bio']['en']
             listing = ST.store_index_body(L, fn, mine) if mine else f'<p class="note">{SL.tx(L,"none")}</p>'
+            _dl = [p for p in mine if p.get('file')]
+            if _dl:
+                _rows = ''.join(
+                    f'<li><a href="{E(p["file"])}" download>{E(ST.pick(p["title"], L))}</a>'
+                    + (f' <span class="note">({p["pages"]} ' + ST.t(L,'pages') + ')</span>' if p.get('pages') else '')
+                    + '</li>' for p in _dl)
+                listing = ('<h3>' + ST.t(L,'download') + '</h3><ul class="dllist">' + _rows + '</ul>') + listing
             body = (f'<article class="art" lang="{"ar" if L=="ar" else "en"}" dir="{"rtl" if L=="ar" else "ltr"}">'
                     f'<nav class="crumb"><a href="{home}">{t["home"]}</a> / <a href="{fn(SL.ROLE[role]["store"]+".html",L)}">{E(SL.STORE[store_key]["ar"] if L=="ar" else SL.STORE[store_key]["en"])}</a></nav>'
                     f'<h1>{E(sn)}</h1><p class="meta"><span class="tag">{E(rn)}</span> · {SL.tx(L,"since")} {sel["since"]}</p>'
