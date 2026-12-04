@@ -70,16 +70,19 @@ The owner wants Google-Play-shaped URLs, from two Play links he sent:
     /store/apps/details?id=<app-id>
     /store/apps/dev?id=<developer-id>
 
-**CONFIRMED by the owner (2026-12-04):** Google-Play shape with a readable Latin slug instead of a
-numeric id. Approved examples: `/store/apps/details?id=mostashar-notes` and
-`/store/apps/dev?id=ahmed-samy`. The Arabic display name lives on the page; the URL slug is Latin so it
-survives every transport.
+**Status: on hold, superseded (2026-12-04).** First shape confirmed by the owner was a readable Latin
+slug in the query: `/store/apps/details?id=mostashar-notes`, `/store/apps/dev?id=ahmed-samy`. He then
+sent a Google Play Books link, where the readable name sits in the path and a short id sits in the
+query - `/store/books/details/<title>?id=<id>` - and that fuller shape has been proposed back to him
+for books, apps and developer pages. **Do not commit routes until he answers.**
 
 Mirror for all three stores:
 
-    apps:   /store/apps/details?id=<slug>     /store/apps/dev?id=<developer-slug>
-    books:  /store/books/details?id=<slug>    /store/books/publisher?id=<publisher-slug>
-    audio:  /store/audio/details?id=<slug>    /store/audio/author?id=<author-slug>
+    apps:   /store/apps/details/<name>?id=<id>        /store/apps/dev/<name>?id=<id>
+    books:  /store/books/details/<name>?id=<id>       /store/books/publisher/<name>?id=<id>
+    audio:  /store/audio/details/<name>?id=<id>       /store/audio/author/<name>?id=<id>
+
+(the pending proposal; the earlier slug-only query form is superseded)
 
 Every old path keeps working: static redirects (Pages `_redirects`, 301/308) from `/ar/store/<slug>`,
 `/ar/store/p-<slug>` and the pre-store paths to the new URLs, so nothing already published or linked
