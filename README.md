@@ -81,6 +81,39 @@ The owner wants Google-Play-shaped URLs, from two Play links he sent:
 
 Old shapes keep redirecting: /ar/store/<slug>, /ar/store/p-<id>, /ar/post-<slug>, /ar/blog/<slug>.html.
 
+**LIVE (2026-12-04), the shapes in force:**
+
+    book detail   /ar/store/books/details/<title-slug>?id=<id>      (no publisher in the path)
+    app detail    /ar/store/apps/details?id=<id>                    (no developer in the path)
+    developer     /ar/store/apps/dev?id=<developer-id>
+    publisher     /ar/store/books/publisher?id=<publisher-id>
+    article       /ar/blog/<slug>?id=<id>
+
+## Public store API
+
+Base URL: `https://mostashar-store-api.elmostashar-official.workers.dev` (our own Cloudflare domain,
+source `src/store_api_worker.js`). Read-only JSON, no auth needed, CORS open, cache headers
+`public, max-age=300, s-maxage=600`.
+
+    GET /                       routes + version + count
+    GET /v1/catalogue           the whole catalogue
+    GET /v1/books?q=&limit=&offset=
+    GET /v1/apps?platform=windows|linux|android&kind=app|ext&q=&limit=&offset=
+    GET /v1/search?q=           Arabic or English, normalized (hamza/alef/ta-marbuta/diacritics)
+    GET /v1/items/<id>          full detail incl. download_url, price, pages, cover, url
+
+Source of truth: `src/products.json` -> build -> `/store/catalogue.json` on the site; the worker fetches
+that file (60s in-memory, 300s edge cache). One copy of the data, read by the web stores, the Telegram
+bots and any future app. What still needs auth: nothing for reads; ordering, seller dashboards and
+anything that writes will need the account system (Supabase) once it is wired.
+
+## Store search
+
+Client-side over `/store/search.json` (generated at build: every product plus every seller page).
+`src/static/search.js`: normalized substring match (Arabic diacritics, alef/hamza/ya/ta-marbuta folded,
+English lowercased), instant results, ArrowUp/ArrowDown/Enter/Escape, click-away, full-width panel on
+phones. Measured on the live books store: 0.00-0.10 ms per keystroke over the 12-item index.
+
 **Status: on hold, superseded (2026-12-04).** First shape confirmed by the owner was a readable Latin
 slug in the query: `/store/apps/details?id=mostashar-notes`, `/store/apps/dev?id=ahmed-samy`. He then
 sent a Google Play Books link, where the readable name sits in the path and a short id sits in the
