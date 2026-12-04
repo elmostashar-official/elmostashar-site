@@ -203,7 +203,7 @@
         '<td>' + money(p.price, p.currency) + '</td><td>' + (p.qty || 0) + '</td>' +
         '<td><span class="st ' + p.status + '">' + (L[p.status] || p.status) + '</span></td>' +
         '<td><a href="/atharha/p/' + esc(p.slug) + '?id=' + p.id + '" target="_blank" class="note">/atharha/p/' + esc(p.slug) + '</a> ' +
-        '<button class="btn ghost sm" data-copy="/atharha/p/' + esc(p.slug) + '?id=' + p.id + '">' + L.copy + '</button></td>' +
+        '<button class="btn ghost sm" data-copy="/atharha/p/?s=' + esc(p.slug) + '&id=' + p.id + '">' + L.copy + '</button></td>' +
         '<td><button class="btn ghost sm" data-edit="' + p.id + '">' + L.edit + '</button> ' +
         (can('product.delete.any') ? '<button class="btn ghost sm" data-del="' + p.id + '">' + L.del + '</button>' : '') + '</td></tr>';
     }).join('');

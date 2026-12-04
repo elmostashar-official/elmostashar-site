@@ -1169,7 +1169,4 @@
 /ja/seller-ahmed-sami-publisher /ja/store/books/publisher?id=ahmed-sami 301
 /ja/seller-mostashar-developer /ja/store/apps/dev?id=mostashar 301
 /ja/seller-mostashar-publisher /ja/store/books/publisher?id=mostashar 301
-/atharha/p/*  /atharha/p.html?s=:splat  200
-/atharha/a/*  /atharha/a.html?s=:splat  200
-/atharha/u/*  /atharha/u.html?s=:splat  200
 /atharha/admin  /atharha/admin/index.html  200

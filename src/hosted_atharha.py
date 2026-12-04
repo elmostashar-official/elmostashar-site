@@ -147,6 +147,9 @@ def pages():
     out.append(('atharha/p.html', _shell_pub('منتج', 'p')))
     out.append(('atharha/a.html', _shell_pub('مقال', 'a')))
     out.append(('atharha/u.html', _shell_pub('الكاتب', 'u')))
+    out.append(('atharha/p/index.html', _shell_pub('منتج', 'p')))
+    out.append(('atharha/a/index.html', _shell_pub('مقال', 'a')))
+    out.append(('atharha/u/index.html', _shell_pub('الكاتب', 'u')))
     return out
 
 
@@ -168,7 +171,4 @@ def _shell_pub(title, kind):
 
 def redirects():
     """Rewrites so a product, article or author gets its own clean link."""
-    return ['/atharha/p/*  /atharha/p.html?s=:splat  200',
-            '/atharha/a/*  /atharha/a.html?s=:splat  200',
-            '/atharha/u/*  /atharha/u.html?s=:splat  200',
-            '/atharha/admin  /atharha/admin/index.html  200']
+    return ['/atharha/admin  /atharha/admin/index.html  200']
