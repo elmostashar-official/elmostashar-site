@@ -1,93 +1,97 @@
-# خطة الاشتراكات - اقتراح للمراجعة
+# خطة الاشتراكات - اقتراح للمراجعة (نسخة 2)
 
-**DRAFT - not approved, not published, no numbers live.** Everything here is a proposal for the owner
-to accept, change or reject. Nothing on the site should show these prices or limits until he approves.
+**DRAFT - not approved, not published, no numbers live.** Revision 2, after the owner's feedback that
+revision 1 was priced far too high.
 
-## The economic logic (short)
+## What the competition actually charges (checked live, 4 December 2026)
 
-Static hosting on our stack costs almost nothing per site: storage and bandwidth at 20-100MB are
-rounding errors, and Cloudflare's free tier carries it. So cost per site is **not** what we should
-charge for. What is genuinely scarce is:
+WordPress.com, from https://wordpress.com/pricing/ (fetched today). Prices per month, four columns are
+monthly billing / annual / 2-year / 3-year:
 
-1. **Our attention** - support, review, fixing what a customer breaks. Every extra site costs us
-   minutes, not megabytes.
-2. **Ad inventory** - the revenue we earn depends on traffic and on how much of the ad share we keep.
-3. **Trust surface** - each hosted site is a page under our name and a moderation risk.
+| Plan | Monthly | Annual | 2-year | 3-year | Storage |
+|---|---|---|---|---|---|
+| Personal | US$ 9 | US$ 4 | US$ 3.25 | US$ 2.75 | 6 GB |
+| Premium | US$ 18 | US$ 8 | US$ 6.50 | US$ 5.50 | 13 GB |
+| Business | US$ 40 | US$ 25 | US$ 20 | US$ 17.50 | - |
+| Commerce | US$ 70 | US$ 45 | US$ 36 | US$ 31.50 | - |
 
-That means: price on **support level, ad share and how many sites you run**, and meter **storage
-strictly** because it is the one number we can enforce cheaply and it stops abuse (someone parking
-500MB of video on a free plan).
+Wix, from https://www.wix.com/plans (fetched today): **Light = US$ 17/month**, 2 GB storage, free domain
+for a year. Wix's higher tiers render their prices client-side and the numbers did not come through the
+fetch, so this proposal only cites the Light tier rather than guessing the rest.
 
-## Ten names is too many - merge to four
+Exchange rate used: **US$ 1 = EGP 54.00** (exchangerate-api.com, updated 3 December 2026). So the numbers
+we are competing with, in EGP per month:
 
-His list: Free, Plus, Premium, Pro, برونزي, فضي, ذهبي, بلاتينيوم, ياقوتي, ماسي.
+- WordPress Personal, annual: **~216 EGP/month**
+- WordPress Premium, annual: **~432 EGP/month**
+- WordPress Business, annual: **~1,350 EGP/month**
+- Wix Light: **~918 EGP/month**
 
-Ten tiers means ten sets of limits to enforce, ten support policies, and a customer who cannot decide.
-Wix and WordPress both sell four to six plans for the same reason. Proposal:
+The owner's instinct was right: revision 1 asked 349 EGP for 100MB when WordPress sells 6GB for ~216
+EGP. That was not competitive, it was a different order of magnitude.
 
-| Tier | Arabic | Role |
-|---|---|---|
-| Free | مجاني | Try it, and the community projects that we host as a favour |
-| Plus | بلس | The individual: one real site, own domain |
-| Premium | بريميوم | The small business: more storage, bigger ad share, faster support |
-| Pro | برو | Agencies and heavy users: several sites, top share, priority line |
+## The pricing principle, corrected
 
-The metal and gem names (برونزي، فضي، ذهبي، بلاتينيوم، ياقوتي، ماسي) are **retired** as customer
-tiers. Two options if he wants to keep them:
+Revision 1 charged for storage. That is backwards: storage is the thing that costs us almost nothing,
+and it is the thing the customer can compare in one glance against 6 GB at WordPress. Charging a lot for
+the cheap thing and capping it low is the worst of both.
 
-- **Option A (recommended):** drop them. Cleaner story, fewer things to enforce.
-- **Option B:** keep them as *annual commitment levels* (bronze = 12 months paid up front, silver = 24,
-  etc.) - same four feature sets, different commitment and discount. Only worth it if we want long
-  prepayments.
+So: **give storage away generously, charge for support, sites and ad share.**
 
-## Proposed tiers
+- Storage allowances go up a lot (100MB -> 250MB on Free, up to 15GB on Pro). The real ceiling is not
+  bytes, it is Cloudflare Pages' 20,000 files per deployment, so the plan limits on files, not GB.
+- Prices come down to sit **at or below** WordPress and Wix for equal or better value.
+- The ad revenue share stays the upgrade lever, and the platform stays in the majority at every tier.
 
-Prices in EGP, per month, annual paid up front gets two months free. Payment by Vodafone Cash / InstaPay
-as the store already works.
+## Proposed tiers (revision 2)
 
 | | Free - مجاني | Plus - بلس | Premium - بريميوم | Pro - برو |
 |---|---|---|---|---|
-| Price / month | 0 | 149 EGP | 349 EGP | 749 EGP |
-| Price / year | 0 | 1,490 EGP | 3,490 EGP | 7,490 EGP |
+| Price, monthly billing | 0 | 199 EGP | 349 EGP | 699 EGP |
+| Price, annual (2 months free) | 0 | 1,990 EGP | 3,490 EGP | 6,990 EGP |
+| Effective per month, annual | 0 | ~166 EGP | ~291 EGP | ~583 EGP |
 | Sites included | 1 | 1 | 1 | 3 |
-| Storage per site | 20 MB | 50 MB | 100 MB | 100 MB |
-| Our domain (subdomain) | yes | yes | yes | yes |
+| Storage per site | 250 MB | 1 GB | 5 GB | 15 GB |
+| Files per site | 2,000 | 5,000 | 10,000 | 20,000 |
+| Our subdomain | yes | yes | yes | yes |
 | Own custom domain | no | yes | yes | yes |
 | Platform ads on the site | yes | yes | yes | optional |
 | Owner's ad revenue share | 20% | 30% | 40% | 45% |
 | Admin panel | yes | yes | yes | yes |
-| Forms product - submissions / month | 50 | 500 | 5,000 | 20,000 |
+| Forms submissions / month | 100 | 1,000 | 10,000 | 50,000 |
 | Store seller account | no | one | one | three |
-| AI credits (the listen button, the AI page) | light | normal | high | highest |
 | Support | docs only | email, 48h | email, 24h | priority, same day |
-| Backup / restore | no | monthly | weekly | daily |
 
-Notes on the columns:
+Where we land against the market:
 
-- **Storage** is the hard meter: 20 / 50 / 100 MB, matching the 50MB target and 100MB ceiling. Over the
-  limit we do not force an upgrade; we sell **add-on packs** (+50MB for 99 EGP/month). Overage packs are
-  better than a bigger tier because they charge the person who actually costs us something.
-- **Ad share** keeps the platform in the majority at every tier, per his rule: we keep 80 / 70 / 60 / 55.
-  The share is the lever that makes upgrading feel worth it.
-- **Pro can switch our ads off** on its own pages, because it pays the most and probably brings its own
-  sponsors. We still keep the platform credit badge.
-- **Free** exists to seed the community projects (اثرها, مدار, نوتيار) and to let a student try before
-  paying. It is deliberately too small for a real business.
+- Our **Plus at ~166 EGP/month annual** is below WordPress Personal (~216) and gives a custom domain and
+  an ad revenue share, which Personal does not.
+- Our **Premium at ~291 EGP/month annual** is below WordPress Premium (~432) and far below Wix Light
+  (~918).
+- Our **Pro at ~583 EGP/month annual** is less than half of WordPress Business (~1,350) and includes
+  three sites.
+- **Free** stays a real product, not a teaser: 250MB and a working site, with our ads and a 20% share.
+  It seeds the community projects and lets a student launch something.
 
-## Competitiveness
+## Ten names is still too many - keep four
 
-Wix and WordPress-style plans in Egypt sit roughly in the few-hundred-EGP-per-month band for a personal
-plan and climb past 1,000 EGP for business tiers, usually without an Arabic-first admin, without a local
-payment method, and without an ad revenue share back to the customer. Our pitch is not "cheaper than
-Wix": it is **Arabic-first, paid in Vodafone Cash, and we share ad revenue with you**. That is the line
-the pricing page should lead with.
+His list: Free, Plus, Premium, Pro, برونزي, فضي, ذهبي, بلاتينيوم, ياقوتي, ماسي.
 
-**Before publishing:** competitor prices must be checked live, not quoted from memory. The comparison
-above is a band, not a claim.
+Recommendation: **four customer tiers**. The metal and gem names are retired, or kept only as annual
+commitment badges (bronze = one year paid, silver = two, gold = three) on top of the same four feature
+sets. Ten enforced tiers means ten support policies and a customer who cannot choose.
 
-## What I need from him
+## Open questions for him
 
-1. Approve four tiers, or tell me which of the metal/gem names must survive.
-2. Approve the price points, or give me a ceiling per tier.
-3. Confirm the ad share numbers (he has only confirmed "platform keeps the majority" so far).
-4. Confirm whether Free is open to everyone or invitation-only for the community projects.
+1. Approve four tiers, or say which metal/gem names must survive.
+2. Approve these price points, or set a ceiling per tier.
+3. Confirm the four ad-share numbers. He has only confirmed "the platform keeps the majority".
+4. Is Free open to everyone, or invitation-only for the community projects?
+
+## Sources
+
+- https://wordpress.com/pricing/ - fetched 4 December 2026, prices as tabulated above.
+- https://www.wix.com/plans - fetched 4 December 2026, Light US$ 17/month, 2 GB storage.
+- https://open.er-api.com/v6/latest/USD - USD/EGP 54.002676, updated 3 December 2026.
+
+Re-check all three before anything is published; prices and rates move.
