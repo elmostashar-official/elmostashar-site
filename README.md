@@ -113,7 +113,15 @@ The three stores:
 3. **متجر التطبيقات والإضافات** - the apps and add-ons store. Seller account type: **حساب مطور**
    (developer). UX reference: **Google Play / Amazon Appstore**.
 
+Store product features, common to all three stores:
+
+- Categories, and ratings and reviews.
+- Products are shareable (shareable product link).
+- Every product listing carries: image, type, description, name, price.
+- A seller may list a product as **FREE** (price 0), especially apps and books, with free download.
+
 Each account type gets its own registration flow and its own dashboard, appropriate to its store.
+The seller dashboard's product form must cover these fields, including the free/price-0 option.
 Seller accounts are **siloed per store**: a developer account reaches only the apps and add-ons store,
 a publisher account only the books store, a merchant account only the main products store. There is no
 cross-store access.
