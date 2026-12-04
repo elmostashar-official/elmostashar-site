@@ -603,6 +603,21 @@ The group around the owner's community work:
   A real conversation screenshot needs an accepted account.
 - Storage: Supabase bucket `chat-uploads`, per-user write policy (folder = auth.uid()), public read.
 
+## Desktop app page (live, own Pages project)
+
+- URL: https://mostashar-desktop.pages.dev/ - standalone project `mostashar-desktop` on Cloudflare
+  Pages, source in `desktop/` (one self-contained `index.html` plus icons and `og.png`).
+- Why it exists: `elmostashar.is-a.dev` only accepts sites that are real software projects and the
+  submission certifies the site is live. The parent points the subdomain at this project and submits.
+- Content: what the app does, 0.3 changelog, requirements, Windows and Linux steps (SmartScreen note
+  in Arabic), console build, SHA-256 of all three 0.3 files, version list, plus an English block.
+  Copy comes from `src/products.json`; download links are the bots-worker `/dl/` files.
+- Deploy: `CLOUDFLARE_API_TOKEN=$(cat deploy-secrets/cloudflare_token.txt) npx wrangler@3 pages deploy desktop --project-name mostashar-desktop --branch main`
+- Open: real screenshots. The page says they are being prepared. A headless Linux run of
+  `MostasharDesktop-0.3-linux` under Xvfb opens the sign-in window, but Arabic labels render in
+  reversed letter order (shaped, not bidi-reordered), so that screenshot is not page material until
+  the app itself is checked on a normal desktop.
+
 ## Desktop app listings (live)
 
 - Windows: https://elmostashar.pages.dev/ar/store/apps/details?id=mostashar-desktop
