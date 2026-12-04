@@ -118,22 +118,6 @@
       "url": "https://elmostashar.pages.dev/en/store/book-judicial-admin-summary"
     },
     {
-      "id": "mostashar-app",
-      "kind": "app",
-      "deliverable": "file",
-      "draft": true,
-      "title": "El Mostashar app",
-      "description": "The El Mostashar mobile app: notes, books and laws in one place. In progress.",
-      "features": [
-        "Arabic UI",
-        "Notes downloads",
-        "Laws reader"
-      ],
-      "price_egp": 0,
-      "currency": "EGP",
-      "url": "https://elmostashar.pages.dev/en/store/mostashar-app"
-    },
-    {
       "id": "atharha-sample-1",
       "kind": "craft",
       "deliverable": "text",
@@ -164,6 +148,23 @@
       "price_egp": null,
       "currency": "EGP",
       "url": "https://elmostashar.pages.dev/en/store/atharha-sample-2"
+    },
+    {
+      "id": "mostashar-desktop",
+      "kind": "app",
+      "deliverable": "file",
+      "draft": false,
+      "title": "El Mostashar for Desktop",
+      "description": "The El Mostashar desktop app for Windows: articles, study notes, laws and tools in one window, without a browser.\n\nThe file is not code-signed, so Windows shows a SmartScreen warning on first run. That is expected: click More info, then Run anyway.\n\nVersion 0.1, Windows 10 and 11 (64-bit).",
+      "features": [
+        "Windows 10 and 11 (64-bit)",
+        "8.5 MB",
+        "Simple install",
+        "Direct download from our site"
+      ],
+      "price_egp": 0,
+      "currency": "EGP",
+      "url": "https://elmostashar.pages.dev/en/store/mostashar-desktop"
     }
   ]
 }

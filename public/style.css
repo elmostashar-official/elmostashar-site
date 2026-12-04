@@ -192,3 +192,5 @@ footer p{max-width:720px;margin:.8rem auto 0;font-size:.88rem;color:var(--mut)}.
 [data-theme="dark"] .sresults{background:#151a22;border-color:#26303d}
 [data-theme="dark"] .srow{border-color:#26303d}
 [data-theme="dark"] .sboxwrap input{background:#151a22;border-color:#26303d;color:#e8eef5}
+
+.warnbox{background:#fdf1dc;border:1px solid #e3c48f;border-radius:10px;padding:10px 14px;color:#7a5418}

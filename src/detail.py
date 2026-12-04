@@ -159,6 +159,7 @@ def app_detail_body(L, p, fn, siblings=(), href_of=None, dev_href='#'):
     <p class="gfmt">{E(p.get('downloads') or '0')} {E(t(L, 'downloads'))} · {E(p.get('platform_label') or p.get('platform') or '')}</p>
     {_price_line(p, L)}
     <div class="gcta">{_cta(p, L)}</div>
+    {('<p class="note warnbox">' + E(pick(p.get('warn'), L)) + '</p>') if p.get('warn') else ''}
     {('<p class="note">' + E(t(L, 'draftnote')) + '</p>') if p.get('draft') else ''}
   </div>
 </header>

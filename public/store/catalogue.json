@@ -250,41 +250,6 @@
       "url": "https://elmostashar.web.app/ja/store/books/details/judicial-admin-summary?id=book-judicial-admin-summary"
     },
     {
-      "id": "mostashar-app",
-      "kind": "app",
-      "store": "apps",
-      "platform": "android",
-      "title": {
-        "ar": "تطبيق المستشار",
-        "en": "El Mostashar app"
-      },
-      "description": {
-        "ar": "تطبيق المستشار للموبايل: الملازم والكتب والقوانين في مكان واحد. قيد الإنشاء.",
-        "en": "The El Mostashar mobile app: notes, books and laws in one place. In progress."
-      },
-      "features": {
-        "ar": [
-          "واجهة عربية",
-          "تحميل الملازم",
-          "قارئ القوانين"
-        ],
-        "en": [
-          "Arabic UI",
-          "Notes downloads",
-          "Laws reader"
-        ]
-      },
-      "price": 0,
-      "currency": "EGP",
-      "free": true,
-      "draft": true,
-      "seller": "mostashar",
-      "pages": null,
-      "cover": null,
-      "download_url": null,
-      "url": "https://elmostashar.web.app/ja/store/apps/details?id=mostashar-app"
-    },
-    {
       "id": "atharha-sample-1",
       "kind": "craft",
       "store": "main",
@@ -353,6 +318,43 @@
       "cover": null,
       "download_url": null,
       "url": "https://elmostashar.web.app/ja/store/atharha-sample-2"
+    },
+    {
+      "id": "mostashar-desktop",
+      "kind": "app",
+      "store": "apps",
+      "platform": "windows",
+      "title": {
+        "ar": "المستشار للكمبيوتر",
+        "en": "El Mostashar for Desktop"
+      },
+      "description": {
+        "ar": "تطبيق ويندوز بيجمع كل حاجة على المستشار في مكان واحد: المقالات، والملازم، والقوانين، والأدوات. بيفتح على طول من غير متصفح، وحجمه صغير.\n\nالملف مش موقّع رقميًا، فوندوز هيعرض تحذير SmartScreen أول مرة تفتحه. ده طبيعي: دوس More info وبعدين Run anyway، والتطبيق هيفتح عادي.\n\nالإصدار 0.1، لوندوز ١٠ و١١ (٦٤ بت).",
+        "en": "The El Mostashar desktop app for Windows: articles, study notes, laws and tools in one window, without a browser.\n\nThe file is not code-signed, so Windows shows a SmartScreen warning on first run. That is expected: click More info, then Run anyway.\n\nVersion 0.1, Windows 10 and 11 (64-bit)."
+      },
+      "features": {
+        "ar": [
+          "ويندوز ١٠ و١١ (٦٤ بت)",
+          "حجم ٨.٥ ميجا",
+          "من غير تثبيت معقّد",
+          "تحميل مباشر من موقعنا"
+        ],
+        "en": [
+          "Windows 10 and 11 (64-bit)",
+          "8.5 MB",
+          "Simple install",
+          "Direct download from our site"
+        ]
+      },
+      "price": 0,
+      "currency": "EGP",
+      "free": true,
+      "draft": false,
+      "seller": "mostashar",
+      "pages": null,
+      "cover": null,
+      "download_url": "https://elmostashar.web.apphttps://mostashar-bots.elmostashar-official.workers.dev/dl/MostasharDesktop-0.1.exe",
+      "url": "https://elmostashar.web.app/ja/store/apps/details?id=mostashar-desktop"
     }
   ]
 }

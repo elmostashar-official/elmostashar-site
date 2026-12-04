@@ -118,22 +118,6 @@
       "url": "https://elmostashar.pages.dev/ar/store/book-judicial-admin-summary"
     },
     {
-      "id": "mostashar-app",
-      "kind": "app",
-      "deliverable": "file",
-      "draft": true,
-      "title": "تطبيق المستشار",
-      "description": "تطبيق المستشار للموبايل: الملازم والكتب والقوانين في مكان واحد. قيد الإنشاء.",
-      "features": [
-        "واجهة عربية",
-        "تحميل الملازم",
-        "قارئ القوانين"
-      ],
-      "price_egp": 0,
-      "currency": "EGP",
-      "url": "https://elmostashar.pages.dev/ar/store/mostashar-app"
-    },
-    {
       "id": "atharha-sample-1",
       "kind": "craft",
       "deliverable": "text",
@@ -164,6 +148,23 @@
       "price_egp": null,
       "currency": "EGP",
       "url": "https://elmostashar.pages.dev/ar/store/atharha-sample-2"
+    },
+    {
+      "id": "mostashar-desktop",
+      "kind": "app",
+      "deliverable": "file",
+      "draft": false,
+      "title": "المستشار للكمبيوتر",
+      "description": "تطبيق ويندوز بيجمع كل حاجة على المستشار في مكان واحد: المقالات، والملازم، والقوانين، والأدوات. بيفتح على طول من غير متصفح، وحجمه صغير.\n\nالملف مش موقّع رقميًا، فوندوز هيعرض تحذير SmartScreen أول مرة تفتحه. ده طبيعي: دوس More info وبعدين Run anyway، والتطبيق هيفتح عادي.\n\nالإصدار 0.1، لوندوز ١٠ و١١ (٦٤ بت).",
+      "features": [
+        "ويندوز ١٠ و١١ (٦٤ بت)",
+        "حجم ٨.٥ ميجا",
+        "من غير تثبيت معقّد",
+        "تحميل مباشر من موقعنا"
+      ],
+      "price_egp": 0,
+      "currency": "EGP",
+      "url": "https://elmostashar.pages.dev/ar/store/mostashar-desktop"
     }
   ]
 }

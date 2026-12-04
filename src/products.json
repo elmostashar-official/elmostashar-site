@@ -1,289 +1,300 @@
 {
-  "version": 1,
-  "updated": "2026-12-04",
-  "currency": "EGP",
-  "note": "Single source of truth for El Mostashar products. Edit this file, rebuild, and both the site and the Telegram store bot pick it up. price is in EGP; null means price on request (the bot quotes the final price). App products carry platform: windows|linux|android. kind 'app' = app, kind 'ext' = add-on/extension (its own kind, not a sub-type).",
-  "products": [
-    {
-      "id": "civil-law-notes",
-      "kind": "pdf",
-      "draft": true,
-      "title": {
-        "ar": "ملزمة القانون المدني - الجزء الأول",
-        "en": "Civil Law Notes - Part One"
-      },
-      "desc": {
-        "ar": "شرح مبسط لأهم نقاط المادة، مع ملخصات وجداول مراجعة سريعة قبل الامتحان.",
-        "en": "A simplified walk through the subject with summaries and quick revision tables."
-      },
-      "features": {
-        "ar": [
-          "ملف PDF منسق للطباعة",
-          "ملخصات وجداول مراجعة",
-          "تحديثات مجانية للملزمة"
-        ],
-        "en": [
-          "Print-ready PDF",
-          "Summaries and revision tables",
-          "Free updates"
-        ]
-      },
-      "price": null
-    },
-    {
-      "id": "study-course",
-      "kind": "course",
-      "draft": true,
-      "title": {
-        "ar": "كورس المذاكرة الفعّالة",
-        "en": "Effective Study Course"
-      },
-      "desc": {
-        "ar": "خطة مذاكرة عملية بالأسبوع واليوم، وإزاي تتعامل مع المواد الكبيرة قبل الامتحان.",
-        "en": "A practical weekly and daily study plan for big subjects before exams."
-      },
-      "features": {
-        "ar": [
-          "فيديوهات قصيرة",
-          "خطة جاهزة للتطبيق",
-          "متابعة على البوت"
-        ],
-        "en": [
-          "Short videos",
-          "A plan you can start today",
-          "Follow-up on the bot"
-        ]
-      },
-      "price": null
-    },
-    {
-      "id": "intro-law-audio",
-      "kind": "audio",
-      "draft": true,
-      "title": {
-        "ar": "كتاب صوتي: مدخل إلى القانون",
-        "en": "Audiobook: Introduction to Law"
-      },
-      "desc": {
-        "ar": "مدخل مسموع للمادة، تسمعه في المواصلات أو قبل النوم بدل ما تقرا.",
-        "en": "A listenable introduction to the subject for commutes and before sleep."
-      },
-      "features": {
-        "ar": [
-          "ملفات صوتية عالية الجودة",
-          "مدة إجمالية قصيرة ومركزة"
-        ],
-        "en": [
-          "High-quality audio files",
-          "Short and focused"
-        ]
-      },
-      "price": null
-    },
-    {
-      "id": "civil-law-book",
-      "kind": "book",
-      "draft": true,
-      "title": {
-        "ar": "القانون المدني - الكتاب الكامل",
-        "en": "Civil Law - Full Book"
-      },
-      "desc": {
-        "ar": "نسخة الكتاب الكاملة: شرح المادة بالتفصيل مع الأمثلة وأسئلة الامتحانات.",
-        "en": "The full book: detailed explanation with examples and exam questions."
-      },
-      "features": {
-        "ar": [
-          "نسخة PDF كاملة",
-          "أمثلة محلولة",
-          "أسئلة امتحانات سابقة"
-        ],
-        "en": [
-          "Full PDF",
-          "Worked examples",
-          "Past exam questions"
-        ]
-      },
-      "price": null
-    },
-    {
-      "id": "book-judicial-admin-simplified",
-      "kind": "book",
-      "draft": false,
-      "seller": "mostashar",
-      "price": 0,
-      "free": true,
-      "file": "/dl/judicial-admin-simplified.pdf",
-      "pages": 67,
-      "title": {
-        "ar": "شرح مبسط - القضاء الإداري",
-        "en": "Simplified Explanation - Administrative Judiciary"
-      },
-      "desc": {
-        "ar": "شرح مبسط لمادة القضاء الإداري، 67 صفحة. مجاني للجميع والتحميل من موقعنا.",
-        "en": "A simplified walk through Administrative Judiciary, 67 pages. Free, downloaded from our own site."
-      },
-      "features": {
-        "ar": [
-          "67 صفحة",
-          "PDF جاهز للطباعة",
-          "تحميل مباشر من موقع المستشار"
-        ],
-        "en": [
-          "67 pages",
-          "Print-ready PDF",
-          "Direct download from El Mostashar"
-        ]
-      },
-      "cover": "/covers/judicial-admin-simplified.jpg"
-    },
-    {
-      "id": "book-judicial-admin-question-bank",
-      "kind": "book",
-      "draft": false,
-      "seller": "mostashar",
-      "price": 0,
-      "free": true,
-      "file": "/dl/judicial-admin-question-bank.pdf",
-      "pages": 666,
-      "title": {
-        "ar": "بنك الأسئلة - القضاء الإداري",
-        "en": "Question Bank - Administrative Judiciary"
-      },
-      "desc": {
-        "ar": "بنك أسئلة القضاء الإداري: 628 سؤال مقالي و366 موضوعي، 666 صفحة. مجاني والتحميل من موقعنا.",
-        "en": "Administrative Judiciary question bank: 628 essay and 366 objective questions, 666 pages. Free from our own site."
-      },
-      "features": {
-        "ar": [
-          "628 سؤال مقالي",
-          "366 سؤال موضوعي",
-          "666 صفحة"
-        ],
-        "en": [
-          "628 essay questions",
-          "366 objective questions",
-          "666 pages"
-        ]
-      },
-      "cover": "/covers/judicial-admin-question-bank.jpg"
-    },
-    {
-      "id": "book-judicial-admin-summary",
-      "kind": "book",
-      "draft": false,
-      "seller": "mostashar",
-      "price": 0,
-      "free": true,
-      "file": "/dl/judicial-admin-final-summary.pdf",
-      "pages": 8,
-      "title": {
-        "ar": "ملخص المراجعة الأخيرة - القضاء الإداري",
-        "en": "Final Review Summary - Administrative Judiciary"
-      },
-      "desc": {
-        "ar": "ملخص 8 صفحات للمراجعة الأخيرة قبل الامتحان. مجاني والتحميل من موقعنا.",
-        "en": "An 8-page summary for the last review before the exam. Free from our own site."
-      },
-      "features": {
-        "ar": [
-          "8 صفحات",
-          "مراجعة سريعة قبل الامتحان",
-          "تحميل مباشر"
-        ],
-        "en": [
-          "8 pages",
-          "Fast pre-exam review",
-          "Direct download"
-        ]
-      },
-      "cover": "/covers/judicial-admin-final-summary.jpg"
-    },
-    {
-      "id": "mostashar-app",
-      "kind": "app",
-      "draft": true,
-      "seller": "mostashar",
-      "platform": "android",
-      "price": 0,
-      "free": true,
-      "version": "0.1",
-      "size": "—",
-      "downloads": "0",
-      "title": {
-        "ar": "تطبيق المستشار",
-        "en": "El Mostashar app"
-      },
-      "desc": {
-        "ar": "تطبيق المستشار للموبايل: الملازم والكتب والقوانين في مكان واحد. قيد الإنشاء.",
-        "en": "The El Mostashar mobile app: notes, books and laws in one place. In progress."
-      },
-      "features": {
-        "ar": [
-          "واجهة عربية",
-          "تحميل الملازم",
-          "قارئ القوانين"
-        ],
-        "en": [
-          "Arabic UI",
-          "Notes downloads",
-          "Laws reader"
-        ]
-      }
-    },
-    {
-      "id": "atharha-sample-1",
-      "kind": "craft",
-      "draft": true,
-      "seller": "atharha",
-      "price": null,
-      "title": {
-        "ar": "منتج يدوي مبدئي 1",
-        "en": "Handmade sample 1"
-      },
-      "desc": {
-        "ar": "منتج مبدئي لحد ما توصل القائمة الحقيقية من أثرها.",
-        "en": "Placeholder until Atharha sends the real list."
-      },
-      "features": {
-        "ar": [
-          "محتاج وصف حقيقي",
-          "محتاج صورة",
-          "محتاج سعر"
-        ],
-        "en": [
-          "Needs real description",
-          "Needs photo",
-          "Needs price"
-        ]
-      }
-    },
-    {
-      "id": "atharha-sample-2",
-      "kind": "craft",
-      "draft": true,
-      "seller": "atharha",
-      "price": null,
-      "title": {
-        "ar": "منتج يدوي مبدئي 2",
-        "en": "Handmade sample 2"
-      },
-      "desc": {
-        "ar": "منتج مبدئي لحد ما توصل القائمة الحقيقية من أثرها.",
-        "en": "Placeholder until Atharha sends the real list."
-      },
-      "features": {
-        "ar": [
-          "محتاج وصف حقيقي",
-          "محتاج صورة",
-          "محتاج سعر"
-        ],
-        "en": [
-          "Needs real description",
-          "Needs photo",
-          "Needs price"
-        ]
-      }
-    }
-  ]
+ "version": 1,
+ "updated": "2026-12-04",
+ "currency": "EGP",
+ "note": "Single source of truth for El Mostashar products. Edit this file, rebuild, and both the site and the Telegram store bot pick it up. price is in EGP; null means price on request (the bot quotes the final price). App products carry platform: windows|linux|android. kind 'app' = app, kind 'ext' = add-on/extension (its own kind, not a sub-type).",
+ "products": [
+  {
+   "id": "civil-law-notes",
+   "kind": "pdf",
+   "draft": true,
+   "title": {
+    "ar": "ملزمة القانون المدني - الجزء الأول",
+    "en": "Civil Law Notes - Part One"
+   },
+   "desc": {
+    "ar": "شرح مبسط لأهم نقاط المادة، مع ملخصات وجداول مراجعة سريعة قبل الامتحان.",
+    "en": "A simplified walk through the subject with summaries and quick revision tables."
+   },
+   "features": {
+    "ar": [
+     "ملف PDF منسق للطباعة",
+     "ملخصات وجداول مراجعة",
+     "تحديثات مجانية للملزمة"
+    ],
+    "en": [
+     "Print-ready PDF",
+     "Summaries and revision tables",
+     "Free updates"
+    ]
+   },
+   "price": null
+  },
+  {
+   "id": "study-course",
+   "kind": "course",
+   "draft": true,
+   "title": {
+    "ar": "كورس المذاكرة الفعّالة",
+    "en": "Effective Study Course"
+   },
+   "desc": {
+    "ar": "خطة مذاكرة عملية بالأسبوع واليوم، وإزاي تتعامل مع المواد الكبيرة قبل الامتحان.",
+    "en": "A practical weekly and daily study plan for big subjects before exams."
+   },
+   "features": {
+    "ar": [
+     "فيديوهات قصيرة",
+     "خطة جاهزة للتطبيق",
+     "متابعة على البوت"
+    ],
+    "en": [
+     "Short videos",
+     "A plan you can start today",
+     "Follow-up on the bot"
+    ]
+   },
+   "price": null
+  },
+  {
+   "id": "intro-law-audio",
+   "kind": "audio",
+   "draft": true,
+   "title": {
+    "ar": "كتاب صوتي: مدخل إلى القانون",
+    "en": "Audiobook: Introduction to Law"
+   },
+   "desc": {
+    "ar": "مدخل مسموع للمادة، تسمعه في المواصلات أو قبل النوم بدل ما تقرا.",
+    "en": "A listenable introduction to the subject for commutes and before sleep."
+   },
+   "features": {
+    "ar": [
+     "ملفات صوتية عالية الجودة",
+     "مدة إجمالية قصيرة ومركزة"
+    ],
+    "en": [
+     "High-quality audio files",
+     "Short and focused"
+    ]
+   },
+   "price": null
+  },
+  {
+   "id": "civil-law-book",
+   "kind": "book",
+   "draft": true,
+   "title": {
+    "ar": "القانون المدني - الكتاب الكامل",
+    "en": "Civil Law - Full Book"
+   },
+   "desc": {
+    "ar": "نسخة الكتاب الكاملة: شرح المادة بالتفصيل مع الأمثلة وأسئلة الامتحانات.",
+    "en": "The full book: detailed explanation with examples and exam questions."
+   },
+   "features": {
+    "ar": [
+     "نسخة PDF كاملة",
+     "أمثلة محلولة",
+     "أسئلة امتحانات سابقة"
+    ],
+    "en": [
+     "Full PDF",
+     "Worked examples",
+     "Past exam questions"
+    ]
+   },
+   "price": null
+  },
+  {
+   "id": "book-judicial-admin-simplified",
+   "kind": "book",
+   "draft": false,
+   "seller": "mostashar",
+   "price": 0,
+   "free": true,
+   "file": "/dl/judicial-admin-simplified.pdf",
+   "pages": 67,
+   "title": {
+    "ar": "شرح مبسط - القضاء الإداري",
+    "en": "Simplified Explanation - Administrative Judiciary"
+   },
+   "desc": {
+    "ar": "شرح مبسط لمادة القضاء الإداري، 67 صفحة. مجاني للجميع والتحميل من موقعنا.",
+    "en": "A simplified walk through Administrative Judiciary, 67 pages. Free, downloaded from our own site."
+   },
+   "features": {
+    "ar": [
+     "67 صفحة",
+     "PDF جاهز للطباعة",
+     "تحميل مباشر من موقع المستشار"
+    ],
+    "en": [
+     "67 pages",
+     "Print-ready PDF",
+     "Direct download from El Mostashar"
+    ]
+   },
+   "cover": "/covers/judicial-admin-simplified.jpg"
+  },
+  {
+   "id": "book-judicial-admin-question-bank",
+   "kind": "book",
+   "draft": false,
+   "seller": "mostashar",
+   "price": 0,
+   "free": true,
+   "file": "/dl/judicial-admin-question-bank.pdf",
+   "pages": 666,
+   "title": {
+    "ar": "بنك الأسئلة - القضاء الإداري",
+    "en": "Question Bank - Administrative Judiciary"
+   },
+   "desc": {
+    "ar": "بنك أسئلة القضاء الإداري: 628 سؤال مقالي و366 موضوعي، 666 صفحة. مجاني والتحميل من موقعنا.",
+    "en": "Administrative Judiciary question bank: 628 essay and 366 objective questions, 666 pages. Free from our own site."
+   },
+   "features": {
+    "ar": [
+     "628 سؤال مقالي",
+     "366 سؤال موضوعي",
+     "666 صفحة"
+    ],
+    "en": [
+     "628 essay questions",
+     "366 objective questions",
+     "666 pages"
+    ]
+   },
+   "cover": "/covers/judicial-admin-question-bank.jpg"
+  },
+  {
+   "id": "book-judicial-admin-summary",
+   "kind": "book",
+   "draft": false,
+   "seller": "mostashar",
+   "price": 0,
+   "free": true,
+   "file": "/dl/judicial-admin-final-summary.pdf",
+   "pages": 8,
+   "title": {
+    "ar": "ملخص المراجعة الأخيرة - القضاء الإداري",
+    "en": "Final Review Summary - Administrative Judiciary"
+   },
+   "desc": {
+    "ar": "ملخص 8 صفحات للمراجعة الأخيرة قبل الامتحان. مجاني والتحميل من موقعنا.",
+    "en": "An 8-page summary for the last review before the exam. Free from our own site."
+   },
+   "features": {
+    "ar": [
+     "8 صفحات",
+     "مراجعة سريعة قبل الامتحان",
+     "تحميل مباشر"
+    ],
+    "en": [
+     "8 pages",
+     "Fast pre-exam review",
+     "Direct download"
+    ]
+   },
+   "cover": "/covers/judicial-admin-final-summary.jpg"
+  },
+  {
+   "id": "atharha-sample-1",
+   "kind": "craft",
+   "draft": true,
+   "seller": "atharha",
+   "price": null,
+   "title": {
+    "ar": "منتج يدوي مبدئي 1",
+    "en": "Handmade sample 1"
+   },
+   "desc": {
+    "ar": "منتج مبدئي لحد ما توصل القائمة الحقيقية من أثرها.",
+    "en": "Placeholder until Atharha sends the real list."
+   },
+   "features": {
+    "ar": [
+     "محتاج وصف حقيقي",
+     "محتاج صورة",
+     "محتاج سعر"
+    ],
+    "en": [
+     "Needs real description",
+     "Needs photo",
+     "Needs price"
+    ]
+   }
+  },
+  {
+   "id": "atharha-sample-2",
+   "kind": "craft",
+   "draft": true,
+   "seller": "atharha",
+   "price": null,
+   "title": {
+    "ar": "منتج يدوي مبدئي 2",
+    "en": "Handmade sample 2"
+   },
+   "desc": {
+    "ar": "منتج مبدئي لحد ما توصل القائمة الحقيقية من أثرها.",
+    "en": "Placeholder until Atharha sends the real list."
+   },
+   "features": {
+    "ar": [
+     "محتاج وصف حقيقي",
+     "محتاج صورة",
+     "محتاج سعر"
+    ],
+    "en": [
+     "Needs real description",
+     "Needs photo",
+     "Needs price"
+    ]
+   }
+  },
+  {
+   "id": "mostashar-desktop",
+   "kind": "app",
+   "seller": "mostashar",
+   "platform": "windows",
+   "platform_label": "ويندوز ١٠/١١",
+   "price": 0,
+   "free": true,
+   "version": "0.1",
+   "size": "8.5 MB",
+   "downloads": "0",
+   "file": "https://mostashar-bots.elmostashar-official.workers.dev/dl/MostasharDesktop-0.1.exe",
+   "title": {
+    "ar": "المستشار للكمبيوتر",
+    "en": "El Mostashar for Desktop"
+   },
+   "desc": {
+    "ar": "تطبيق ويندوز بيجمع كل حاجة على المستشار في مكان واحد: المقالات، والملازم، والقوانين، والأدوات. بيفتح على طول من غير متصفح، وحجمه صغير.\n\nالملف مش موقّع رقميًا، فوندوز هيعرض تحذير SmartScreen أول مرة تفتحه. ده طبيعي: دوس More info وبعدين Run anyway، والتطبيق هيفتح عادي.\n\nالإصدار 0.1، لوندوز ١٠ و١١ (٦٤ بت).",
+    "en": "The El Mostashar desktop app for Windows: articles, study notes, laws and tools in one window, without a browser.\n\nThe file is not code-signed, so Windows shows a SmartScreen warning on first run. That is expected: click More info, then Run anyway.\n\nVersion 0.1, Windows 10 and 11 (64-bit)."
+   },
+   "whats_new": {
+    "ar": "أول إصدار: تصفح المقالات، تحميل الملازم، وقارئ القوانين.",
+    "en": "First release: browse articles, download notes, read laws."
+   },
+   "features": {
+    "ar": [
+     "ويندوز ١٠ و١١ (٦٤ بت)",
+     "حجم ٨.٥ ميجا",
+     "من غير تثبيت معقّد",
+     "تحميل مباشر من موقعنا"
+    ],
+    "en": [
+     "Windows 10 and 11 (64-bit)",
+     "8.5 MB",
+     "Simple install",
+     "Direct download from our site"
+    ]
+   },
+   "warn": {
+    "ar": "تحذير ويندوز SmartScreen: الملف مش موقّع. دوس More info ثم Run anyway.",
+    "en": "Windows SmartScreen: the file is not signed. Click More info, then Run anyway."
+   }
+  }
+ ]
 }
