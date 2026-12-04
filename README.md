@@ -637,3 +637,4 @@ The group around the owner's community work:
   `/notice-version.json` and printed at the bottom of the notice page). Bump it when the notice changes materially;
   everyone is asked again. The bots agent should write to the same table with `source='telegram'` (service key) and
   compare against `/notice-version.json`.
+- Notice version is now `2026-12-04.3` (adds the Consent section and the exact opt-out label «استخدام بياناتي في تحسين المستشار», checked by default; unchecking sets training_opt_out=true). All `/xx/privacy.html` pages drop the old "no accounts / no personal data" claim and show the accounts, training and retention sections (Arabic and English text; other languages show the English text). Terms pages get an "accounts and interactive services" line pointing to /ar/terms-privacy/.

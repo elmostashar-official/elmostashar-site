@@ -29,7 +29,7 @@
   }
   function err(msg) { box.insertAdjacentHTML('beforeend', '<div class="msg bot"><div class="bub err">' + esc(msg) + '</div></div>'); box.scrollTop = box.scrollHeight; }
 
-  var NOTICE_V = '2026-12-04.2';
+  var NOTICE_V = '2026-12-04.3';
   async function ensureConsent() {
     var r = await sb.from('privacy_consents').select('version').eq('user_id', state.user.id).eq('version', NOTICE_V).maybeSingle();
     if (r.error) { return true === false; }
@@ -184,14 +184,14 @@
     if (!state.user) { optMsg.textContent = 'ادخل الأول عشان تغيّر الإعداد.'; opt.disabled = true; return; }
     opt.disabled = false;
     var r = await sb.from('privacy_prefs').select('training_opt_out').eq('user_id', state.user.id).maybeSingle();
-    opt.checked = !!(r.data && r.data.training_opt_out);
+    opt.checked = !(r.data && r.data.training_opt_out);
   });
   if ($('#set-close')) $('#set-close').addEventListener('click', function () { setBox.hidden = true; });
   if (opt) opt.addEventListener('change', async function () {
     optMsg.textContent = 'بيحفظ…';
-    var r = await sb.from('privacy_prefs').upsert({ user_id: state.user.id, training_opt_out: opt.checked, updated_at: now() });
+    var r = await sb.from('privacy_prefs').upsert({ user_id: state.user.id, training_opt_out: !opt.checked, updated_at: now() });
     if (r.error) { opt.checked = !opt.checked; optMsg.textContent = 'مقدرتش أحفظ الإعداد. جرّب تاني بعد شوية.'; return; }
-    optMsg.textContent = opt.checked ? 'تمام. بياناتك مش هتتستخدم في التدريب.' : 'تمام. بياناتك ممكن تتستخدم في التدريب زي الأصل.';
+    optMsg.textContent = opt.checked ? 'تمام. بياناتك ممكن تتستخدم في تحسين المستشار زي الأصل.' : 'تمام. بياناتك مش هتتستخدم في التدريب.';
   });
 
   /* auth gate */
