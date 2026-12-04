@@ -62,6 +62,15 @@ header a,header button{color:#fff;background:rgba(255,255,255,.14);border:0;bord
   <p><a class="btn" href="/ar/">الموقع</a></p></div>
 </div>
 
+<div id="consent" hidden>
+  <div class="card"><h2>قبل ما تبدأ</h2>
+  <p class="note">لازم توافق على الشروط وسياسة الخصوصية قبل أول رسالة. الأصل إن رسائلك وملفاتك بتتستخدم في تحسين المساعد بعد فلترة الحاجات الحساسة زي كلمات السر وأرقام الكروت والحسابات البنكية، وتقدر توقف ده من الإعدادات في أي وقت.</p>
+  <p><a href="/ar/terms-privacy/" target="_blank" rel="noopener">اقرأ الشروط وسياسة الخصوصية</a></p>
+  <label style="display:flex;gap:10px;align-items:flex-start;color:var(--ink)"><input id="agree" type="checkbox" style="width:auto;margin:4px 0 0"><span>قرأت الشروط وسياسة الخصوصية وموافق عليها</span></label>
+  <p class="note" id="consent-msg"></p>
+  <div class="row"><button class="btn" type="button" id="agree-btn">أوافق وأبدأ</button></div></div>
+</div>
+
 <div id="gate" hidden>
   <div class="card"><h2>ادخل عشان تبدأ المحادثة</h2>
   <form id="gate-form">

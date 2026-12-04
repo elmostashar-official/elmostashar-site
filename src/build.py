@@ -520,7 +520,9 @@ for _rel, _html in (('ar/chat.html', CH.page()), ('offline.html', CH.offline()))
     open(_p, 'w', encoding='utf-8').write(_html)
 open(OUT + '/manifest.webmanifest', 'w', encoding='utf-8').write(CH.manifest())
 open(OUT + '/sw.js', 'w', encoding='utf-8').write(CH.sw())
-_sh.copy('src/static/chat.js', OUT)
+_NV = open('src/notice_version.txt').read().strip()
+open(OUT + '/chat.js', 'w', encoding='utf-8').write(open('src/static/chat.js', encoding='utf-8').read().replace('__NOTICE_VERSION__', _NV))
+open(OUT + '/notice-version.json', 'w').write('{"version":"' + _NV + '","url":"/ar/terms-privacy/"}')
 os.makedirs(OUT + '/icons', exist_ok=True)
 for _f in __import__('glob').glob('src/static/icons/*.png'):
     _sh.copy(_f, OUT + '/icons')
@@ -539,7 +541,7 @@ def _notice_html():
     import html as _H
     src=open('src/notice-ar.md',encoding='utf-8').read()
     # the trailing "/start line" section is an instruction for the bots, not part of the public text
-    src=src.split('## سطر /start')[0].rstrip()
+    src=src.split('## سطر /start')[0].rstrip()+'\n\nإصدار النص: '+open('src/notice_version.txt').read().strip()
     out=[];ul=False
     def inl(s): return re.sub(r'\*\*(.+?)\*\*',r'<strong>\1</strong>',_H.escape(s))
     for ln in src.split('\n'):

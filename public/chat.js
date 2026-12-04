@@ -29,6 +29,22 @@
   }
   function err(msg) { box.insertAdjacentHTML('beforeend', '<div class="msg bot"><div class="bub err">' + esc(msg) + '</div></div>'); box.scrollTop = box.scrollHeight; }
 
+  var NOTICE_V = '2026-12-04.2';
+  async function ensureConsent() {
+    var r = await sb.from('privacy_consents').select('version').eq('user_id', state.user.id).eq('version', NOTICE_V).maybeSingle();
+    if (r.error) { return true === false; }
+    if (r.data) return true;
+    $('#app').hidden = true; $('#consent').hidden = false;
+    return new Promise(function (resolve) {
+      $('#agree-btn').onclick = async function () {
+        if (!$('#agree').checked) { $('#consent-msg').textContent = 'لازم تعلّم على الموافقة الأول.'; return; }
+        $('#consent-msg').textContent = 'بيحفظ…';
+        var ins = await sb.from('privacy_consents').insert({ user_id: state.user.id, version: NOTICE_V });
+        if (ins.error && ins.error.code !== '23505') { $('#consent-msg').textContent = 'مقدرتش أحفظ موافقتك. جرّب تاني.'; return; }
+        $('#consent').hidden = true; $('#app').hidden = false; resolve(true);
+      };
+    });
+  }
   async function init() {
     restore();
     if (!state.conv) { state.conv = 'c-' + Math.random().toString(36).slice(2, 10); localStorage.setItem('ms_conv', state.conv); }
@@ -39,7 +55,9 @@
     var ok = true;
     try { ok = await checkMember(); } catch (e) { ok = true; }
     if (ok === false) { $('#gate').hidden = true; return; }
-    $('#app').hidden = false; $('#gate').hidden = true;
+    $('#gate').hidden = true;
+    if (!(await ensureConsent())) { $('#app').hidden = true; $('#consent').hidden = false; $('#consent-msg').textContent = 'مش قادر أتحقق من موافقتك دلوقتي. حدّث الصفحة وجرّب تاني.'; return; }
+    $('#app').hidden = false;
     loadHistory();
   }
   async function checkMember() {
@@ -183,7 +201,7 @@
     var email = $('#g-email').value.trim(), pw = $('#g-pw').value;
     var r = await sb.auth.signInWithPassword({ email: email, password: pw });
     if (r.error) { $('#g-msg').textContent = 'الدخول مش ناجح. اتأكد من البريد وكلمة المرور.'; return; }
-    state.user = r.data.user; $('#gate').hidden = true; $('#app').hidden = false; await checkMember(); loadHistory();
+    state.user = r.data.user; $('#gate').hidden = true; location.reload();
   });
   var gu = $('#g-up');
   if (gu) gu.addEventListener('click', async function () {

@@ -631,3 +631,9 @@ The group around the owner's community work:
   Site toggle: chat settings (⚙️). The bots worker must read `training_opt_out` (service key) before logging a user's
   data to the corpus, exclude opted-out users, and purge their existing rows on opt-out. Bot command `/privacy`
   is the bots agent's part.
+- **Consent gate (owner, 2026-12-04):** the chat shows a consent card before the first message until the user accepts
+  the current notice version. Stored in `public.privacy_consents (user_id, version, accepted_at, source default 'site',
+  pk (user_id, version))`, RLS own-row. Current version lives in `src/notice_version.txt` (also served at
+  `/notice-version.json` and printed at the bottom of the notice page). Bump it when the notice changes materially;
+  everyone is asked again. The bots agent should write to the same table with `source='telegram'` (service key) and
+  compare against `/notice-version.json`.
