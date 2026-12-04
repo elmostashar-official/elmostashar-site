@@ -157,15 +157,30 @@ The terms describe both phases and the transition between them.
 ## Open publishing on the blog
 
 The blog becomes open publishing: anyone can create an account and publish their own articles on the
-El Mostashar blog, not only the owner. Scope:
+El Mostashar blog, not only the owner. He wants the whole Wikipedia model, and it may also work as a
+news site when people publish news.
 
-- Author accounts, and an article editor / dashboard per author.
-- Author attribution on every article: "written by <author name>", plus the publish date and time and a
-  last-edited date and time, all in the article template.
-- Clicking an author's name opens their author page, listing all of that author's articles like a
+Scope:
+
+- **Wikipedia-style structure and design** for the blog: article pages, category and topic navigation,
+  author pages, and a look that reads as an encyclopedia rather than a personal blog.
+- **Edit history / versioning** on every article - who changed what, when, with the ability to view and
+  revert to an earlier version.
+- **Author pages:** clicking an author's name opens their page listing all their articles, like a
   personal blog.
-- Moderation: **open decision for the owner** - review before publish, or publish-then-report. He did
-  not specify it; do not decide it silently, ask when the blog work starts.
+- **Author attribution** on every article: "written by <author name>", plus the publish date and time and
+  a last-edited date and time, all in the article template.
+- **SEO aimed at ranking first on Google.** Honestly: first place cannot be promised, only built toward -
+  structured data, sitemaps, fast pages, clean internal linking, canonical URLs, Arabic-first metadata.
+  Report ranking as a target, never as a guarantee.
+- **Report / flag button** on every article.
+- **Takedown workflow:** a flagged or violating post is reviewed and, if it breaks the platform's strict
+  rules, removed immediately.
+- **Strike system:** repeat violations lead to a temporary publishing suspension, then a permanent ban.
+- **Author agreement** (in the legal set): the author is solely responsible for what they publish and the
+  platform is not liable for it.
+
+**Moderation policy - CONFIRMED by the owner:** publish first, enforce after.
 
 ## Subscription plans
 
@@ -218,7 +233,8 @@ Terms of Service, Privacy Policy and User Agreement:
 5. The messaging app (the WhatsApp alternative).
 6. The videos platform.
 
-Plus anything else added later. All draftable early, they block nothing.
+Plus anything else added later, including the author agreement for open publishing (author solely
+responsible for what they publish, platform not liable). All draftable early, they block nothing.
 
 ## Store as a multi-seller marketplace
 
