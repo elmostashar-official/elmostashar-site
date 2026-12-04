@@ -176,9 +176,10 @@ Open decisions for the owner, do not settle silently:
 
 - Ad network: CONFIRMED by the owner - **both systems side by side**. AdSense stays and we add our own
   ad system alongside it.
-- The revenue split with hosted-site owners. He stated a fixed **3% of ad profits**, described as
-  competitive with other platforms. PROVISIONAL reading, pending his confirmation: the platform keeps 3%
-  and the site owner keeps 97%. Do not build or publish this split until he confirms it.
+- The revenue split with hosted-site owners. CONFIRMED direction: **the platform keeps the majority**
+  of ad revenue and the site owner gets the smaller share ("we always get the larger share"). Exact
+  percentages are still unconfirmed and the owner is being asked for the final pair. Earlier readings
+  of 3% / 97% are discarded. Do not build or publish numbers until he confirms them.
 
 Keep AdSense-style policy compliance in mind, especially alongside open publishing - user-generated
 content on pages with ads needs moderation that satisfies the network's rules.
