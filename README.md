@@ -212,6 +212,9 @@ template for the rest:
 - **Budget:** keep each hosted site under 50MB (100MB absolute ceiling).
 - **Architecture:** keep builds host-agnostic so moving a site onto our own infrastructure is a
   deploy step, not a rewrite.
+- **Credit badge:** hosted sites and sub-blogs show a "Powered by المستشار" credit in the footer,
+  linking back to the platform, the way WordPress sites do. PROVISIONAL reading of the owner's
+  "El Mostashar must appear like WordPress does", pending his confirmation.
 - **Owner admin panel:** every hosted site gets one, scoped to that site - the owner logs in and
   publishes/edits content and manages the site without us. Reusable capability, not a one-off.
 
