@@ -160,7 +160,8 @@ The blog becomes open publishing: anyone can create an account and publish their
 El Mostashar blog, not only the owner. Scope:
 
 - Author accounts, and an article editor / dashboard per author.
-- Author attribution on every article.
+- Author attribution on every article: "written by <author name>", plus the publish date and time and a
+  last-edited date and time, all in the article template.
 - Moderation: **open decision for the owner** - review before publish, or publish-then-report. He did
   not specify it; do not decide it silently, ask when the blog work starts.
 
