@@ -34,7 +34,9 @@
     var r = await sb.auth.getSession();
     state.user = r.data.session ? r.data.session.user : null;
     if (!state.user) { $('#gate').hidden = false; $('#app').hidden = true; return; }
-    try { await checkMember(); } catch (e) {}
+    var ok = true;
+    try { ok = await checkMember(); } catch (e) { ok = true; }
+    if (ok === false) { $('#gate').hidden = true; return; }
     $('#app').hidden = false; $('#gate').hidden = true;
     loadHistory();
   }
@@ -44,7 +46,8 @@
       var p = await sb.from('profiles').select('tier').eq('id', state.user.id).maybeSingle();
       tier = p && p.data ? p.data.tier : null;
     } catch (e) { tier = null; }
-    if (tier === 'waitlist') { $('#wait').hidden = false; $('#app').hidden = true; }
+    if (tier === 'waitlist') { $('#wait').hidden = false; $('#app').hidden = true; return false; }
+    return true;
   }
   async function loadHistory() {
     try {
