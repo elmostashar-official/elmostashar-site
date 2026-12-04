@@ -18,6 +18,8 @@
     box.innerHTML = state.msgs.map(function (m) {
       return '<div class="msg ' + (m.role === 'user' ? 'me' : 'bot') + '">' +
         (m.kind === 'audio' ? '<audio controls src="' + esc(m.url) + '"></audio>' : '') +
+        (m.kind === 'image' ? '<img class="shot" src="' + esc(m.url) + '" alt="صورة">' : '') +
+        (m.kind === 'video' ? '<video class="shot" controls src="' + esc(m.url) + '"></video>' : '') +
         (m.kind === 'file' ? '<a href="' + esc(m.url) + '" target="_blank" rel="noopener">📎 ' + esc(m.name || 'ملف') + '</a>' : '') +
         (m.text ? '<div class="bub">' + esc(m.text).replace(/\n/g, '<br>') + '</div>' : '') +
         '<time>' + new Date(m.at).toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' }) + '</time></div>';
@@ -110,13 +112,32 @@
   /* composer */
   if (form) form.addEventListener('submit', function (e) { e.preventDefault(); var t = input.value.trim(); if (!t) return; input.value = ''; send(t); });
   var attach = $('#attach'), fileIn = $('#file');
+  var MAX = { image: 10 * 1024 * 1024, video: 50 * 1024 * 1024, file: 25 * 1024 * 1024, audio: 25 * 1024 * 1024 };
+  var MAX_MSG = { image: 'الصورة أكبر من ١٠ ميجا. خد صورة أصغر.', video: 'الفيديو أكبر من ٥٠ ميجا. سجّل مقطع أقصر.', file: 'الملف أكبر من ٢٥ ميجا.', audio: 'التسجيل أكبر من ٢٥ ميجا.' };
+  function tooBig(f, kind) { return f.size > (MAX[kind] || MAX.file) ? (MAX_MSG[kind] || MAX_MSG.file) : null; }
   if (attach) attach.addEventListener('click', function () { fileIn.click(); });
   if (fileIn) fileIn.addEventListener('change', async function () {
     var f = fileIn.files[0]; if (!f) return;
+    var big = tooBig(f, 'file'); if (big) { err(big); fileIn.value = ''; return; }
     var a = await upload(f, f.name, 'file');
     if (a) send('', [a]);
     fileIn.value = '';
   });
+  var cam = $('#cam'), photoIn = $('#photo'), vid = $('#vid'), videoIn = $('#video');
+  function capture(btn, inp, kind) {
+    if (!btn || !inp) return;
+    btn.addEventListener('click', function () { inp.click(); });
+    inp.addEventListener('change', async function () {
+      var f = inp.files[0]; if (!f) return;
+      var big = tooBig(f, kind); if (big) { err(big); inp.value = ''; return; }
+      var a = await upload(f, (kind === 'image' ? 'photo' : 'video') + '-' + Date.now() + (f.name && f.name.indexOf('.') > 0 ? f.name.slice(f.name.lastIndexOf('.')) : (kind === 'image' ? '.jpg' : '.mp4')), kind);
+      if (a) { send('', [a]); note(kind === 'image' ? 'الصورة وصلت واتحفظت. المساعد لسه مش بيشوف الصور، لكنها محفوظة في المحادثة.' : 'الفيديو وصل واتحفظ. المساعد لسه مش بيشوف الفيديو، لكنه محفوظ في المحادثة.'); }
+      inp.value = '';
+    });
+  }
+  capture(cam, photoIn, 'image');
+  capture(vid, videoIn, 'video');
+  function note(t) { state.msgs.push({ role: 'bot', text: t, at: now() }); paint(); store(); }
   var mic = $('#mic');
   if (mic) mic.addEventListener('click', async function () {
     if (state.recording) { state.rec = null; }
@@ -129,6 +150,7 @@
         rec.onstop = async function () {
           state.recording = false; mic.classList.remove('on');
           var blob = new Blob(chunks, { type: rec.mimeType || 'audio/webm' });
+          var big = tooBig(blob, 'audio'); if (big) { err(big); return; }
           var a = await upload(blob, 'voice.webm', 'audio');
           if (a) send('', [a]);
         };

@@ -38,6 +38,7 @@ header a,header button{color:#fff;background:rgba(255,255,255,.14);border:0;bord
 .bub.typing{color:var(--muted);font-size:.9rem}
 .msg time{font-size:.7rem;color:var(--muted);align-self:flex-end}
 .msg audio{max-width:220px}
+.shot{max-width:220px;border-radius:12px;display:block}
 #composer{display:flex;gap:8px;align-items:flex-end;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line)}
 #txt{flex:1;resize:none;border:1px solid var(--line);border-radius:18px;padding:11px 14px;font:inherit;max-height:120px;min-height:44px;background:var(--bg)}
 .ico{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:1.1rem;cursor:pointer;display:grid;place-items:center}
@@ -85,6 +86,10 @@ header a,header button{color:#fff;background:rgba(255,255,255,.14);border:0;bord
   <form id="composer">
     <button class="ico" type="button" id="attach" title="إرفاق ملف" aria-label="إرفاق ملف">📎</button>
     <input id="file" type="file" hidden>
+    <button class="ico" type="button" id="cam" title="صورة من الكاميرا" aria-label="صورة من الكاميرا">📷</button>
+    <input id="photo" type="file" accept="image/*" capture="environment" hidden>
+    <button class="ico" type="button" id="vid" title="فيديو من الكاميرا" aria-label="فيديو من الكاميرا">🎥</button>
+    <input id="video" type="file" accept="video/*" capture="environment" hidden>
     <textarea id="txt" rows="1" placeholder="اكتب رسالتك…" aria-label="رسالة"></textarea>
     <button class="ico" type="button" id="mic" title="تسجيل صوت" aria-label="تسجيل صوت">🎙️</button>
     <button class="ico" type="submit" id="send" title="إرسال" aria-label="إرسال">➤</button>
