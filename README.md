@@ -572,3 +572,20 @@ The group around the owner's community work:
   with disabilities; the women make and sell the perfumes.
 - **كنوز الـ27** - a national initiative spreading archaeological and cultural awareness among young
   people and youth.
+
+## أثرها admin (live)
+
+- Admin: https://elmostashar.pages.dev/atharha/admin/ (static client + Supabase auth/Postgres/RLS).
+- Schema in Supabase: sellers, seller_products, site_articles, roles, permissions, role_permissions,
+  platform_members (owner), site_members (host/admin/editor/writer), invites, settings, site_usage view,
+  authors (public profiles), storage bucket `seller-images`.
+- Roles are data. Add a role by inserting into roles + role_permissions; no rebuild.
+- Approval guard (parent's addition): new content saved as status=pending; trigger seller_product_cap
+  caps a new account at 5 products in its first 7 days. Remove by dropping the trigger.
+- Per-site quota: sellers.quota_mb (default 50, max 100), checked in the admin before upload and by
+  trigger enforce_site_quota. Images compressed client-side (max edge 1600, ~280 KB).
+- Storage adapter lives in src/static/atharha-admin.js (Store.put): `supabase` (default) or `http`
+  (any endpoint + key in settings.storage). Swap without touching the admin UI.
+- Public routes: /atharha/p/?s=<slug>, /atharha/a/?s=<slug>, /atharha/u/<author-slug>.
+  Pretty /atharha/p/<slug> needs a Pages Function; _redirects rewrites drop the path segment.
+- Open: render DB products on /atharha/products.html and on /ar/seller-atharha-merchant.
