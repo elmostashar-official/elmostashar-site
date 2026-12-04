@@ -1,0 +1,84 @@
+{
+  "version": 1,
+  "updated": "2026-12-04",
+  "currency": "EGP",
+  "note": "Single source of truth for El Mostashar products. Edit this file, rebuild, and both the site and the Telegram store bot pick it up. price is in EGP; null means price on request (the bot quotes the final price).",
+  "products": [
+    {
+      "id": "civil-law-notes",
+      "kind": "pdf",
+      "draft": true,
+      "title": {
+        "ar": "ملزمة القانون المدني - الجزء الأول",
+        "en": "Civil Law Notes - Part One"
+      },
+      "desc": {
+        "ar": "شرح مبسط لأهم نقاط المادة، مع ملخصات وجداول مراجعة سريعة قبل الامتحان.",
+        "en": "A simplified walk through the subject with summaries and quick revision tables."
+      },
+      "features": {
+        "ar": [
+          "ملف PDF منسق للطباعة",
+          "ملخصات وجداول مراجعة",
+          "تحديثات مجانية للملزمة"
+        ],
+        "en": [
+          "Print-ready PDF",
+          "Summaries and revision tables",
+          "Free updates"
+        ]
+      },
+      "price": null
+    },
+    {
+      "id": "study-course",
+      "kind": "course",
+      "draft": true,
+      "title": {
+        "ar": "كورس المذاكرة الفعّالة",
+        "en": "Effective Study Course"
+      },
+      "desc": {
+        "ar": "خطة مذاكرة عملية بالأسبوع واليوم، وإزاي تتعامل مع المواد الكبيرة قبل الامتحان.",
+        "en": "A practical weekly and daily study plan for big subjects before exams."
+      },
+      "features": {
+        "ar": [
+          "فيديوهات قصيرة",
+          "خطة جاهزة للتطبيق",
+          "متابعة على البوت"
+        ],
+        "en": [
+          "Short videos",
+          "A plan you can start today",
+          "Follow-up on the bot"
+        ]
+      },
+      "price": null
+    },
+    {
+      "id": "intro-law-audio",
+      "kind": "audio",
+      "draft": true,
+      "title": {
+        "ar": "كتاب صوتي: مدخل إلى القانون",
+        "en": "Audiobook: Introduction to Law"
+      },
+      "desc": {
+        "ar": "مدخل مسموع للمادة، تسمعه في المواصلات أو قبل النوم بدل ما تقرا.",
+        "en": "A listenable introduction to the subject for commutes and before sleep."
+      },
+      "features": {
+        "ar": [
+          "ملفات صوتية عالية الجودة",
+          "مدة إجمالية قصيرة ومركزة"
+        ],
+        "en": [
+          "High-quality audio files",
+          "Short and focused"
+        ]
+      },
+      "price": null
+    }
+  ]
+}

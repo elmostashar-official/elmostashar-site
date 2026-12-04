@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "updated": "2026-12-04",
+  "lang": "uk",
+  "currency": "EGP",
+  "site": "https://elmostashar.pages.dev",
+  "note": "Single source of truth for the catalogue. price_egp null means price on request; draft true means a placeholder product. deliverable is the file type the bot sends.",
+  "products": [
+    {
+      "id": "civil-law-notes",
+      "kind": "pdf",
+      "deliverable": "file",
+      "draft": true,
+      "title": "ملزمة القانون المدني - الجزء الأول",
+      "description": "شرح مبسط لأهم نقاط المادة، مع ملخصات وجداول مراجعة سريعة قبل الامتحان.",
+      "features": [
+        "ملف PDF منسق للطباعة",
+        "ملخصات وجداول مراجعة",
+        "تحديثات مجانية للملزمة"
+      ],
+      "price_egp": null,
+      "currency": "EGP",
+      "url": "https://elmostashar.pages.dev/uk/store/civil-law-notes"
+    },
+    {
+      "id": "study-course",
+      "kind": "course",
+      "deliverable": "video",
+      "draft": true,
+      "title": "كورس المذاكرة الفعّالة",
+      "description": "خطة مذاكرة عملية بالأسبوع واليوم، وإزاي تتعامل مع المواد الكبيرة قبل الامتحان.",
+      "features": [
+        "فيديوهات قصيرة",
+        "خطة جاهزة للتطبيق",
+        "متابعة على البوت"
+      ],
+      "price_egp": null,
+      "currency": "EGP",
+      "url": "https://elmostashar.pages.dev/uk/store/study-course"
+    },
+    {
+      "id": "intro-law-audio",
+      "kind": "audio",
+      "deliverable": "audio",
+      "draft": true,
+      "title": "كتاب صوتي: مدخل إلى القانون",
+      "description": "مدخل مسموع للمادة، تسمعه في المواصلات أو قبل النوم بدل ما تقرا.",
+      "features": [
+        "ملفات صوتية عالية الجودة",
+        "مدة إجمالية قصيرة ومركزة"
+      ],
+      "price_egp": null,
+      "currency": "EGP",
+      "url": "https://elmostashar.pages.dev/uk/store/intro-law-audio"
+    }
+  ]
+}

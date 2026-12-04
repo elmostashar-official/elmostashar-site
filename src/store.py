@@ -9,9 +9,23 @@ bot confirms the final one.
 Set WORKER_ENDPOINT to the deployed Worker URL to switch the order form on.
 While it is empty the order button falls back to Telegram.
 """
-import html
+import html, json, os
 
 E = html.escape
+
+_HERE = os.path.dirname(os.path.abspath(__file__))
+CATALOGUE_FILE = os.path.join(_HERE, 'products.json')
+
+
+def load_catalogue():
+    """Product catalogue, authored in src/products.json (single source of truth)."""
+    try:
+        with open(CATALOGUE_FILE, encoding='utf-8') as f:
+            data = json.load(f)
+        items = data['products'] if isinstance(data, dict) else data
+        return items or None
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
 
 # Order endpoint for the bot Worker (contract agreed with the bots agent).
 # POST /order, JSON body {type, text, contact, chat}, header X-Order-Key.
@@ -86,8 +100,9 @@ T = {
     },
 }
 
-# Catalogue. Prices are None until the user sets them; the bot quotes the final price.
-PRODUCTS = [
+# Fallback catalogue, used only if src/products.json is missing.
+# Prices are None until the user sets them; the bot quotes the final price.
+_FALLBACK = [
     {
         'id': 'civil-law-notes',
         'kind': 'pdf',
@@ -134,6 +149,7 @@ PRODUCTS = [
         'price': None,
     },
 ]
+PRODUCTS = load_catalogue() or _FALLBACK
 
 
 def t(L, key):

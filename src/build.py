@@ -51,6 +51,8 @@ SOC=[(k,FB(n),u) for k,n,u in SOC]
 RTL=lambda L: LANGS[L][1]=='rtl'
 ARW=lambda L: '←' if RTL(L) else '→'
 BASE='https://elmostashar.web.app'
+# Public origin used inside the exported JSON (products catalogue, article index).
+PUB=os.environ.get('SITE_PUBLIC_ORIGIN','https://elmostashar.pages.dev')
 OUT='public'
 shutil.rmtree(OUT,ignore_errors=True); os.makedirs(OUT)
 E=html.escape; [shutil.copy(p,OUT) for p in __import__('glob').glob('src/static/google*.html')]
@@ -167,6 +169,12 @@ for L in LANGS:
     page(L,'storepage.html',ST.t(L,'store'),_sbody,canon=f'/{L}/store/')
     os.makedirs(OUT+f'/{L}/store',exist_ok=True)
     os.replace(OUT+f'/{L}/storepage.html',OUT+f'/{L}/store/index.html')
+    _prods={'version':1,'updated':'2026-12-04','lang':L,'currency':'EGP','site':PUB,
+            'note':'Single source of truth for the catalogue. price_egp null means price on request; draft true means a placeholder product. deliverable is the file type the bot sends.',
+            'products':[{'id':_p['id'],'kind':_p['kind'],'deliverable':ST.DELIVERY.get(_p['kind'],'file'),'draft':bool(_p.get('draft')),
+                         'title':ST.pick(_p['title'],L),'description':ST.pick(_p['desc'],L),'features':ST.pick(_p['features'],L) or [],
+                         'price_egp':_p.get('price'),'currency':'EGP','url':PUB+fn(f'p-{_p["id"]}.html',L)} for _p in ST.PRODUCTS]}
+    open(OUT+f'/{L}/store/products.json','w',encoding='utf-8').write(json.dumps(_prods,ensure_ascii=False,indent=2))
     body=f'<h1>{t["author"]}</h1><p>{t["authorbio"]}</p><h2>{t["content"]}</h2><div class="grid">'+''.join(card(L,f'video-{x[0]}.html',vt(x),t['video'],th(x[0])) for x in V)+'</div>'
     page(L,AUTHOR_ID+'.html',t['author'],body); S[L].append(dict(t=t['author'],u=fn(AUTHOR_ID+'.html',L),k=t['authorlabel'],y=''))
     # blog
@@ -247,6 +255,18 @@ for L in LANGS:
     page(L,'index.html',t['home'],body)
     page(L,'search.html',t['search'],f'<h1>{t["search"]}</h1><div id="results" data-src="{PREFIX}/search-{L}.json" data-res="{t["results"]}" data-empty="{t["typeq"]}"></div>')
     json.dump(S[L],open(OUT+f'/search-{L}.json','w',encoding='utf-8'),ensure_ascii=False)
+def _plain(blocks):
+    out=[]
+    for ln in blocks:
+        s=ln[2:] if ln.startswith('- ') else (ln[3:] if ln.startswith('## ') else ln)
+        out.append(s)
+    return '\n'.join(out)
+_ai={'version':1,'updated':'2026-12-04','lang':'ar','site':PUB,'count':len(ARTICLES),
+     'articles':[{'id':a['id'],'cat':a['cat'],'cat_name':CATS[a['cat']][0],'title':a['t'],'description':a['d'],
+                  'url':PUB+fn(a['id']+'.html','ar'),'date':a['date'],'body':_plain(a['b'])} for a in ARTICLES]}
+_aj=json.dumps(_ai,ensure_ascii=False)
+open(OUT+'/ar/articles.index.json','w',encoding='utf-8').write(_aj)
+open(OUT+'/articles.index.json','w',encoding='utf-8').write(_aj)
 open(OUT+'/icon.svg','w').write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0f3d3e"/><text x="32" y="45" font-size="38" text-anchor="middle" fill="#e8c26a" font-family="serif">م</text></svg>')
 open(OUT+'/404.html','w',encoding='utf-8').write('<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><title>الصفحة مش موجودة | Page not found</title><body style="font-family:sans-serif;text-align:center;padding:4rem"><h1>الصفحة مش موجودة</h1><p>Page not found</p><a href="/ar">الرئيسية</a> · <a href="/en">Home</a>')
 open(OUT+'/robots.txt','w').write('User-agent: *\nAllow: /\nSitemap: '+BASE+'/sitemap.xml\n')

@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "updated": "2026-12-04",
+  "lang": "en",
+  "currency": "EGP",
+  "site": "https://elmostashar.pages.dev",
+  "note": "Single source of truth for the catalogue. price_egp null means price on request; draft true means a placeholder product. deliverable is the file type the bot sends.",
+  "products": [
+    {
+      "id": "civil-law-notes",
+      "kind": "pdf",
+      "deliverable": "file",
+      "draft": true,
+      "title": "Civil Law Notes - Part One",
+      "description": "A simplified walk through the subject with summaries and quick revision tables.",
+      "features": [
+        "Print-ready PDF",
+        "Summaries and revision tables",
+        "Free updates"
+      ],
+      "price_egp": null,
+      "currency": "EGP",
+      "url": "https://elmostashar.pages.dev/en/store/civil-law-notes"
+    },
+    {
+      "id": "study-course",
+      "kind": "course",
+      "deliverable": "video",
+      "draft": true,
+      "title": "Effective Study Course",
+      "description": "A practical weekly and daily study plan for big subjects before exams.",
+      "features": [
+        "Short videos",
+        "A plan you can start today",
+        "Follow-up on the bot"
+      ],
+      "price_egp": null,
+      "currency": "EGP",
+      "url": "https://elmostashar.pages.dev/en/store/study-course"
+    },
+    {
+      "id": "intro-law-audio",
+      "kind": "audio",
+      "deliverable": "audio",
+      "draft": true,
+      "title": "Audiobook: Introduction to Law",
+      "description": "A listenable introduction to the subject for commutes and before sleep.",
+      "features": [
+        "High-quality audio files",
+        "Short and focused"
+      ],
+      "price_egp": null,
+      "currency": "EGP",
+      "url": "https://elmostashar.pages.dev/en/store/intro-law-audio"
+    }
+  ]
+}
