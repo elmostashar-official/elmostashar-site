@@ -612,3 +612,8 @@ _path_rl = [
 with open(OUT + '/_redirects', 'a', encoding='utf-8') as _f:
     _f.write('\n'.join(_path_rl) + '\n')
 print('paths: /desktop and /academy built')
+
+# Atharha team join page
+_os.makedirs(OUT + '/atharha/join', exist_ok=True)
+_shutil_copy = __import__('shutil').copy
+_shutil_copy('src/static/join/index.html', OUT + '/atharha/join/index.html')

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>انضم لفريق أثرها | المستشار</title><meta name="description" content="تسجيل حساب لفريق أثرها على منصة المستشار.">
+<meta name="theme-color" content="#0f3d3e">
+<style>
+:root{--bg:#eef3f1;--ink:#12201f;--mut:#51635f;--g:#0f3d3e;--gold:#e8c26a;--line:rgba(15,61,62,.16)}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Naskh Arabic",Tahoma,Arial,sans-serif;line-height:1.8}
+.card{width:min(430px,92vw);background:rgba(255,255,255,.75);border:1px solid var(--line);border-radius:20px;box-shadow:0 12px 34px rgba(15,61,62,.12);padding:1.6rem}
+h1{font-size:1.35rem;margin:.2rem 0 .4rem}
+p.lead{color:var(--mut);font-size:.92rem;margin:.2rem 0 1rem}
+label{display:block;font-size:.88rem;margin:.7rem 0 .25rem}
+input{width:100%;box-sizing:border-box;padding:.65rem .8rem;border:1px solid var(--line);border-radius:12px;font:inherit;background:#fff}
+button{width:100%;margin-top:1rem;padding:.75rem;border:0;border-radius:12px;background:var(--g);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+button:disabled{opacity:.6;cursor:default}
+#msg{margin-top:.9rem;font-size:.9rem;min-height:1.4rem}
+.ok{color:#0f6b4f}.err{color:#a3271f}
+a{color:#0f6b6d}
+</style></head><body>
+<main class="card">
+  <h1>انضم لفريق أثرها</h1>
+  <p class="lead">اعمل حسابك بإيميلك وكلمة سر من عندك. بعد التسجيل، إدارة أثرها هتفعّل حسابك وتحدد صلاحياتك.</p>
+  <form id="f">
+    <label for="e">الإيميل</label><input id="e" type="email" required autocomplete="email">
+    <label for="p">كلمة السر</label><input id="p" type="password" required minlength="6" autocomplete="new-password">
+    <button id="b" type="submit">تسجيل الحساب</button>
+  </form>
+  <div id="msg"></div>
+  <p class="lead" style="margin-top:1rem">عندك حساب بالفعل؟ <a href="/atharha/admin/">ادخل من لوحة أثرها</a>.</p>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+var sb=window.supabase.createClient('https://przfescoptlniryebjua.supabase.co','sb_publishable_iIsq9-prMkjRPcaB1MerLQ_mwhRbkpP');
+var f=document.getElementById('f'),m=document.getElementById('msg'),b=document.getElementById('b');
+f.addEventListener('submit',function(ev){
+  ev.preventDefault();m.className='';m.textContent='جاري التسجيل...';b.disabled=true;
+  sb.auth.signUp({email:document.getElementById('e').value.trim(),password:document.getElementById('p').value})
+   .then(function(r){
+     b.disabled=false;
+     if(r.error){m.className='err';m.textContent='مش عرفنا نسجل: '+r.error.message;return;}
+     m.className='ok';m.textContent='تم إنشاء الحساب. إدارة أثرها هتفعّله وتحدد صلاحياتك، وبعدها ادخل من لوحة أثرها.';
+     f.reset();
+   });
+});
+</script></body></html>
