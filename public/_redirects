@@ -1001,6 +1001,8 @@
 /ar/storepage /ar/store/ 301
 /ar/apps /ar/store/apps 301
 /ar/extensions /ar/store/extensions 301
+/ar/store/mostashar-social-prep3-t1 /ar/store/books/details/mostashar-social-prep3-t1?id=book-mostashar-social-prep3-t1 301
+/ar/store/p-book-mostashar-social-prep3-t1 /ar/store/books/details/mostashar-social-prep3-t1?id=book-mostashar-social-prep3-t1 301
 /ar/store/civil-law-book /ar/store/books/details/civil-law-book?id=civil-law-book 301
 /ar/store/p-civil-law-book /ar/store/books/details/civil-law-book?id=civil-law-book 301
 /ar/store/judicial-admin-simplified /ar/store/books/details/judicial-admin-simplified?id=book-judicial-admin-simplified 301
@@ -1013,6 +1015,8 @@
 /ar/seller-ahmed-sami-publisher /ar/store/books/publisher?id=ahmed-sami 301
 /ar/seller-mostashar-developer /ar/store/apps/dev?id=mostashar 301
 /ar/seller-mostashar-publisher /ar/store/books/publisher?id=mostashar 301
+/en/store/mostashar-social-prep3-t1 /en/store/books/details/mostashar-social-prep3-t1?id=book-mostashar-social-prep3-t1 301
+/en/store/p-book-mostashar-social-prep3-t1 /en/store/books/details/mostashar-social-prep3-t1?id=book-mostashar-social-prep3-t1 301
 /en/store/civil-law-book /en/store/books/details/civil-law-book?id=civil-law-book 301
 /en/store/p-civil-law-book /en/store/books/details/civil-law-book?id=civil-law-book 301
 /en/store/judicial-admin-simplified /en/store/books/details/judicial-admin-simplified?id=book-judicial-admin-simplified 301
@@ -1025,6 +1029,8 @@
 /en/seller-ahmed-sami-publisher /en/store/books/publisher?id=ahmed-sami 301
 /en/seller-mostashar-developer /en/store/apps/dev?id=mostashar 301
 /en/seller-mostashar-publisher /en/store/books/publisher?id=mostashar 301
+/fr/store/mostashar-social-prep3-t1 /fr/store/books/details/mostashar-social-prep3-t1?id=book-mostashar-social-prep3-t1 301
+/fr/store/p-book-mostashar-social-prep3-t1 /fr/store/books/details/mostashar-social-prep3-t1?id=book-mostashar-social-prep3-t1 301
 /fr/store/civil-law-book /fr/store/books/details/civil-law-book?id=civil-law-book 301
 /fr/store/p-civil-law-book /fr/store/books/details/civil-law-book?id=civil-law-book 301
 /fr/store/judicial-admin-simplified /fr/store/books/details/judicial-admin-simplified?id=book-judicial-admin-simplified 301
@@ -1037,6 +1043,8 @@
 /fr/seller-ahmed-sami-publisher /fr/store/books/publisher?id=ahmed-sami 301
 /fr/seller-mostashar-developer /fr/store/apps/dev?id=mostashar 301
 /fr/seller-mostashar-publisher /fr/store/books/publisher?id=mostashar 301
+/it/store/mostashar-social-prep3-t1 /it/store/books/details/mostashar-social-prep3-t1?id=book-mostashar-social-prep3-t1 301
+/it/store/p-book-mostashar-social-prep3-t1 /it/store/books/details/mostashar-social-prep3-t1?id=book-mostashar-social-prep3-t1 301
 /it/store/civil-law-book /it/store/books/details/civil-law-book?id=civil-law-book 301
 /it/store/p-civil-law-book /it/store/books/details/civil-law-book?id=civil-law-book 301
 /it/store/judicial-admin-simplified /it/store/books/details/judicial-admin-simplified?id=book-judicial-admin-simplified 301
@@ -1049,6 +1057,8 @@
 /it/seller-ahmed-sami-publisher /it/store/books/publisher?id=ahmed-sami 301
 /it/seller-mostashar-developer /it/store/apps/dev?id=mostashar 301
 /it/seller-mostashar-publisher /it/store/books/publisher?id=mostashar 301
+/de/store/mostashar-social-prep3-t1 /de/store/books/details/mostashar-social-prep3-t1?id=book-mostashar-social-prep3-t1 301
+/de/store/p-book-mostashar-social-prep3-t1 /de/store/books/details/mostashar-social-prep3-t1?id=book-mostashar-social-prep3-t1 301
 /de/store/civil-law-book /de/store/books/details/civil-law-book?id=civil-law-book 301
 /de/store/p-civil-law-book /de/store/books/details/civil-law-book?id=civil-law-book 301
 /de/store/judicial-admin-simplified /de/store/books/details/judicial-admin-simplified?id=book-judicial-admin-simplified 301
@@ -1061,6 +1071,8 @@
 /de/seller-ahmed-sami-publisher /de/store/books/publisher?id=ahmed-sami 301
 /de/seller-mostashar-developer /de/store/apps/dev?id=mostashar 301
 /de/seller-mostashar-publisher /de/store/books/publisher?id=mostashar 301
+/es/store/mostashar-social-prep3-t1 /es/store/books/details/mostashar-social-prep3-t1?id=book-mostashar-social-prep3-t1 301
+/es/store/p-book-mostashar-social-prep3-t1 /es/store/books/details/mostashar-social-prep3-t1?id=book-mostashar-social-prep3-t1 301
 /es/store/civil-law-book /es/store/books/details/civil-law-book?id=civil-law-book 301
 /es/store/p-civil-law-book /es/store/books/details/civil-law-book?id=civil-law-book 301
 /es/store/judicial-admin-simplified /es/store/books/details/judicial-admin-simplified?id=book-judicial-admin-simplified 301
@@ -1073,6 +1085,8 @@
 /es/seller-ahmed-sami-publisher /es/store/books/publisher?id=ahmed-sami 301
 /es/seller-mostashar-developer /es/store/apps/dev?id=mostashar 301
 /es/seller-mostashar-publisher /es/store/books/publisher?id=mostashar 301
+/fa/store/mostashar-social-prep3-t1 /fa/store/books/details/mostashar-social-prep3-t1?id=book-mostashar-social-prep3-t1 301
+/fa/store/p-book-mostashar-social-prep3-t1 /fa/store/books/details/mostashar-social-prep3-t1?id=book-mostashar-social-prep3-t1 301
 /fa/store/civil-law-book /fa/store/books/details/civil-law-book?id=civil-law-book 301
 /fa/store/p-civil-law-book /fa/store/books/details/civil-law-book?id=civil-law-book 301
 /fa/store/judicial-admin-simplified /fa/store/books/details/judicial-admin-simplified?id=book-judicial-admin-simplified 301
@@ -1085,6 +1099,8 @@
 /fa/seller-ahmed-sami-publisher /fa/store/books/publisher?id=ahmed-sami 301
 /fa/seller-mostashar-developer /fa/store/apps/dev?id=mostashar 301
 /fa/seller-mostashar-publisher /fa/store/books/publisher?id=mostashar 301
+/sw/store/mostashar-social-prep3-t1 /sw/store/books/details/mostashar-social-prep3-t1?id=book-mostashar-social-prep3-t1 301
+/sw/store/p-book-mostashar-social-prep3-t1 /sw/store/books/details/mostashar-social-prep3-t1?id=book-mostashar-social-prep3-t1 301
 /sw/store/civil-law-book /sw/store/books/details/civil-law-book?id=civil-law-book 301
 /sw/store/p-civil-law-book /sw/store/books/details/civil-law-book?id=civil-law-book 301
 /sw/store/judicial-admin-simplified /sw/store/books/details/judicial-admin-simplified?id=book-judicial-admin-simplified 301
@@ -1097,6 +1113,8 @@
 /sw/seller-ahmed-sami-publisher /sw/store/books/publisher?id=ahmed-sami 301
 /sw/seller-mostashar-developer /sw/store/apps/dev?id=mostashar 301
 /sw/seller-mostashar-publisher /sw/store/books/publisher?id=mostashar 301
+/hi/store/mostashar-social-prep3-t1 /hi/store/books/details/mostashar-social-prep3-t1?id=book-mostashar-social-prep3-t1 301
+/hi/store/p-book-mostashar-social-prep3-t1 /hi/store/books/details/mostashar-social-prep3-t1?id=book-mostashar-social-prep3-t1 301
 /hi/store/civil-law-book /hi/store/books/details/civil-law-book?id=civil-law-book 301
 /hi/store/p-civil-law-book /hi/store/books/details/civil-law-book?id=civil-law-book 301
 /hi/store/judicial-admin-simplified /hi/store/books/details/judicial-admin-simplified?id=book-judicial-admin-simplified 301
@@ -1109,6 +1127,8 @@
 /hi/seller-ahmed-sami-publisher /hi/store/books/publisher?id=ahmed-sami 301
 /hi/seller-mostashar-developer /hi/store/apps/dev?id=mostashar 301
 /hi/seller-mostashar-publisher /hi/store/books/publisher?id=mostashar 301
+/zh/store/mostashar-social-prep3-t1 /zh/store/books/details/mostashar-social-prep3-t1?id=book-mostashar-social-prep3-t1 301
+/zh/store/p-book-mostashar-social-prep3-t1 /zh/store/books/details/mostashar-social-prep3-t1?id=book-mostashar-social-prep3-t1 301
 /zh/store/civil-law-book /zh/store/books/details/civil-law-book?id=civil-law-book 301
 /zh/store/p-civil-law-book /zh/store/books/details/civil-law-book?id=civil-law-book 301
 /zh/store/judicial-admin-simplified /zh/store/books/details/judicial-admin-simplified?id=book-judicial-admin-simplified 301
@@ -1121,6 +1141,8 @@
 /zh/seller-ahmed-sami-publisher /zh/store/books/publisher?id=ahmed-sami 301
 /zh/seller-mostashar-developer /zh/store/apps/dev?id=mostashar 301
 /zh/seller-mostashar-publisher /zh/store/books/publisher?id=mostashar 301
+/ko/store/mostashar-social-prep3-t1 /ko/store/books/details/mostashar-social-prep3-t1?id=book-mostashar-social-prep3-t1 301
+/ko/store/p-book-mostashar-social-prep3-t1 /ko/store/books/details/mostashar-social-prep3-t1?id=book-mostashar-social-prep3-t1 301
 /ko/store/civil-law-book /ko/store/books/details/civil-law-book?id=civil-law-book 301
 /ko/store/p-civil-law-book /ko/store/books/details/civil-law-book?id=civil-law-book 301
 /ko/store/judicial-admin-simplified /ko/store/books/details/judicial-admin-simplified?id=book-judicial-admin-simplified 301
@@ -1133,6 +1155,8 @@
 /ko/seller-ahmed-sami-publisher /ko/store/books/publisher?id=ahmed-sami 301
 /ko/seller-mostashar-developer /ko/store/apps/dev?id=mostashar 301
 /ko/seller-mostashar-publisher /ko/store/books/publisher?id=mostashar 301
+/uk/store/mostashar-social-prep3-t1 /uk/store/books/details/mostashar-social-prep3-t1?id=book-mostashar-social-prep3-t1 301
+/uk/store/p-book-mostashar-social-prep3-t1 /uk/store/books/details/mostashar-social-prep3-t1?id=book-mostashar-social-prep3-t1 301
 /uk/store/civil-law-book /uk/store/books/details/civil-law-book?id=civil-law-book 301
 /uk/store/p-civil-law-book /uk/store/books/details/civil-law-book?id=civil-law-book 301
 /uk/store/judicial-admin-simplified /uk/store/books/details/judicial-admin-simplified?id=book-judicial-admin-simplified 301
@@ -1145,6 +1169,8 @@
 /uk/seller-ahmed-sami-publisher /uk/store/books/publisher?id=ahmed-sami 301
 /uk/seller-mostashar-developer /uk/store/apps/dev?id=mostashar 301
 /uk/seller-mostashar-publisher /uk/store/books/publisher?id=mostashar 301
+/ru/store/mostashar-social-prep3-t1 /ru/store/books/details/mostashar-social-prep3-t1?id=book-mostashar-social-prep3-t1 301
+/ru/store/p-book-mostashar-social-prep3-t1 /ru/store/books/details/mostashar-social-prep3-t1?id=book-mostashar-social-prep3-t1 301
 /ru/store/civil-law-book /ru/store/books/details/civil-law-book?id=civil-law-book 301
 /ru/store/p-civil-law-book /ru/store/books/details/civil-law-book?id=civil-law-book 301
 /ru/store/judicial-admin-simplified /ru/store/books/details/judicial-admin-simplified?id=book-judicial-admin-simplified 301
@@ -1157,6 +1183,8 @@
 /ru/seller-ahmed-sami-publisher /ru/store/books/publisher?id=ahmed-sami 301
 /ru/seller-mostashar-developer /ru/store/apps/dev?id=mostashar 301
 /ru/seller-mostashar-publisher /ru/store/books/publisher?id=mostashar 301
+/ja/store/mostashar-social-prep3-t1 /ja/store/books/details/mostashar-social-prep3-t1?id=book-mostashar-social-prep3-t1 301
+/ja/store/p-book-mostashar-social-prep3-t1 /ja/store/books/details/mostashar-social-prep3-t1?id=book-mostashar-social-prep3-t1 301
 /ja/store/civil-law-book /ja/store/books/details/civil-law-book?id=civil-law-book 301
 /ja/store/p-civil-law-book /ja/store/books/details/civil-law-book?id=civil-law-book 301
 /ja/store/judicial-admin-simplified /ja/store/books/details/judicial-admin-simplified?id=book-judicial-admin-simplified 301

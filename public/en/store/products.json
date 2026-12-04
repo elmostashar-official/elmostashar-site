@@ -7,6 +7,22 @@
   "note": "Single source of truth for the catalogue. price_egp null means price on request; draft true means a placeholder product. deliverable is the file type the bot sends.",
   "products": [
     {
+      "id": "book-mostashar-social-prep3-t1",
+      "kind": "book",
+      "deliverable": "file",
+      "draft": false,
+      "title": "El Mostashar - Social Studies - Third Preparatory - First Term",
+      "description": "The full Social Studies curriculum for the third preparatory year, first term, in 73 pages: the material explained simply, with exam-style questions and answers. Prepared by Ahmed Samy. Free, downloaded from our own site.",
+      "features": [
+        "73 pages",
+        "Print-ready PDF",
+        "Direct download from El Mostashar"
+      ],
+      "price_egp": 0,
+      "currency": "EGP",
+      "url": "https://elmostashar.pages.dev/en/store/book-mostashar-social-prep3-t1"
+    },
+    {
       "id": "civil-law-notes",
       "kind": "pdf",
       "deliverable": "file",

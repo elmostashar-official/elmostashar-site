@@ -7,6 +7,22 @@
   "note": "Single source of truth for the catalogue. price_egp null means price on request; draft true means a placeholder product. deliverable is the file type the bot sends.",
   "products": [
     {
+      "id": "book-mostashar-social-prep3-t1",
+      "kind": "book",
+      "deliverable": "file",
+      "draft": false,
+      "title": "المستشار - الدراسات الاجتماعية - الثالث الإعدادي - الترم الأول",
+      "description": "شرح كامل لمنهج الدراسات الاجتماعية للصف الثالث الإعدادي، الترم الأول، في 73 صفحة: المنهج بأسلوب بسيط، وأسئلة وإجابات على نمط الامتحان. من إعداد أحمد سامي. مجاني، والتحميل من موقعنا.",
+      "features": [
+        "73 صفحة",
+        "PDF جاهز للطباعة",
+        "تحميل مباشر من موقع المستشار"
+      ],
+      "price_egp": 0,
+      "currency": "EGP",
+      "url": "https://elmostashar.pages.dev/ru/store/book-mostashar-social-prep3-t1"
+    },
+    {
       "id": "civil-law-notes",
       "kind": "pdf",
       "deliverable": "file",

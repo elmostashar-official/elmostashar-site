@@ -4,8 +4,43 @@
   "currency": "EGP",
   "site": "https://elmostashar.pages.dev",
   "lang": "ja",
-  "count": 11,
+  "count": 12,
   "items": [
+    {
+      "id": "book-mostashar-social-prep3-t1",
+      "kind": "book",
+      "store": "books",
+      "platform": null,
+      "title": {
+        "ar": "المستشار - الدراسات الاجتماعية - الثالث الإعدادي - الترم الأول",
+        "en": "El Mostashar - Social Studies - Third Preparatory - First Term"
+      },
+      "description": {
+        "ar": "شرح كامل لمنهج الدراسات الاجتماعية للصف الثالث الإعدادي، الترم الأول، في 73 صفحة: المنهج بأسلوب بسيط، وأسئلة وإجابات على نمط الامتحان. من إعداد أحمد سامي. مجاني، والتحميل من موقعنا.",
+        "en": "The full Social Studies curriculum for the third preparatory year, first term, in 73 pages: the material explained simply, with exam-style questions and answers. Prepared by Ahmed Samy. Free, downloaded from our own site."
+      },
+      "features": {
+        "ar": [
+          "73 صفحة",
+          "PDF جاهز للطباعة",
+          "تحميل مباشر من موقع المستشار"
+        ],
+        "en": [
+          "73 pages",
+          "Print-ready PDF",
+          "Direct download from El Mostashar"
+        ]
+      },
+      "price": 0,
+      "currency": "EGP",
+      "free": true,
+      "draft": false,
+      "seller": "mostashar",
+      "pages": 73,
+      "cover": "https://elmostashar.web.app/covers/mostashar-social-prep3-t1.jpg",
+      "download_url": "https://elmostashar.web.app/dl/mostashar-social-prep3-t1.pdf",
+      "url": "https://elmostashar.web.app/ja/store/books/details/mostashar-social-prep3-t1?id=book-mostashar-social-prep3-t1"
+    },
     {
       "id": "civil-law-notes",
       "kind": "pdf",
