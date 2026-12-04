@@ -52,6 +52,7 @@ header a,header button{color:#fff;background:rgba(255,255,255,.14);border:0;bord
 <header>
   <div class="logo">م</div><h1>المستشار</h1><div class="sp"></div>
   <a href="/ar/">الموقع</a>
+  <button id="set-btn" type="button" aria-label="الإعدادات">⚙️</button>
   <button id="install-top" type="button" onclick="document.getElementById('install').hidden=false;document.getElementById('install-tip').hidden=false">ثبّت التطبيق</button>
 </header>
 
@@ -89,6 +90,13 @@ header a,header button{color:#fff;background:rgba(255,255,255,.14);border:0;bord
 </div>
 
 <button id="install" hidden type="button"><b>ثبّت المستشار على الشاشة الرئيسية</b><span>يفتح زي التطبيق، من غير شريط المتصفح</span></button>
+<div id="settings" hidden style="position:fixed;inset:0;background:rgba(0,0,0,.4);display:grid;place-items:center;z-index:20">
+  <div class="card" style="max-width:420px;margin:16px"><h2>إعدادات الخصوصية</h2>
+  <label style="display:flex;gap:10px;align-items:flex-start;color:var(--ink)"><input id="optout" type="checkbox" style="width:auto;margin:6px 0 0"><span>متستخدمش بياناتي في التدريب<br><span class="note">الأصل إن الرسائل والملفات بتتستخدم في تحسين المساعد. لو فعّلت ده، بياناتك بتتشال من مجموعة التدريب ومتتضافش ليها.</span></span></label>
+  <p class="note" id="opt-msg"></p>
+  <p class="note"><a href="/ar/terms-privacy/">الشروط وسياسة الخصوصية</a></p>
+  <div class="row"><button class="btn" type="button" id="set-close">تمام</button></div></div>
+</div>
 <p id="install-tip" hidden>لو الزر مش ظاهر: من قائمة المتصفح اختار «إضافة إلى الشاشة الرئيسية».</p>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>

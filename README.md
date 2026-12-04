@@ -625,3 +625,9 @@ The group around the owner's community work:
   and (storage.foldername(name))[1] = '<uid>'`), and do it before deleting the auth user. Also delete the user's
   `forms` (cascades to `form_responses`). Retention in the notice is up to 6 months, so a periodic purge of objects
   older than that is needed; not automated yet.
+
+- **Training opt-out (owner, 2026-12-04):** default is data used for training, no signup checkbox. Opt-out lives in
+  Supabase `public.privacy_prefs (user_id pk, training_opt_out bool default false, updated_at)`, RLS own-row only.
+  Site toggle: chat settings (⚙️). The bots worker must read `training_opt_out` (service key) before logging a user's
+  data to the corpus, exclude opted-out users, and purge their existing rows on opt-out. Bot command `/privacy`
+  is the bots agent's part.
