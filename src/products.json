@@ -274,8 +274,8 @@
     "en": "The El Mostashar desktop app for Windows: articles, study notes, laws and tools in one window, without a browser.\n\nThe file is not code-signed, so Windows shows a SmartScreen warning on first run. That is expected: click More info, then Run anyway.\n\nVersion 0.3, Windows 10 and 11 (64-bit)."
    },
    "whats_new": {
-    "ar": "الإصدار 0.3: أحدث نسخة من التطبيق.",
-    "en": "0.3: the latest build of the app."
+    "ar": "الإصدار 0.3: زر الربط مع الخدمات (جيت هاب)، وأدوات الطقس والقرآن والمواقيت وغيرها، وقائمة انتظار المهام، ونافذة تسجيل الدخول.",
+    "en": "0.3: services link button (GitHub), weather, Quran and prayer-times tools and more, a task queue, and a sign-in window."
    },
    "features": {
     "ar": [
@@ -322,8 +322,8 @@
     "en": "The same desktop app for Linux, 64-bit. The download is the binary itself: chmod +x and run.\n\nVersion 0.3."
    },
    "whats_new": {
-    "ar": "الإصدار 0.3: أحدث نسخة لينكس.",
-    "en": "0.3: the latest Linux build."
+    "ar": "الإصدار 0.3: زر الربط مع الخدمات (جيت هاب)، وأدوات الطقس والقرآن والمواقيت وغيرها، وقائمة انتظار المهام، ونافذة تسجيل الدخول.",
+    "en": "0.3: services link button (GitHub), weather, Quran and prayer-times tools and more, a task queue, and a sign-in window."
    },
    "features": {
     "ar": [
