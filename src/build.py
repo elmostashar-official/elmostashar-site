@@ -4,6 +4,7 @@ import sys; sys.path.insert(0,os.path.dirname(__file__))
 from strings import *
 from icons import *
 from content import *
+import store as ST
 from lang import LANGS
 from legal import LEGAL
 from articles1 import A1
@@ -43,7 +44,7 @@ BASE='https://elmostashar.web.app'
 OUT='public'
 shutil.rmtree(OUT,ignore_errors=True); os.makedirs(OUT)
 E=html.escape; [shutil.copy(p,OUT) for p in __import__('glob').glob('src/static/google*.html')]
-shutil.copy('src/static/style.css',OUT); shutil.copy('src/static/app.js',OUT); shutil.copy('src/static/og.png',OUT)
+shutil.copy('src/static/style.css',OUT); shutil.copy('src/static/app.js',OUT); shutil.copy('src/static/store.js',OUT); shutil.copy('src/static/og.png',OUT)
 import hashlib
 VER=hashlib.md5(open('src/static/style.css','rb').read()+open('src/static/app.js','rb').read()).hexdigest()[:8]
 PREFIX=os.environ.get('SITE_PREFIX','')
@@ -57,7 +58,8 @@ def route(name):
     if stem.startswith('ep') and stem[2:].isdigit(): return '/podcast/'+stem
     if stem.startswith('post-'): return '/blog/'+stem[5:]
     if stem.startswith('author-'): return '/author/'+stem[7:]
-    if stem in ('apps','extensions'): return '/store/'+stem
+    if stem in ('apps','extensions','cart'): return '/store/'+stem
+    if stem.startswith('p-'): return '/store/'+stem[2:]
     return '/'+stem
 def fn(name,L): return f'{PREFIX}/{L}{route(name)}'
 def write(L,name,content):
@@ -80,7 +82,7 @@ def page(L,name,title,body,desc=None,kind='website',ld=None,canon=None):
 <form class="sbox" action="{fn('search.html',L)}" method="get"><input type="search" name="q" placeholder="{t['ph']}" aria-label="{t['search']}"><button>{t['search']}</button></form><div class="ctrl">{sw}</div></div><nav class="main">{nav}</nav></header>
 <main>{body}</main>
 <footer><div class="soc">{soc}</div><p class="rights">{t['rights']}</p><p>{E(BRAND[L])}</p><p class="flinks"><a href="{fn('terms.html',L)}">{LEGAL[L][0]}</a> · <a href="{fn('privacy.html',L)}">{LEGAL[L][1]}</a></p><p class="credit">{E(CREDIT.get(L,CREDIT["en"]))}</p></footer>
-<script>window.MS={{copied:"{t['copied']}",lang:"{L}"}}</script><script src="{PREFIX}/app.js?v={VER}"></script><script data-goatcounter="https://elmostashar.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></body></html>'''
+<script>window.MS={{copied:"{t['copied']}",lang:"{L}"}}</script><script src="{PREFIX}/app.js?v={VER}"></script><script src="{PREFIX}/store.js?v={VER}"></script><script data-goatcounter="https://elmostashar.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></body></html>'''
     write(L,name,h)
 def share(L,name,title):
     t=T[L]; u=BASE+fn(name,L); tt=up.quote(title+' - '+t['name']); l=up.quote(u)
@@ -143,7 +145,17 @@ for L in LANGS:
         if y==3: body+=f'<p class="note">{t["first"]}<a href="https://www.youtube.com/@amostashar" target="_blank" rel="noopener">{t["fulllist"]}</a></p>'
         page(L,f'year-{y}.html',yn,body); S[L].append(dict(t=yn,u=fn(f'year-{y}.html',L),k=t['section'],y=''))
     for s,(n,d) in t['stores'].items():
-        page(L,f'{s}.html',n,f'<h1>{n}</h1><p>{d}</p><p class="empty">{t["storeempty"]}</p>'); S[L].append(dict(t=n,u=fn(f'{s}.html',L),k=t['section'],y=''))
+        prods=ST.PRODUCTS if s=='apps' else [x for x in ST.PRODUCTS if x['kind']=='ext']
+        sbody=f'<h1>{n}</h1><p>{d}</p>'+ST.store_index_body(L,fn,prods)+f'<p class="note"><a href="{fn("cart.html",L)}">{ST.t(L,"cart")}</a></p>'
+        page(L,f'{s}.html',n,sbody); S[L].append(dict(t=n,u=fn(f'{s}.html',L),k=t['section'],y=''))
+    for _p in ST.PRODUCTS:
+        page(L,f'p-{_p["id"]}.html',ST.pick(_p['title'],L),ST.product_body(L,_p,fn),desc=ST.pick(_p['desc'],L),kind='product')
+        S[L].append(dict(t=ST.pick(_p['title'],L),u=fn(f'p-{_p["id"]}.html',L),k=t['section'],y=''))
+    page(L,'cart.html',ST.t(L,'cart'),ST.cart_body(L,fn))
+    _sbody=f'<h1>{t["stores"]["apps"][0]}</h1><p>{t["stores"]["apps"][1]}</p>'+ST.store_index_body(L,fn)+f'<p class="note"><a href="{fn("cart.html",L)}">{ST.t(L,"cart")}</a></p>'
+    page(L,'storepage.html',t['stores']['apps'][0],_sbody,canon=f'/{L}/store/')
+    os.makedirs(OUT+f'/{L}/store',exist_ok=True)
+    os.replace(OUT+f'/{L}/storepage.html',OUT+f'/{L}/store/index.html')
     body=f'<h1>{t["author"]}</h1><p>{t["authorbio"]}</p><h2>{t["content"]}</h2><div class="grid">'+''.join(card(L,f'video-{x[0]}.html',vt(x),t['video'],th(x[0])) for x in V)+'</div>'
     page(L,AUTHOR_ID+'.html',t['author'],body); S[L].append(dict(t=t['author'],u=fn(AUTHOR_ID+'.html',L),k=t['authorlabel'],y=''))
     # blog
