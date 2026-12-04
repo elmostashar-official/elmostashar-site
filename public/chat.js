@@ -77,7 +77,13 @@
       });
       var ct = r.headers.get('content-type') || '';
       state.busy = false;
-      if (!r.ok) { paint(); err('الخدمة مش متاحة دلوقتي (' + r.status + '). جرّب تاني بعد شوية.'); return; }
+      if (!r.ok) {
+        paint();
+        var m = '';
+        try { var ej = await r.json(); m = ej.message || ej.error || ''; } catch (e) {}
+        err(m || 'الخدمة مش متاحة دلوقتي. جرّب تاني بعد شوية.');
+        return;
+      }
       if (ct.indexOf('application/json') < 0) { paint(); err('خدمة الرد لسه مش متوصّلة بالخادم. الرسالة اتحفظت عندك وهتتبعت لما تشتغل.'); return; }
       var j = await r.json();
       if (j && j.conversation_id) { state.conv = j.conversation_id; localStorage.setItem('ms_conv', state.conv); }
