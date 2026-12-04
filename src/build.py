@@ -6,6 +6,7 @@ from icons import *
 from content import *
 import store as ST
 import account as AC
+import ai as AI
 from lang import LANGS
 from legal import LEGAL
 from articles1 import A1
@@ -56,7 +57,7 @@ PUB=os.environ.get('SITE_PUBLIC_ORIGIN','https://elmostashar.pages.dev')
 OUT='public'
 shutil.rmtree(OUT,ignore_errors=True); os.makedirs(OUT)
 E=html.escape; [shutil.copy(p,OUT) for p in __import__('glob').glob('src/static/google*.html')]
-shutil.copy('src/static/style.css',OUT); shutil.copy('src/static/app.js',OUT); shutil.copy('src/static/store.js',OUT); shutil.copy('src/static/account.js',OUT); shutil.copy('src/static/og.png',OUT)
+shutil.copy('src/static/style.css',OUT); shutil.copy('src/static/app.js',OUT); shutil.copy('src/static/store.js',OUT); shutil.copy('src/static/account.js',OUT); shutil.copy('src/static/ai.js',OUT); shutil.copy('src/static/og.png',OUT)
 import hashlib
 VER=hashlib.md5(open('src/static/style.css','rb').read()+open('src/static/app.js','rb').read()).hexdigest()[:8]
 PREFIX=os.environ.get('SITE_PREFIX','')
@@ -71,6 +72,7 @@ def route(name):
     if stem.startswith('post-'): return '/blog/'+stem[5:]
     if stem.startswith('author-'): return '/author/'+stem[7:]
     if stem in ('apps','extensions','cart','account'): return '/store/'+stem
+    if stem=='ai': return '/ai'
     if stem.startswith('p-'): return '/store/'+stem[2:]
     return '/'+stem
 def fn(name,L): return f'{PREFIX}/{L}{route(name)}'
@@ -79,7 +81,7 @@ def write(L,name,content):
     os.makedirs(os.path.dirname(p),exist_ok=True); open(p,'w',encoding='utf-8').write(content)
 def page(L,name,title,body,desc=None,kind='website',ld=None,canon=None):
     t=T[L]; d=desc or BRAND[L]
-    nav=''.join(f'<a href="{fn(h,L)}">{x}</a>' for h,x in [('index.html',t['home']),('blog.html',t['blog']),('about.html',t['about']),('contact.html',t['contact']),('year-3.html',t['years']),('sections.html',t['sectionslabel']),('apps.html',t['apps']),('extensions.html',t['ext']),('library.html',t['lib']),('videos.html',t['videos'])])
+    nav=''.join(f'<a href="{fn(h,L)}">{x}</a>' for h,x in [('index.html',t['home']),('blog.html',t['blog']),('about.html',t['about']),('contact.html',t['contact']),('year-3.html',t['years']),('sections.html',t['sectionslabel']),('apps.html',t['apps']),('extensions.html',t['ext']),('library.html',t['lib']),('videos.html',t['videos']),('ai.html','AI')])
     sw='<details class="langs"><summary aria-label="Language">🌐 '+LANGS[L][0]+'</summary><div>'+''.join(f'<a href="{fn(name,c)}" hreflang="{c}" lang="{c}">{v[0]}</a>' for c,v in LANGS.items())+'</div></details><button type="button" class="theme" id="theme" aria-label="Light / Dark">◐</button>'
     soc=''.join(f'<a href="{u}" rel="noopener" target="_blank" aria-label="{n[L]}" title="{n[L]}">{svg(k)}</a>' for k,n,u in SOC)
     dr=LANGS[L][1]
@@ -165,6 +167,8 @@ for L in LANGS:
         S[L].append(dict(t=ST.pick(_p['title'],L),u=fn(f'p-{_p["id"]}.html',L),k=t['section'],y=''))
     page(L,'cart.html',ST.t(L,'cart'),ST.cart_body(L,fn))
     page(L,'account.html',AC.tx(L,'title'),AC.account_body(L).replace('src="/account.js"',f'src="{PREFIX}/account.js"'))
+    page(L,'ai.html',AI.tx(L,'title'),AI.ai_body(L).replace('src="/ai.js"',f'src="{PREFIX}/ai.js"'))
+    S[L].append(dict(t=AI.tx(L,'title'),u=fn('ai.html',L),k=t['section'],y=''))
     _sbody=f'<h1>{ST.t(L,"store")}</h1>'+ST.store_index_body(L,fn)+f'<p class="note"><a href="{fn("cart.html",L)}">{ST.t(L,"cart")}</a></p>'
     page(L,'storepage.html',ST.t(L,'store'),_sbody,canon=f'/{L}/store/')
     os.makedirs(OUT+f'/{L}/store',exist_ok=True)
