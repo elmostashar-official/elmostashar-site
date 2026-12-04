@@ -197,7 +197,7 @@
     optMsg.textContent = 'بيحفظ…';
     var r = await wk('/chat/privacy', 'POST', { train: opt.checked });
     if (!r.ok) { opt.checked = !opt.checked; optMsg.textContent = 'مقدرتش أحفظ الإعداد. جرّب تاني بعد شوية.'; return; }
-    optMsg.textContent = opt.checked ? 'تمام. بياناتك ممكن تتستخدم في تحسين المستشار زي الأصل.' : 'تمام. بياناتك مش هتتستخدم في التدريب.';
+    optMsg.textContent = opt.checked ? 'بياناتك بتتستخدم في تحسين المستشار. شيل العلامة لو مش عايز.' : 'تمام. بياناتك مش هتتستخدم في التدريب.';
   });
   var delBtn = $('#del-data');
   if (delBtn) delBtn.addEventListener('click', async function () {
