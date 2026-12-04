@@ -60,7 +60,7 @@ PUB=os.environ.get('SITE_PUBLIC_ORIGIN','https://elmostashar.pages.dev')
 OUT='public'
 shutil.rmtree(OUT,ignore_errors=True); os.makedirs(OUT)
 E=html.escape; [shutil.copy(p,OUT) for p in __import__('glob').glob('src/static/google*.html')]
-shutil.copy('src/static/style.css',OUT); shutil.copy('src/static/app.js',OUT); shutil.copy('src/static/store.js',OUT); shutil.copy('src/static/account.js',OUT); shutil.copy('src/static/ai.js',OUT);shutil.copy('src/static/listen.js',OUT);shutil.copy('src/static/laws.js',OUT);
+shutil.copy('src/static/style.css',OUT); shutil.copy('src/static/app.js',OUT); shutil.copy('src/static/store.js',OUT); shutil.copy('src/static/account.js',OUT); shutil.copy('src/static/ai.js',OUT);shutil.copy('src/static/listen.js',OUT);shutil.copy('src/static/laws.js',OUT);shutil.copy('src/static/ads.js',OUT);
 shutil.copy('src/static/og.png',OUT)
 import glob as _g, os as _os
 _os.makedirs(OUT+'/laws',exist_ok=True)
@@ -103,7 +103,7 @@ def page(L,name,title,body,desc=None,kind='website',ld=None,canon=None):
 <form class="sbox" action="{fn('search.html',L)}" method="get"><input type="search" name="q" placeholder="{t['ph']}" aria-label="{t['search']}"><button>{t['search']}</button></form><div class="ctrl">{sw}</div></div><nav class="main">{nav}</nav></header>
 <main>{body}</main>
 <footer><div class="soc">{soc}</div><p class="rights">{t['rights']}</p><p>{E(BRAND[L])}</p><p class="flinks"><a href="{fn('terms.html',L)}">{LEGAL[L][0]}</a> · <a href="{fn('privacy.html',L)}">{LEGAL[L][1]}</a> · <a href="{fn('legal.html',L)}">{LR.IDX['ar'][0] if L=='ar' else LR.IDX['en'][0]}</a></p><p class="credit">{E(CREDIT.get(L,CREDIT["en"]))}</p></footer>
-<script>window.MS={{copied:"{t['copied']}",lang:"{L}"}}</script><script src="{PREFIX}/app.js?v={VER}"></script><script src="{PREFIX}/listen.js?v={VER}"></script><script src="{PREFIX}/laws.js?v={VER}"></script><script src="{PREFIX}/store.js?v={VER}"></script><script data-goatcounter="https://elmostashar.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></body></html>'''
+<script>window.MS={{copied:"{t['copied']}",lang:"{L}"}}</script><script src="{PREFIX}/app.js?v={VER}"></script><script src="{PREFIX}/listen.js?v={VER}"></script><script src="{PREFIX}/laws.js?v={VER}"></script><script src="{PREFIX}/store.js?v={VER}"></script><script src="{PREFIX}/ads.js?v={VER}" defer></script><script data-goatcounter="https://elmostashar.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></body></html>'''
     write(L,name,h)
 def share(L,name,title):
     t=T[L]; u=BASE+fn(name,L); tt=up.quote(title+' - '+t['name']); l=up.quote(u)
@@ -147,6 +147,7 @@ for L in LANGS:
 <p class="meta">{t['audio']} · {t['dur']} {E(e['dur'])} · {t['by']} <a href="{fn(AUTHOR_ID+'.html',L)}">{t['author']}</a></p>
 <audio controls preload="none" src="{E(e['url'])}"></audio>
 <p><a class="btn" href="{E(e['url'])}" download>{t['dl']}</a></p>{share(L,name,ti)}</article>'''
+        body+='<div class="adslot" data-surface="podcast" data-slot="inline" data-page="'+name+'"></div>'
         page(L,name,ti,body,f'{ti} - {t["name"]}'); S[L].append(dict(t=ti,u=fn(name,L),k=t['podcast'],y=t['yrs'][3]))
     # videos page: every video embedded in place, every episode playable in place
     vcards=''.join(f'<div class="vcard"><div class="vid play" data-id="{v["id"]}" role="button" tabindex="0" aria-label="{E(v["title"])}"><img src="https://i.ytimg.com/vi/{v["id"]}/hqdefault.jpg" alt="{E(v["title"])}" loading="lazy"><span class="pbtn" aria-hidden="true">&#9654;</span></div><h3>{E(v["title"])}</h3><time datetime="{v["published"]}">{v["published"]}</time></div>' for v in YTV)
@@ -154,6 +155,7 @@ for L in LANGS:
     vbody=(f'<h1>{t["videos"]}</h1><p class="lede">{t["vidintro"]}</p>'
            f'<section id="yt"><h2>{t["vsec"]}</h2>'+(f'<div class="vgrid">{vcards}</div>' if YTV else f'<p class="empty">{t["vsoon"]}</p>')+'</section>'
            f'<section id="pod"><h2>{t["podsec"]}</h2>'+(f'<ul class="eplist">{pcards}</ul>' if PODS else f'<p class="empty">{t["psoon"]}</p>')+'</section>')
+    vbody+='<div class="adslot" data-surface="videos" data-slot="inline" data-page="videos"></div>'
     page(L,'videos.html',t['videos'],vbody,t['vidintro']); S[L].append(dict(t=t['videos'],u=fn('videos.html',L),k=t['videos'],y=''))
     for y,yn in t['yrs'].items():
         def sec(key,cards,empty):
@@ -177,6 +179,7 @@ for L in LANGS:
     page(L,'ai.html',AI.tx(L,'title'),AI.ai_body(L).replace('src="/ai.js"',f'src="{PREFIX}/ai.js"'))
     S[L].append(dict(t=AI.tx(L,'title'),u=fn('ai.html',L),k=t['section'],y=''))
     _sbody=f'<h1>{ST.t(L,"store")}</h1>'+ST.store_index_body(L,fn)+f'<p class="note"><a href="{fn("cart.html",L)}">{ST.t(L,"cart")}</a></p>'
+    _sbody+='<div class="adslot" data-surface="store" data-slot="inline" data-page="store"></div>'
     page(L,'storepage.html',ST.t(L,'store'),_sbody,canon=f'/{L}/store/')
     os.makedirs(OUT+f'/{L}/store',exist_ok=True)
     os.replace(OUT+f'/{L}/storepage.html',OUT+f'/{L}/store/index.html')
@@ -203,7 +206,7 @@ for L in LANGS:
         vid=vembed(a['vid'],a['t']) if a.get('vid') else ''
         relh=('<section class="related"><h2>'+('اقرأ كمان' if True else '')+'</h2><div class="grid">'+''.join(acard(L,x) for x in rel)+'</div></section>') if rel else ''
         body=f'''<article class="art" lang="ar" dir="rtl"><nav class="crumb"><a href="{home}">{t['home']}</a> / <a href="{fn('blog.html',L)}">{t['blog']}</a> / <a href="{fn('blog.html',L)}#{a['cat']}">{CATS[a['cat']][0]}</a></nav><h1>{E(a['t'])}</h1><p class="meta"><time datetime="{a['date']}">{a['date']}</time> · {CATS[a['cat']][0]} · {t['by']} <a href="{fn(AUTHOR_ID+'.html',L)}">{t['author']}</a></p><p class="listenrow"><button type="button" class="btn ghost" id="art-listen" data-key="{a['id']}">{t['listen']}</button></p>
-{render(a['b'])}{vid}{share(L,name,a['t'])}{relh}</article>'''
+{render(a['b'])}<div class="adslot" data-surface="blog" data-slot="inline" data-page="{a['id']}"></div>{vid}{share(L,name,a['t'])}{relh}</article>'''
         page(L,name,a['t'],body,a['d'],'article',ld,fn(name,'ar')); S[L].append(dict(t=a['t'],u=fn(name,L),k=CATS[a['cat']][0],y=''))
     chips=f'<a href="#all">الكل</a>'+''.join(f'<a href="#{k}">{v[0]}</a>' for k,v in CATS.items())
     lat=sorted(ARTICLES,key=lambda x:-x['seq'])
@@ -211,7 +214,7 @@ for L in LANGS:
     feat=f'<section class="featured" id="all" lang="ar" dir="rtl"><a class="big" href="{fn(f0["id"]+".html",L)}"><span class="tag">{CATS[f0["cat"]][0]}</span><h2>{E(f0["t"])}</h2><p>{E(f0["d"])}</p><time>{f0["date"]}</time></a><div class="side">{side}</div></section>'
     secs=''.join(f'<section id="{k}" lang="ar" dir="rtl"><h2>{v[0]}</h2><p class="cdesc">{v[1]}</p><div class="grid">'+''.join(acard(L,x,False) for x in lat if x['cat']==k)+'</div></section>' for k,v in CATS.items())
     bl=''.join(card(L,p['id']+'.html',p[L]['t'],p[L]['d'],th(p['vid'])) for p in POSTS)
-    page(L,'blog.html',t['blogt'],f'<h1>{t["blogt"]}</h1><nav class="catnav" lang="ar" dir="rtl">{chips}</nav>{feat}{secs}<section id="site"><h2>{t["name"]}</h2><div class="grid">{bl}</div></section>'); S[L].append(dict(t=t['blogt'],u=fn('blog.html',L),k=t['section'],y=''))
+    page(L,'blog.html',t['blogt'],f'<h1>{t["blogt"]}</h1><div class="adslot" data-surface="blog" data-slot="leaderboard" data-page="blog"></div><nav class="catnav" lang="ar" dir="rtl">{chips}</nav>{feat}{secs}<section id="site"><h2>{t["name"]}</h2><div class="grid">{bl}</div></section>'); S[L].append(dict(t=t['blogt'],u=fn('blog.html',L),k=t['section'],y=''))
     # law library: index + an in-page PDF reader per law
     lw=LW.LAWS; rd=PREFIX or ''
     cards=''.join(

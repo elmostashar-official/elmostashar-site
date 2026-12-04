@@ -133,3 +133,13 @@ footer p{max-width:720px;margin:.8rem auto 0;font-size:.88rem;color:var(--mut)}.
 #law-cv{width:100%;height:auto;display:block;border:1px solid rgba(0,0,0,.12);border-radius:10px;background:#fff}
 .artaudio{display:block;width:100%;max-width:520px;margin:10px 0}
 .listenrow{margin:10px 0 18px}
+
+/* ad slots (served from mostashar-api, one config value per surface) */
+.adslot{margin:28px 0}
+.adcard{border:1px solid #e3e7ee;border-radius:10px;padding:14px 16px;background:#fbfcfe}
+.adlabel{font-size:.72rem;color:#8a94a3;border:1px solid currentColor;border-radius:4px;padding:0 6px;margin-inline-end:8px;vertical-align:middle}
+.adlink{display:block;text-decoration:none;color:inherit;margin-top:8px}
+.adlink b{display:block;margin-bottom:2px;font-size:1.02rem}
+.adlink span{color:#5b6675;font-size:.9rem;display:block}
+[data-theme="dark"] .adcard{background:#151a22;border-color:#26303d}
+[data-theme="dark"] .adlink span{color:#9aa6b5}
