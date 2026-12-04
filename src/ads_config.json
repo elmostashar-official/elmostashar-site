@@ -1,0 +1,11 @@
+{
+  "_note": "Ad revenue split per surface. platform = our share of net ad revenue, owner = the hosted site owner's share. Nothing here is confirmed by the owner yet; change these values only, never a percentage inside code.",
+  "currency": "USD",
+  "surfaces": {
+    "own_blog":     {"label": "مدونة المستشار",        "platform": 90, "owner": 0,    "status": "proposed"},
+    "own_store":    {"label": "المتاجر",                "platform": 90, "owner": 0,    "status": "proposed"},
+    "own_videos":   {"label": "فيديوهات المستشار",      "platform": 90, "owner": 0,    "status": "proposed"},
+    "own_podcast":  {"label": "البودكاست",              "platform": 90, "owner": 0,    "status": "proposed"},
+    "hosted_site":  {"label": "مواقع العملاء المستضافة", "platform": null, "owner": null, "status": "open"}
+  }
+}

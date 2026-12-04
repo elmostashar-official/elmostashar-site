@@ -58,3 +58,14 @@ edge. The static page stays until the dynamic one is proven on a sample.
 - Loader: written and dry-run verified, needs the service key to run.
 - Blocker: the service-role key is not in the repo, not in memory, and not readable from the Worker
   secret. It has to come from the Supabase dashboard.
+
+
+## Status 2026-12-04
+
+- Schema applied to `public.articles` (id, slug, lang, title, summary, body, category, author_id,
+  author_name, published_at, updated_at, source, unique(slug,lang), generated `fts`, GIN index,
+  RLS + public select policy, `grant select` to anon/authenticated).
+- 1,000 articles loaded via `src/load_articles.py` (body = paragraphs joined with blank lines).
+- Read path live on Worker `mostashar-api` (https://mostashar-api.elmostashar-official.workers.dev):
+  /health, /articles, /articles/<slug>, /a/<slug>. Source `src/api_worker.js`.
+- Still static: every page users land on. Next step is routing `/ar/blog/<slug>` to the worker.

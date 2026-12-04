@@ -11,15 +11,18 @@ import json, os, sys, urllib.request, urllib.error
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 SUPABASE_URL = 'https://przfescoptlniryebjua.supabase.co'
-TABLE = '/rest/v1/articles'
+TABLE = '/rest/v1/articles?on_conflict=slug,lang'
 
 
 def articles():
     from build import ARTICLES
     out = []
     for a in ARTICLES:
+        b = a.get('b') or ''
+        if isinstance(b, list):
+            b = '\n\n'.join(str(x) for x in b)
         out.append({'slug': a['id'], 'lang': 'ar', 'title': a['t'], 'summary': a.get('d'),
-                    'body': a.get('b') or '', 'category': a.get('cat'),
+                    'body': b, 'category': a.get('cat'),
                     'author_name': 'أحمد سامي', 'published_at': a.get('date'), 'source': 'build'})
     return out
 

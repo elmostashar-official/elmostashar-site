@@ -225,10 +225,17 @@ So the article corpus has to stop being static. Plan:
 
 Migration stages, with the current 1,000 articles working throughout:
 
-1. Make the database the source of truth for articles, but keep emitting static pages exactly as today.
-   Nothing visible changes; it only proves the data path.
-2. Turn on the dynamic route `/ar/blog/<slug>` served by the Worker, edge-cached, and compare it against
-   the static page for a sample of articles.
+1. **DONE (2026-12-04).** Schema in Supabase Postgres and all 1,000 articles loaded from the build
+   sources (`src/load_articles.py`, upsert on `slug,lang`). Table `public.articles` with a generated
+   `fts` tsvector, GIN index, RLS on, public select policy. Verified over the REST API with the
+   publishable key: 1,000 rows, Arabic bodies intact.
+2. **DONE for the read path (2026-12-04).** Worker `mostashar-api` at
+   https://mostashar-api.elmostashar-official.workers.dev serves the corpus from Postgres:
+   `/health` (row count), `/articles?limit&offset&cat` (JSON list), `/articles/<slug>` (JSON),
+   `/a/<slug>` (full Arabic HTML page rendered from the database, same `render()` rules as the build,
+   with the listen button wired to the TTS worker). Static pages are untouched and still the ones
+   users land on. Source: `src/api_worker.js`. Next: point `/ar/blog/<slug>` at this worker and
+   compare against the static page for a sample of articles.
 3. Stop emitting article pages from the build; keep a small set of pre-rendered pages as cache warmers.
 4. Move listing, search and sitemaps to dynamic.
 5. Only then raise the corpus size.
@@ -371,10 +378,15 @@ Open decisions for the owner, do not settle silently:
 
 - Ad network: CONFIRMED by the owner - **both systems side by side**. AdSense stays and we add our own
   ad system alongside it.
-- The revenue split with hosted-site owners. CONFIRMED direction: **the platform keeps the majority**
-  of ad revenue and the site owner gets the smaller share ("we always get the larger share"). Exact
-  percentages are still unconfirmed and the owner is being asked for the final pair. Earlier readings
-  of 3% / 97% are discarded. Do not build or publish numbers until he confirms them.
+- The split is **per surface type**, never one global number (owner, 2026-12-04). Video, audio /
+  podcast and hosted customer websites are different surfaces and may carry different percentages.
+  All of it lives in `src/ads_config.json`; no percentage is hardcoded anywhere in code.
+  - **Our own surfaces** (stores, blog, videos, podcast): the whole share is ours. Owner said
+    **90 or 95 percent**, and 90 is the number proposed back to him. Still unconfirmed, recorded as
+    `status: "proposed"` in the config.
+  - **Customer hosted sites**: the site owner gets a share. That number is **still open**, the owner
+    is being asked; the config keeps `platform` and `owner` as `null` with `status: "open"`.
+  - Earlier readings of 3% / 97% are discarded. Do not publish numbers until he confirms them.
 
 Keep AdSense-style policy compliance in mind, especially alongside open publishing - user-generated
 content on pages with ads needs moderation that satisfies the network's rules.
