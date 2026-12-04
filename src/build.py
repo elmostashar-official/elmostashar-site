@@ -617,3 +617,12 @@ print('paths: /desktop and /academy built')
 _os.makedirs(OUT + '/atharha/join', exist_ok=True)
 _shutil_copy = __import__('shutil').copy
 _shutil_copy('src/static/join/index.html', OUT + '/atharha/join/index.html')
+
+# unlisted preview page (noindex, robots disallowed)
+_os.makedirs(OUT + '/preview/quraa', exist_ok=True)
+__import__('shutil').copy('src/static/preview-quraa.html', OUT + '/preview/quraa/index.html')
+_rb = OUT + '/robots.txt'
+_txt = open(_rb, encoding='utf-8').read() if os.path.exists(_rb) else 'User-agent: *\n'
+if '/preview/' not in _txt:
+    _txt = _txt.rstrip('\n') + '\nDisallow: /preview/\n'
+    open(_rb, 'w', encoding='utf-8').write(_txt)
