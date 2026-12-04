@@ -34,13 +34,16 @@
     var r = await sb.auth.getSession();
     state.user = r.data.session ? r.data.session.user : null;
     if (!state.user) { $('#gate').hidden = false; $('#app').hidden = true; return; }
-    await checkMember();
+    try { await checkMember(); } catch (e) {}
     $('#app').hidden = false; $('#gate').hidden = true;
     loadHistory();
   }
   async function checkMember() {
-    var p = await sb.from('profiles').select('tier').eq('id', state.user.id).maybeSingle().catch(function () { return { data: null }; });
-    var tier = p && p.data ? p.data.tier : null;
+    var tier = null;
+    try {
+      var p = await sb.from('profiles').select('tier').eq('id', state.user.id).maybeSingle();
+      tier = p && p.data ? p.data.tier : null;
+    } catch (e) { tier = null; }
     if (tier === 'waitlist') { $('#wait').hidden = false; $('#app').hidden = true; }
   }
   async function loadHistory() {
