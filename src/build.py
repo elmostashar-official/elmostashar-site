@@ -10,6 +10,7 @@ import legal_roles as LR
 import sellers as SL
 import detail as DT
 import hosted_atharha as ATH
+import chat as CH
 import account as AC
 import ai as AI
 from lang import LANGS
@@ -509,6 +510,27 @@ try:
     open(_sp, 'w', encoding='utf-8').write(_h)
 except OSError:
     pass
+
+# chat PWA: the app experience (chat screen, manifest, service worker, offline shell)
+import shutil as _sh
+for _rel, _html in (('ar/chat.html', CH.page()), ('offline.html', CH.offline())):
+    _p = OUT + '/' + _rel
+    os.makedirs(os.path.dirname(_p), exist_ok=True)
+    open(_p, 'w', encoding='utf-8').write(_html)
+open(OUT + '/manifest.webmanifest', 'w', encoding='utf-8').write(CH.manifest())
+open(OUT + '/sw.js', 'w', encoding='utf-8').write(CH.sw())
+_sh.copy('src/static/chat.js', OUT)
+os.makedirs(OUT + '/icons', exist_ok=True)
+for _f in __import__('glob').glob('src/static/icons/*.png'):
+    _sh.copy(_f, OUT + '/icons')
+for _lp in (OUT + '/ar/index.html', OUT + '/ar/chat.html'):
+    try:
+        _h = open(_lp, encoding='utf-8').read()
+        if 'manifest.webmanifest' not in _h:
+            _h = _h.replace('</head>', '<link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#0f3d3e"></head>', 1)
+            open(_lp, 'w', encoding='utf-8').write(_h)
+    except OSError:
+        pass
 
 # hosted site: أثرها, served from our own infrastructure at /atharha/
 for _rel, _html in ATH.pages():

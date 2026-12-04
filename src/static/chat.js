@@ -1,0 +1,155 @@
+/* المستشار chat PWA: manifest, service worker, install banner. Mobile-first, RTL. */
+(function () {
+  var BOTS = 'https://mostashar-bots.elmostashar-official.workers.dev';
+  var SB_URL = 'https://przfescoptlniryebjua.supabase.co';
+  var SB_KEY = 'sb_publishable_iIsq9-prMkjRPcaB1MerLQ_mwhRbkpP';
+  var sb = window.supabase.createClient(SB_URL, SB_KEY);
+  var $ = function (s) { return document.querySelector(s); };
+  var box = $('#msgs'), form = $('#composer'), input = $('#txt'), state = { conv: null, msgs: [], user: null, busy: false, recording: false };
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
+  function now() { return new Date().toISOString(); }
+  function store() { try { localStorage.setItem('ms_chat_' + (state.conv || 'new'), JSON.stringify(state.msgs)); } catch (e) {} }
+  function restore() {
+    state.conv = localStorage.getItem('ms_conv') || null;
+    try { state.msgs = JSON.parse(localStorage.getItem('ms_chat_' + (state.conv || 'new')) || '[]'); } catch (e) { state.msgs = []; }
+  }
+  function paint() {
+    box.innerHTML = state.msgs.map(function (m) {
+      return '<div class="msg ' + (m.role === 'user' ? 'me' : 'bot') + '">' +
+        (m.kind === 'audio' ? '<audio controls src="' + esc(m.url) + '"></audio>' : '') +
+        (m.kind === 'file' ? '<a href="' + esc(m.url) + '" target="_blank" rel="noopener">📎 ' + esc(m.name || 'ملف') + '</a>' : '') +
+        (m.text ? '<div class="bub">' + esc(m.text).replace(/\n/g, '<br>') + '</div>' : '') +
+        '<time>' + new Date(m.at).toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' }) + '</time></div>';
+    }).join('');
+    if (state.busy) box.insertAdjacentHTML('beforeend', '<div class="msg bot"><div class="bub typing">بيكتب…</div></div>');
+    box.scrollTop = box.scrollHeight;
+  }
+  function err(msg) { box.insertAdjacentHTML('beforeend', '<div class="msg bot"><div class="bub err">' + esc(msg) + '</div></div>'); box.scrollTop = box.scrollHeight; }
+
+  async function init() {
+    restore();
+    if (!state.conv) { state.conv = 'c-' + Math.random().toString(36).slice(2, 10); localStorage.setItem('ms_conv', state.conv); }
+    paint();
+    var r = await sb.auth.getSession();
+    state.user = r.data.session ? r.data.session.user : null;
+    if (!state.user) { $('#gate').hidden = false; $('#app').hidden = true; return; }
+    await checkMember();
+    $('#app').hidden = false; $('#gate').hidden = true;
+    loadHistory();
+  }
+  async function checkMember() {
+    var p = await sb.from('profiles').select('tier').eq('id', state.user.id).maybeSingle().catch(function () { return { data: null }; });
+    var tier = p && p.data ? p.data.tier : null;
+    if (tier === 'waitlist') { $('#wait').hidden = false; $('#app').hidden = true; }
+  }
+  async function loadHistory() {
+    try {
+      var s = await sb.auth.getSession();
+      var t = s.data.session ? s.data.session.access_token : '';
+      var r = await fetch(BOTS + '/chat/history?conversation_id=' + encodeURIComponent(state.conv), { headers: { Authorization: 'Bearer ' + t } });
+      var ct = r.headers.get('content-type') || '';
+      if (ct.indexOf('application/json') >= 0) {
+        var j = await r.json();
+        if (j && Array.isArray(j.messages) && j.messages.length) { state.msgs = j.messages; paint(); store(); }
+      }
+    } catch (e) {}
+  }
+  async function send(text, attachments) {
+    if (state.busy) return;
+    var msg = { role: 'user', text: text || '', at: now(), attachments: attachments || null };
+    if (attachments && attachments[0]) { msg.kind = attachments[0].kind || 'file'; msg.url = attachments[0].url; msg.name = attachments[0].name; }
+    state.msgs.push(msg); paint(); store();
+    state.busy = true; paint();
+    try {
+      var s = await sb.auth.getSession();
+      var t = s.data.session ? s.data.session.access_token : '';
+      var r = await fetch(BOTS + '/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + t },
+        body: JSON.stringify({ conversation_id: state.conv, text: text || '', attachments: attachments || undefined })
+      });
+      var ct = r.headers.get('content-type') || '';
+      state.busy = false;
+      if (!r.ok) { paint(); err('الخدمة مش متاحة دلوقتي (' + r.status + '). جرّب تاني بعد شوية.'); return; }
+      if (ct.indexOf('application/json') < 0) { paint(); err('خدمة الرد لسه مش متوصّلة بالخادم. الرسالة اتحفظت عندك وهتتبعت لما تشتغل.'); return; }
+      var j = await r.json();
+      if (j && j.conversation_id) { state.conv = j.conversation_id; localStorage.setItem('ms_conv', state.conv); }
+      state.msgs.push({ role: 'bot', text: (j && j.reply) || '', at: now() });
+      paint(); store();
+    } catch (e) {
+      state.busy = false; paint();
+      err('مش عارف أوصل للسيرفر. اتأكد من النت وجرّب تاني.');
+    }
+  }
+  async function upload(blob, name, kind) {
+    try {
+      var path = (state.user ? state.user.id : 'anon') + '/' + Date.now() + '-' + name;
+      var up = await sb.storage.from('chat-uploads').upload(path, blob, { contentType: blob.type || 'application/octet-stream', upsert: true });
+      if (up.error) throw up.error;
+      var url = sb.storage.from('chat-uploads').getPublicUrl(path).data.publicUrl;
+      return { url: url, name: name, mime: blob.type, kind: kind };
+    } catch (e) {
+      err('الرفع مش شغال دلوقتي. جرّب تبعته كنص، أو جرّب بعد شوية.');
+      return null;
+    }
+  }
+
+  /* composer */
+  if (form) form.addEventListener('submit', function (e) { e.preventDefault(); var t = input.value.trim(); if (!t) return; input.value = ''; send(t); });
+  var attach = $('#attach'), fileIn = $('#file');
+  if (attach) attach.addEventListener('click', function () { fileIn.click(); });
+  if (fileIn) fileIn.addEventListener('change', async function () {
+    var f = fileIn.files[0]; if (!f) return;
+    var a = await upload(f, f.name, 'file');
+    if (a) send('', [a]);
+    fileIn.value = '';
+  });
+  var mic = $('#mic');
+  if (mic) mic.addEventListener('click', async function () {
+    if (state.recording) { state.rec = null; }
+    if (!navigator.mediaDevices) { err('جهازك مش بيدعم التسجيل.'); return; }
+    if (!state.recording) {
+      try {
+        var stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        var rec = new MediaRecorder(stream), chunks = [];
+        rec.ondataavailable = function (e) { chunks.push(e.data); };
+        rec.onstop = async function () {
+          state.recording = false; mic.classList.remove('on');
+          var blob = new Blob(chunks, { type: rec.mimeType || 'audio/webm' });
+          var a = await upload(blob, 'voice.webm', 'audio');
+          if (a) send('', [a]);
+        };
+        rec.start(); state.rec = rec; state.recording = true; mic.classList.add('on');
+      } catch (e) { err('مش قادر أفتح المايك. اتأكد من الإذن في المتصفح.'); }
+    } else { state.rec.stop(); }
+  });
+
+  /* auth gate */
+  var gf = $('#gate-form');
+  if (gf) gf.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var email = $('#g-email').value.trim(), pw = $('#g-pw').value;
+    var r = await sb.auth.signInWithPassword({ email: email, password: pw });
+    if (r.error) { $('#g-msg').textContent = 'الدخول مش ناجح. اتأكد من البريد وكلمة المرور.'; return; }
+    state.user = r.data.user; $('#gate').hidden = true; $('#app').hidden = false; await checkMember(); loadHistory();
+  });
+  var gu = $('#g-up');
+  if (gu) gu.addEventListener('click', async function () {
+    var email = $('#g-email').value.trim(), pw = $('#g-pw').value;
+    if (pw.length < 8) { $('#g-msg').textContent = 'كلمة المرور ٨ حروف على الأقل.'; return; }
+    var r = await sb.auth.signUp({ email: email, password: pw });
+    $('#g-msg').textContent = r.error ? 'مش عارف أعمل الحساب. جرّب تاني.' : 'اتعمل الحساب. افتح بريدك وأكّد، وبعدها ادخل.';
+  });
+
+  /* install prompt */
+  var deferred = null, banner = $('#install');
+  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferred = e; if (banner) banner.hidden = false; });
+  if (banner) banner.addEventListener('click', async function () {
+    if (!deferred) { $('#install-tip').hidden = false; return; }
+    deferred.prompt(); await deferred.userChoice; deferred = null; banner.hidden = true;
+  });
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(function () {});
+
+  init();
+})();
