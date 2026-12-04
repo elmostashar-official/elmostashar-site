@@ -8,7 +8,7 @@ OUT = os.path.join(ROOT, 'public')
 DATA = json.load(io.open(os.path.join(ROOT, 'content', 'questions.json'), encoding='utf-8'))
 APP = 'https://mostafamahmoudacademy.web.app/'
 WA = 'https://wa.me/201146681064'
-MAIN = 'https://elmostashar.pages.dev'
+MAIN = ''
 
 LESSONS = DATA['lessonsData']
 MONTHS = DATA['expectedExamQuestions']
@@ -68,14 +68,14 @@ HEAD = '''<!doctype html>
 <script>try{{var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t}}catch(e){{}}</script>
 <style>{css}</style></head><body>
 <header><div class="bar">
-<a class="logo" href="/"><span class="mark">م</span><span>أكاديمية د. مصطفى محمود</span></a>
-<nav><a href="/lessons/">الدروس</a><a href="/exams/">الاختبارات</a><a href="/legal/">القانونية</a><a href="{app}" rel="noopener">دخول الطلبة</a><button class="thm" type="button" onclick="var d=document.documentElement,t=d.dataset.theme==='dark'?'light':'dark';d.dataset.theme=t;try{{localStorage.setItem('theme',t)}}catch(e){{}}">🌙</button></nav>
+<a class="logo" href="/academy/"><span class="mark">م</span><span>أكاديمية د. مصطفى محمود</span></a>
+<nav><a href="/academy/lessons/">الدروس</a><a href="/academy/exams/">الاختبارات</a><a href="/academy/legal/">القانونية</a><a href="{app}" rel="noopener">دخول الطلبة</a><button class="thm" type="button" onclick="var d=document.documentElement,t=d.dataset.theme==='dark'?'light':'dark';d.dataset.theme=t;try{{localStorage.setItem('theme',t)}}catch(e){{}}">🌙</button></nav>
 </div></header>
 <main class="wrap">'''
 
 FOOT = '''</main><footer>
-<p style="margin:.2rem 0"><a href="/lessons/">الدروس</a> · <a href="/exams/">الاختبارات</a> · <a href="/legal/">حقوق الملكية والخصوصية والشروط</a> · <a href="{app}" rel="noopener">دخول الطلبة</a></p>
-<p style="margin:.6rem 0 0"><a class="credit" href="{main}" dir="ltr">Powered by <b>المستشار</b></a></p>
+<p style="margin:.2rem 0"><a href="/academy/lessons/">الدروس</a> · <a href="/academy/exams/">الاختبارات</a> · <a href="/academy/legal/">حقوق الملكية والخصوصية والشروط</a> · <a href="{app}" rel="noopener">دخول الطلبة</a></p>
+<p style="margin:.6rem 0 0"><a class="credit" href="/" dir="ltr">Powered by <b>المستشار</b></a></p>
 <p style="margin:.5rem 0 0;font-size:.82rem">أكاديمية د. مصطفى محمود، منصة علمية وتعليمية لطلبة الحقوق.</p>
 </footer></body></html>'''
 
@@ -98,8 +98,8 @@ home = ['<section class="hero">',
         '<h1>أكاديمية د. مصطفى محمود</h1>',
         '<p>منصة علمية وتعليمية لطلبة الحقوق: دروس المعادلة الفرنسية، وبنوك أسئلة، وامتحانات الشهور، واختبارات تفاعلية بتصحيح فوري.</p>',
         '<div class="cta"><a class="btn primary" href="%s" rel="noopener">دخول الطلبة</a>'
-        '<a class="btn ghost" href="/lessons/">الدروس</a>'
-        '<a class="btn ghost" href="/exams/">الاختبارات</a></div>' % APP,
+        '<a class="btn ghost" href="/academy/lessons/">الدروس</a>'
+        '<a class="btn ghost" href="/academy/exams/">الاختبارات</a></div>' % APP,
         '</section>',
         '<div class="stats">',
         '<div class="stat"><b>%d</b><span>درس</span></div>' % len(LESSONS),
@@ -110,7 +110,7 @@ home = ['<section class="hero">',
         '<h2>الدروس</h2><div class="grid">']
 for i, l in enumerate(LESSONS, 1):
     home.append(lesson_card(i, l))
-home.append('</div><p style="margin:.8rem 0"><a href="/lessons/">كل الدروس</a></p>')
+home.append('</div><p style="margin:.8rem 0"><a href="/academy/lessons/">كل الدروس</a></p>')
 
 home.append('<h2>الاختبارات</h2><div class="card"><ol class="plain">')
 for k in MONTHS:
@@ -118,7 +118,7 @@ for k in MONTHS:
 home.append('<li>بنك صح وغلط (%d سؤال)</li>' % len(BANKS.get('صح وغلط', [])))
 home.append('<li>بنك الاختيار من متعدد (%d سؤال)</li>' % len(BANKS.get('اختياري', [])))
 home.append('<li>الامتحانات التكميلية بالجامعات المصرية</li></ol>'
-            '<p style="margin:.6rem 0 0"><a href="/exams/">تفاصيل الاختبارات</a></p></div>')
+            '<p style="margin:.6rem 0 0"><a href="/academy/exams/">تفاصيل الاختبارات</a></p></div>')
 
 home.append('<h2>تواصل</h2><div class="card"><p style="margin:0">للاستفسار عن الاشتراك أو كود الدخول: '
             '<a href="%s" rel="noopener">واتساب الأكاديمية</a>.</p></div>' % WA)

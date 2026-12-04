@@ -1170,3 +1170,8 @@
 /ja/seller-mostashar-developer /ja/store/apps/dev?id=mostashar 301
 /ja/seller-mostashar-publisher /ja/store/books/publisher?id=mostashar 301
 /atharha/admin  /atharha/admin/index.html  200
+/store /ar/store 302
+/desktop/download /desktop/ 302
+/desktop/download/windows https://mostashar-bots.elmostashar-official.workers.dev/dl/MostasharDesktop-0.4.exe 302
+/desktop/download/linux https://mostashar-bots.elmostashar-official.workers.dev/dl/MostasharDesktop-0.4-linux 302
+/desktop/download/console https://mostashar-bots.elmostashar-official.workers.dev/dl/MostasharDesktop-0.4-console.exe 302

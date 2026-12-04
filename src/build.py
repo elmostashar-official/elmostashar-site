@@ -584,3 +584,31 @@ for _rel, _html in ATH.pages():
     _p = OUT + '/' + _rel
     os.makedirs(os.path.dirname(_p), exist_ok=True)
     open(_p, 'w', encoding='utf-8').write(_html)
+
+
+# ---- hosted pages served from paths on the main host ----
+import shutil as _sh2, subprocess as _sp, sys as _sys
+_REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+_sp.run([_sys.executable, os.path.join(_REPO, 'academy', 'build.py')], check=True)
+if os.path.isdir(OUT + '/academy'):
+    _sh2.rmtree(OUT + '/academy')
+_sh2.copytree(os.path.join(_REPO, 'academy', 'public'), OUT + '/academy')
+if os.path.isdir(OUT + '/desktop'):
+    _sh2.rmtree(OUT + '/desktop')
+os.makedirs(OUT + '/desktop', exist_ok=True)
+for _f in ('index.html', 'icon.svg', 'icon-192.png', 'icon-512.png', 'maskable-512.png', 'og.png', 'screenshot-login.png'):
+    _src = os.path.join(_REPO, 'desktop', _f)
+    if os.path.exists(_src):
+        _sh2.copy(_src, OUT + '/desktop/' + _f)
+
+_W = 'https://mostashar-bots.elmostashar-official.workers.dev/dl/'
+_path_rl = [
+    '/store /ar/store 302',
+    '/desktop/download /desktop/ 302',
+    '/desktop/download/windows ' + _W + 'MostasharDesktop-0.4.exe 302',
+    '/desktop/download/linux ' + _W + 'MostasharDesktop-0.4-linux 302',
+    '/desktop/download/console ' + _W + 'MostasharDesktop-0.4-console.exe 302',
+]
+with open(OUT + '/_redirects', 'a', encoding='utf-8') as _f:
+    _f.write('\n'.join(_path_rl) + '\n')
+print('paths: /desktop and /academy built')

@@ -619,6 +619,21 @@ The group around the owner's community work:
   codes on the new stack, and lock down the old Firebase database (world-readable today: student
   phones, valid codes, paid phones).
 
+## Paths on the main host (2026-12-04)
+
+- The owner wants one base name with paths, not subdomains: `/desktop`, `/academy`, `/store`, and the
+  rest under `elmostashar.dpdns.org`. The `desktop.` and `academy.` subdomains were detached from their
+  Pages projects.
+- `src/build.py` now runs `academy/build.py` and copies `academy/public` to `/academy` and the
+  `desktop/` page to `/desktop` on every build, so one deploy carries all of it.
+- Root-relative redirects added at the end of `public/_redirects`:
+  `/store -> /ar/store`, `/desktop/download/{windows,linux,console} -> the bots-worker /dl files`.
+- The desktop page and the academy pages use root-relative links, so they work on pages.dev and on the
+  real domain without edits. Only the older-version download links still point at the worker.
+- Open: the two old projects (`mostashar-desktop`, `mostafamahmoud-academy`) need redirect-only builds
+  pointing at `/desktop` and `/academy`. Not deployed yet on purpose: until the main host resolves they
+  would send visitors to a dead host.
+
 ## Desktop app page (live, own Pages project)
 
 - URL: https://mostashar-desktop.pages.dev/ - standalone project `mostashar-desktop` on Cloudflare

@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>المستشار للكمبيوتر: تطبيق ديسكتوب مجاني لويندوز ولينكس</title>
+<meta name="description" content="المستشار للكمبيوتر: تطبيق ديسكتوب مجاني بيجمع المقالات والملازم والقوانين والأدوات في نافذة واحدة. الإصدار 0.4 لويندوز ١٠ و١١ ولينكس ٦٤ بت، تحميل مباشر من موقعنا.">
+<meta property="og:title" content="المستشار للكمبيوتر"><meta property="og:description" content="تطبيق ديسكتوب مجاني بيجمع المقالات والملازم والقوانين والأدوات في نافذة واحدة. الإصدار 0.4.">
+<meta property="og:type" content="website"><meta property="og:locale" content="ar_AR"><meta property="og:image" content="og.png">
+<meta name="theme-color" content="#0f3d3e">
+<script>try{var th=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=th}catch(e){}</script>
+<link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{--g:#0f3d3e;--gold:#e8c26a;--bg:#eef3f1;--ink:#12201f;--mut:#51635f;--link:#0f6b6d;--glass:rgba(255,255,255,.62);--edge:rgba(255,255,255,.7);--line:rgba(15,61,62,.14);--shadow:0 8px 30px rgba(15,61,62,.12);--r:18px}
+[data-theme=dark]{--g:#7fd1c8;--bg:#081211;--ink:#e8f1ef;--mut:#9db3af;--link:#7fd1c8;--glass:rgba(24,44,43,.55);--edge:rgba(255,255,255,.12);--line:rgba(255,255,255,.12);--shadow:0 10px 34px rgba(0,0,0,.45)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Naskh Arabic","Noto Sans Arabic",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.8;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(560px 420px at 12% 6%,rgba(15,61,62,.16),transparent 70%),radial-gradient(600px 460px at 88% 14%,rgba(232,194,106,.20),transparent 70%),radial-gradient(640px 520px at 50% 100%,rgba(15,107,109,.14),transparent 70%)}
+a{color:var(--link)}
+.wrap{max-width:1000px;margin:auto;padding:0 1rem 3rem}
+header.top{position:sticky;top:0;z-index:5;backdrop-filter:blur(14px);background:var(--glass);border-bottom:1px solid var(--line)}
+.bar{max-width:1000px;margin:auto;display:flex;align-items:center;gap:.6rem;padding:.55rem 1rem}
+.logo{display:flex;align-items:center;gap:.5rem;text-decoration:none;color:var(--ink);font-weight:700}
+.mark{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:#0f3d3e;color:#fff;font-weight:700}
+.ctrl{margin-inline-start:auto;display:flex;gap:.5rem;align-items:center}
+.ctrl a,.ctrl button{font:inherit;font-size:.9rem;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:.3rem .8rem;text-decoration:none;cursor:pointer}
+.hero{padding:2.2rem 0 .5rem;text-align:center}
+h1{font-size:clamp(1.9rem,4.5vw,2.8rem);margin:.2rem 0 .4rem;letter-spacing:-.01em}
+.slogan{color:var(--mut);margin:.2rem 0 1.2rem;font-size:1.05rem}
+.badges{display:flex;flex-wrap:wrap;gap:.45rem;justify-content:center;margin:0 0 1.4rem}
+.badge{font-size:.82rem;border:1px solid var(--line);border-radius:999px;padding:.18rem .7rem;color:var(--mut);background:var(--glass)}
+.dl{display:flex;flex-wrap:wrap;gap:.7rem;justify-content:center}
+.btn{display:inline-flex;align-items:center;gap:.55rem;text-decoration:none;border-radius:14px;padding:.8rem 1.3rem;font-weight:700;border:1px solid transparent;box-shadow:var(--shadow)}
+.btn.primary{background:#0f3d3e;color:#fff}
+.btn.ghost{background:var(--glass);color:var(--ink);border-color:var(--line)}
+.btn small{font-weight:400;opacity:.8;font-size:.78rem}
+.card{background:var(--glass);border:1px solid var(--edge);border-radius:var(--r);box-shadow:var(--shadow);padding:1.1rem 1.2rem;margin:1rem 0}
+h2{font-size:1.3rem;margin:2.2rem 0 .6rem}
+h3{font-size:1.02rem;margin:1.2rem 0 .4rem}
+ul.feats{list-style:none;padding:0;margin:.4rem 0;display:grid;gap:.5rem}
+ul.feats li{display:flex;gap:.55rem;align-items:flex-start}
+ul.feats li::before{content:"✓";color:var(--link);font-weight:700;flex:0 0 auto}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+th,td{text-align:start;padding:.55rem .3rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mut);font-weight:600;width:34%}
+.warnbox{border-inline-start:4px solid var(--gold);background:rgba(232,194,106,.14);padding:.75rem .9rem;border-radius:12px;margin:1rem 0}
+code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.86rem;direction:ltr;unicode-bidi:embed}
+.sha{display:block;overflow-wrap:anywhere;color:var(--mut)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:.4rem 0}
+.steps li{counter-increment:s;position:relative;padding-inline-start:2.1rem;margin:.5rem 0}
+.steps li::before{content:counter(s);position:absolute;inset-inline-start:0;top:.15rem;width:1.5rem;height:1.5rem;border-radius:50%;background:#0f3d3e;color:#fff;display:grid;place-items:center;font-size:.8rem;font-weight:700}
+.grid2{display:grid;gap:1rem;grid-template-columns:1fr}
+@media(min-width:760px){.grid2{grid-template-columns:1fr 1fr}}
+.shot{aspect-ratio:16/10;border:1px dashed var(--line);border-radius:14px;display:grid;place-items:center;color:var(--mut);font-size:.92rem;text-align:center;padding:1rem}
+.en{direction:ltr;text-align:left}
+footer{border-top:1px solid var(--line);margin-top:2.5rem;padding:1.4rem 1rem;text-align:center;color:var(--mut);font-size:.9rem}
+footer a{margin:0 .4rem}
+.tag{font-size:.75rem;color:var(--mut)}
+</style></head>
+<body>
+<header class="top"><div class="bar">
+  <a class="logo" href="/ar"><span class="mark">م</span><span>المستشار</span></a>
+  <div class="ctrl">
+    <a href="/ar/store/apps/details?id=mostashar-desktop">صفحة التطبيق في المتجر</a>
+    <button id="thm" type="button" aria-label="تبديل الوضع الليلي">🌙</button>
+  </div>
+</div></header>
+
+<main class="wrap">
+<section class="hero">
+  <h1>المستشار للكمبيوتر</h1>
+  <p class="slogan">كل المستشار في نافذة واحدة، من غير متصفح.</p>
+  <div class="badges">
+    <span class="badge">الإصدار 0.4</span>
+    <span class="badge">ويندوز ١٠ و١١ (٦٤ بت)</span>
+    <span class="badge">لينكس ٦٤ بت</span>
+    <span class="badge">١١.٥ ميجا</span>
+    <span class="badge">مجاني</span>
+  </div>
+  <div class="dl">
+    <a class="btn primary" href="/desktop/download/windows">تحميل لويندوز <small>الإصدار 0.4 · ١١.٥ ميجا</small></a>
+    <a class="btn ghost" href="/desktop/download/linux">تحميل للينكس <small>الإصدار 0.4 · ١٠.٩ ميجا</small></a>
+  </div>
+  <p class="tag">التحميل مباشر من سيرفراتنا، من غير حساب ومن غير أي برامج إضافية.</p>
+</section>
+
+<section class="card">
+  <h2 style="margin-top:0">البرنامج بيعمل إيه</h2>
+  <ul class="feats">
+    <li>المقالات والملازم والقوانين والأدوات كلها في نافذة واحدة، من غير ما تفتح متصفح.</li>
+    <li>سجل خطوات بيوريك كل خطوة البرنامج بينفذها، خطوة بخطوة.</li>
+    <li>قائمة انتظار للمهام، وزر ربط مع الخدمات (زي جيت هاب).</li>
+    <li>أدوات جوه البرنامج: الطقس، القرآن، مواقيت الصلاة، وغيرها.</li>
+    <li>نافذة تسجيل دخول، لو حبيت تستخدم حسابك في المستشار من البرنامج.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>الجديد في الإصدار 0.4</h2>
+  <div class="card" style="margin-top:0">
+    <p style="margin:0">إصلاح عرض العربي في واجهة البرنامج، كان الحروف بتظهر معكوسة. اتأكدنا من الإصلاح بتشغيل نسخة لينكس وأخذ لقطة من نافذة تسجيل الدخول.</p>
+    <p style="margin:.6rem 0 0;color:var(--mut);font-size:.9rem">الإصدار 0.3 كان فيه: زر الربط مع الخدمات (جيت هاب)، وأدوات الطقس والقرآن والمواقيت، وقائمة انتظار المهام، ونافذة تسجيل الدخول.</p>
+  </div>
+</section>
+
+<section>
+  <h2>المتطلبات</h2>
+  <div class="card" style="margin-top:0">
+    <table>
+      <tr><th>ويندوز</th><td>ويندوز ١٠ أو ١١، نسخة ٦٤ بت</td></tr>
+      <tr><th>لينكس</th><td>لينكس ٦٤ بت. الملف تنفيذي مباشر: نزّله، واعمله <code>chmod +x</code>، وشغّله.</td></tr>
+      <tr><th>الحجم</th><td>١١.٥ ميجا على ويندوز، ١٠.٩ ميجا على لينكس</td></tr>
+      <tr><th>التثبيت</th><td>ملف واحد، من غير تثبيت معقّد</td></tr>
+    </table>
+  </div>
+</section>
+
+<section>
+  <h2>إزاي تشغّله</h2>
+  <div class="grid2">
+    <div class="card" style="margin:0">
+      <h3 style="margin-top:0">ويندوز</h3>
+      <ol class="steps">
+        <li>نزّل ملف <code>MostasharDesktop-0.4.exe</code>.</li>
+        <li>شغّله من مكان التحميل.</li>
+        <li>لو ظهر تحذير SmartScreen، دوس More info ثم Run anyway.</li>
+      </ol>
+      <div class="warnbox">تحذير ويندوز SmartScreen: الملف مش موقّع رقميًا، فالويندوز هيعرض التحذير أول مرة. ده متوقع: دوس More info ثم Run anyway.</div>
+      <p class="tag" style="margin:.6rem 0 0">نسخة ويندوز 0.4 اتبنت بس لسه ما شغّلناهاش عندنا. اللي اتجرب فعليًا نسخة لينكس.</p>
+    </div>
+    <div class="card" style="margin:0">
+      <h3 style="margin-top:0">لينكس</h3>
+      <ol class="steps">
+        <li>نزّل ملف <code>MostasharDesktop-0.4-linux</code>.</li>
+        <li>اعمله تنفيذي: <code>chmod +x MostasharDesktop-0.4-linux</code>.</li>
+        <li>شغّله من الطرفية: <code>./MostasharDesktop-0.4-linux</code>.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>نسخة الكونسول (ويندوز)</h2>
+  <div class="card" style="margin-top:0">
+    <p style="margin-top:0">نفس البرنامج، لكن بيتشغّل جوه نافذة الأوامر بدل نافذة عادية.</p>
+    <a class="btn ghost" href="/desktop/download/console">تحميل نسخة الكونسول <small>الإصدار 0.4 · ١١.٥ ميجا</small></a>
+  </div>
+</section>
+
+<section>
+  <h2>لقطات من البرنامج</h2>
+  <figure style="margin:0">
+    <img src="screenshot-login.png" alt="نافذة تسجيل الدخول في نسخة لينكس من المستشار للكمبيوتر 0.4" style="max-width:640px;width:100%;display:block;margin:0 auto;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)">
+    <figcaption class="tag" style="text-align:center;margin-top:.6rem">نافذة تسجيل الدخول، من نسخة لينكس 0.4 اللي شغّلناها فعلًا. لقطات النافذة الرئيسية هتتضاف بعد كده.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2>التحقق من الملف</h2>
+  <div class="card" style="margin-top:0">
+    <p style="margin-top:0">بعد التحميل تقدر تتأكد إن الملف سليم بمقارنة البصمة دي (SHA-256):</p>
+    <table>
+      <tr><th>ويندوز 0.4</th><td><span class="sha mono">07018076062b8afdda9dc941ed55203bddb86fdb2f35e927e10d1e1ec6bab1dc</span></td></tr>
+      <tr><th>لينكس 0.4</th><td><span class="sha mono">29e49b9fa8ee663967666f9ef081e14315ce1e8f37d9988c035f7ef8c1cd842e</span></td></tr>
+      <tr><th>كونسول 0.4</th><td><span class="sha mono">8bfda2ec68c732c3a49f00051c807dacbc0e3bcd3b514e990fa561b32a19a984</span></td></tr>
+    </table>
+  </div>
+</section>
+
+<section>
+  <h2>الإصدارات</h2>
+  <div class="card" style="margin-top:0">
+    <table>
+      <tr><th>0.4</th><td>الإصدار الحالي: <a href="/desktop/download/windows">ويندوز</a> · <a href="/desktop/download/linux">لينكس</a></td></tr>
+      <tr><th>0.3</th><td>لسه متاح: <a href="https://mostashar-bots.elmostashar-official.workers.dev/dl/MostasharDesktop-0.3.exe">ويندوز</a> · <a href="https://mostashar-bots.elmostashar-official.workers.dev/dl/MostasharDesktop-0.3-linux">لينكس</a></td></tr>
+      <tr><th>0.2</th><td>لسه متاح: <a href="https://mostashar-bots.elmostashar-official.workers.dev/dl/MostasharDesktop-0.2.exe">ويندوز</a> · <a href="https://mostashar-bots.elmostashar-official.workers.dev/dl/MostasharDesktop-0.2-linux">لينكس</a></td></tr>
+    </table>
+  </div>
+</section>
+
+<section class="card en">
+  <h2 style="margin-top:0">El Mostashar for Desktop (English)</h2>
+  <p>El Mostashar for Desktop is a free desktop application for Windows and Linux that puts the El Mostashar knowledge platform in a single window: articles, study notes, laws and a set of built-in tools (weather, Quran, prayer times and others), with a step log that shows what the app is doing and a task queue.</p>
+  <table>
+    <tr><th>Version</th><td>0.4</td></tr>
+    <tr><th>Windows</th><td>Windows 10 / 11, 64-bit. Download: <a href="/desktop/download/windows">MostasharDesktop-0.4.exe</a> (11.5 MB)</td></tr>
+    <tr><th>Linux</th><td>64-bit binary. Download: <a href="/desktop/download/linux">MostasharDesktop-0.4-linux</a> (10.9 MB), then <code>chmod +x</code> and run</td></tr>
+    <tr><th>Console build</th><td>Same app built as a Windows console program: <a href="/desktop/download/console">MostasharDesktop-0.4-console.exe</a></td></tr>
+    <tr><th>Tested</th><td>The Linux build (0.4) is the one we ran and verified. The Windows builds are compiled but have not been run by us.</td></tr>
+    <tr><th>Signing</th><td>The Windows executable is not code-signed, so SmartScreen shows a warning on first run (More info, then Run anyway).</td></tr>
+  </table>
+  <p>Source of the listings: <a href="/ar/store/apps/details?id=mostashar-desktop">the app page in the El Mostashar store</a>. Built and maintained by El Mostashar.</p>
+</section>
+</main>
+
+<footer>
+  <p style="margin:.2rem 0"><a href="/ar">الموقع الرئيسي</a> · <a href="/ar/store">المتجر</a> · <a href="/ar/terms-privacy/">الشروط وسياسة الخصوصية</a></p>
+  <p style="margin:.2rem 0">صفحة تطبيق المستشار للكمبيوتر. كل الملفات مجانية.</p>
+</footer>
+<script>document.getElementById('thm').onclick=function(){var d=document.documentElement,t=d.dataset.theme==='dark'?'light':'dark';d.dataset.theme=t;try{localStorage.setItem('theme',t)}catch(e){}};</script>
+<script data-goatcounter="https://elmostashar.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body></html>
