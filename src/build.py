@@ -61,6 +61,9 @@ OUT='public'
 shutil.rmtree(OUT,ignore_errors=True); os.makedirs(OUT)
 E=html.escape; [shutil.copy(p,OUT) for p in __import__('glob').glob('src/static/google*.html')]
 shutil.copy('src/static/style.css',OUT); shutil.copy('src/static/app.js',OUT); shutil.copy('src/static/store.js',OUT); shutil.copy('src/static/account.js',OUT); shutil.copy('src/static/ai.js',OUT);shutil.copy('src/static/listen.js',OUT);shutil.copy('src/static/laws.js',OUT);shutil.copy('src/static/ads.js',OUT);
+import os as _os
+_os.makedirs(OUT+'/ar/library/books',exist_ok=True)
+shutil.copy('src/static/library-books-ar.html',OUT+'/ar/library/books/index.html');
 shutil.copy('src/static/og.png',OUT)
 import glob as _g, os as _os
 _os.makedirs(OUT+'/laws',exist_ok=True)
