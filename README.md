@@ -119,11 +119,14 @@ The legal pages are drafted early since they block nothing.
   is deducted at source, and El Mostashar settles with each merchant on that merchant's chosen cadence
   (weekly or monthly).
 
-Commission handling depends on the payment method, and the terms cover both:
+The merchant has three ways the commission can be settled, and the terms cover all three:
 
-- *Online payment through us (gateway phase):* the commission is deducted immediately from the amount.
-- *Cash on delivery (الدفع عند الاستلام):* the buyer pays cash on receipt; the commission is collected
-  from the merchant afterwards (we contact them, or collect periodically).
+1. *Online payment through us (gateway phase):* the commission is deducted immediately from the amount.
+2. *Cash on delivery (الدفع عند الاستلام):* the buyer pays cash on receipt; the commission is collected
+   from the merchant afterwards (we contact them, or collect periodically).
+3. *From the merchant's on-site balance (رصيد):* the commission is deducted from the balance, e.g.
+   netted against his accrued earnings from online orders, for merchants who prefer not to pay
+   separately.
 
 Merchant earnings accrue **daily at midnight** (12:00 AM) and the seller sees the balance build up in
 their account; the actual payout settlement stays weekly or monthly per the merchant's choice. The
