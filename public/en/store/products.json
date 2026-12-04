@@ -52,6 +52,22 @@
       "price_egp": null,
       "currency": "EGP",
       "url": "https://elmostashar.pages.dev/en/store/intro-law-audio"
+    },
+    {
+      "id": "civil-law-book",
+      "kind": "book",
+      "deliverable": "file",
+      "draft": true,
+      "title": "Civil Law - Full Book",
+      "description": "The full book: detailed explanation with examples and exam questions.",
+      "features": [
+        "Full PDF",
+        "Worked examples",
+        "Past exam questions"
+      ],
+      "price_egp": null,
+      "currency": "EGP",
+      "url": "https://elmostashar.pages.dev/en/store/civil-law-book"
     }
   ]
 }

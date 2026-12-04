@@ -57,6 +57,9 @@ KINDS = {
 T = {
     'ar': {
         'store': 'المتجر',
+        'books': 'متجر الكتب',
+        'empty': 'مفيش منتجات منشورة هنا لسه. أول ما ينزل منتج هيظهر في المكان ده.',
+        'booksintro': 'كتب ومراجع قانونية بصيغة PDF، تنزيل فوري بعد الطلب. حسابات الناشرين منفصلة عن المتجر الرئيسي.',
         'apps': 'التطبيقات',
         'ext': 'الإضافات',
         'all': 'كل المنتجات',
@@ -195,6 +198,8 @@ def store_index_body(L, fn, products=None):
             f'<div class="prow"><span class="pprice">{E(price_label(p, L))}</span>'
             f'<span class="pmore">{E(t(L, "details"))} →</span></div></a>'
         )
+    if not cards:
+        return f'<p class="note">{E(t(L, "empty"))}</p>'
     return (
         f'<section class="storegrid">{"".join(cards)}</section>'
         f'<p class="note">{E(t(L, "pay_note"))}</p>'

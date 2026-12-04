@@ -78,7 +78,7 @@ def route(name):
     if stem.startswith('ep') and stem[2:].isdigit(): return '/podcast/'+stem
     if stem.startswith('post-'): return '/blog/'+stem[5:]
     if stem.startswith('author-'): return '/author/'+stem[7:]
-    if stem in ('apps','extensions','cart','account'): return '/store/'+stem
+    if stem in ('apps','extensions','books','cart','account'): return '/store/'+stem
     if stem=='ai': return '/ai'
     if stem.startswith('p-'): return '/store/'+stem[2:]
     return '/'+stem
@@ -88,7 +88,7 @@ def write(L,name,content):
     os.makedirs(os.path.dirname(p),exist_ok=True); open(p,'w',encoding='utf-8').write(content)
 def page(L,name,title,body,desc=None,kind='website',ld=None,canon=None):
     t=T[L]; d=desc or BRAND[L]
-    nav=''.join(f'<a href="{fn(h,L)}">{x}</a>' for h,x in [('index.html',t['home']),('blog.html',t['blog']),('about.html',t['about']),('contact.html',t['contact']),('year-3.html',t['years']),('sections.html',t['sectionslabel']),('apps.html',t['apps']),('extensions.html',t['ext']),('library.html',t['lib']),('videos.html',t['videos']),('laws.html','القوانين' if L=='ar' else 'Laws'),('ai.html','AI')])
+    nav=''.join(f'<a href="{fn(h,L)}">{x}</a>' for h,x in [('index.html',t['home']),('blog.html',t['blog']),('about.html',t['about']),('contact.html',t['contact']),('year-3.html',t['years']),('sections.html',t['sectionslabel']),('apps.html',t['apps']),('extensions.html',t['ext']),('books.html',ST.t(L,'books')),('library.html',t['lib']),('videos.html',t['videos']),('laws.html','القوانين' if L=='ar' else 'Laws'),('ai.html','AI')])
     sw='<details class="langs"><summary aria-label="Language">🌐 '+LANGS[L][0]+'</summary><div>'+''.join(f'<a href="{fn(name,c)}" hreflang="{c}" lang="{c}">{v[0]}</a>' for c,v in LANGS.items())+'</div></details><button type="button" class="theme" id="theme" aria-label="Light / Dark">◐</button>'
     soc=''.join(f'<a href="{u}" rel="noopener" target="_blank" aria-label="{n[L]}" title="{n[L]}">{svg(k)}</a>' for k,n,u in SOC)
     dr=LANGS[L][1]
@@ -168,12 +168,22 @@ for L in LANGS:
         if y==3: body+=f'<p class="note">{t["first"]}<a href="https://www.youtube.com/@amostashar" target="_blank" rel="noopener">{t["fulllist"]}</a></p>'
         page(L,f'year-{y}.html',yn,body); S[L].append(dict(t=yn,u=fn(f'year-{y}.html',L),k=t['section'],y=''))
     for s,(n,d) in t['stores'].items():
-        prods=ST.PRODUCTS if s=='apps' else [x for x in ST.PRODUCTS if x['kind']=='ext']
+        want={'apps':('app',),'extensions':('ext',)}.get(s,())
+        prods=[x for x in ST.PRODUCTS if (x.get('kind') or '') in want] if want else ST.PRODUCTS
         sbody=f'<h1>{n}</h1><p>{d}</p>'+ST.store_index_body(L,fn,prods)+f'<p class="note"><a href="{fn("cart.html",L)}">{ST.t(L,"cart")}</a></p>'
         page(L,f'{s}.html',n,sbody); S[L].append(dict(t=n,u=fn(f'{s}.html',L),k=t['section'],y=''))
     for _p in ST.PRODUCTS:
         page(L,f'p-{_p["id"]}.html',ST.pick(_p['title'],L),ST.product_body(L,_p,fn),desc=ST.pick(_p['desc'],L),kind='product')
         S[L].append(dict(t=ST.pick(_p['title'],L),u=fn(f'p-{_p["id"]}.html',L),k=t['section'],y=''))
+    _books=[x for x in ST.PRODUCTS if ST.store_of(x)=='books']
+    _bbody=(f'<h1>{ST.t(L,"books")}</h1><p>{ST.t(L,"booksintro")}</p>'
+            +ST.store_index_body(L,fn,_books)
+            +f'<p class="note"><a href="{fn("cart.html",L)}">{ST.t(L,"cart")}</a></p>'
+            +'<div class="adslot" data-surface="store" data-slot="inline" data-page="books"></div>')
+    page(L,'books.html',ST.t(L,'books'),_bbody,canon=f'/{L}/store/books/')
+    os.makedirs(OUT+f'/{L}/store/books',exist_ok=True)
+    os.replace(OUT+f'/{L}/store/books.html',OUT+f'/{L}/store/books/index.html')
+    S[L].append(dict(t=ST.t(L,'books'),u=fn('books.html',L),k=t['section'],y=''))
     page(L,'cart.html',ST.t(L,'cart'),ST.cart_body(L,fn))
     page(L,'account.html',AC.tx(L,'title'),AC.account_body(L).replace('src="/account.js"',f'src="{PREFIX}/account.js"'))
     page(L,'ai.html',AI.tx(L,'title'),AI.ai_body(L).replace('src="/ai.js"',f'src="{PREFIX}/ai.js"'))

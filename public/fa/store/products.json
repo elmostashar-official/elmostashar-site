@@ -52,6 +52,22 @@
       "price_egp": null,
       "currency": "EGP",
       "url": "https://elmostashar.pages.dev/fa/store/intro-law-audio"
+    },
+    {
+      "id": "civil-law-book",
+      "kind": "book",
+      "deliverable": "file",
+      "draft": true,
+      "title": "القانون المدني - الكتاب الكامل",
+      "description": "نسخة الكتاب الكاملة: شرح المادة بالتفصيل مع الأمثلة وأسئلة الامتحانات.",
+      "features": [
+        "نسخة PDF كاملة",
+        "أمثلة محلولة",
+        "أسئلة امتحانات سابقة"
+      ],
+      "price_egp": null,
+      "currency": "EGP",
+      "url": "https://elmostashar.pages.dev/fa/store/civil-law-book"
     }
   ]
 }

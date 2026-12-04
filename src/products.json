@@ -79,6 +79,32 @@
         ]
       },
       "price": null
+    },
+    {
+      "id": "civil-law-book",
+      "kind": "book",
+      "draft": true,
+      "title": {
+        "ar": "القانون المدني - الكتاب الكامل",
+        "en": "Civil Law - Full Book"
+      },
+      "desc": {
+        "ar": "نسخة الكتاب الكاملة: شرح المادة بالتفصيل مع الأمثلة وأسئلة الامتحانات.",
+        "en": "The full book: detailed explanation with examples and exam questions."
+      },
+      "features": {
+        "ar": [
+          "نسخة PDF كاملة",
+          "أمثلة محلولة",
+          "أسئلة امتحانات سابقة"
+        ],
+        "en": [
+          "Full PDF",
+          "Worked examples",
+          "Past exam questions"
+        ]
+      },
+      "price": null
     }
   ]
 }
