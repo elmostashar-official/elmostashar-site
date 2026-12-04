@@ -603,6 +603,22 @@ The group around the owner's community work:
   A real conversation screenshot needs an accepted account.
 - Storage: Supabase bucket `chat-uploads`, per-user write policy (folder = auth.uid()), public read.
 
+## Academy (first hosted site, live public pages)
+
+- URL: https://mostafamahmoud-academy.pages.dev/ - Cloudflare Pages project `mostafamahmoud-academy`,
+  built by `academy/build.py` from `academy/content/questions.json` into `academy/public/`.
+- Source app being replaced: https://mostafamahmoudacademy.web.app/ (Firebase Hosting + Realtime
+  Database, one page app). Inventory and data model in `docs/academy-inventory.md`.
+- Live now: home (lessons, stats, exam list, WhatsApp contact), /lessons/ (16 lessons with question
+  counts), /exams/ (months 1/4/7/11, banks, supplementary), /legal/ (copyright, privacy, terms draft).
+  Student sign-in and the quiz engine still run on the old app; the new pages link to it.
+- Content: 481 questions recovered, kept in one JSON so the quiz engine, the pages and any future bot
+  read the same file.
+- Deploy: `CLOUDFLARE_API_TOKEN=$(cat deploy-secrets/cloudflare_token.txt) npx wrangler@3 pages deploy academy/public --project-name mostafamahmoud-academy --branch main`
+- Open: move the quiz engine onto the new site, blog and ideas sections, owner admin panel, per-student
+  codes on the new stack, and lock down the old Firebase database (world-readable today: student
+  phones, valid codes, paid phones).
+
 ## Desktop app page (live, own Pages project)
 
 - URL: https://mostashar-desktop.pages.dev/ - standalone project `mostashar-desktop` on Cloudflare
