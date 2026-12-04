@@ -7,7 +7,8 @@
   var out = document.getElementById('pub');
   var seg = location.pathname.split('/').filter(Boolean);
   var kind = seg[1] || '';
-  var slug = decodeURIComponent(seg[2] || '');
+  var qs = new URLSearchParams(location.search);
+  var slug = decodeURIComponent(seg[2] || qs.get('s') || qs.get('slug') || '');
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
   function money(v, c) { return v == null || v === '' ? 'السعر عند الطلب' : Number(v).toLocaleString('ar-EG') + ' ' + (c || 'EGP'); }
   function yt(u) {

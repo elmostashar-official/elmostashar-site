@@ -168,7 +168,7 @@ def _shell_pub(title, kind):
 
 def redirects():
     """Rewrites so a product, article or author gets its own clean link."""
-    return ['/atharha/p/*  /atharha/p.html  200',
-            '/atharha/a/*  /atharha/a.html  200',
-            '/atharha/u/*  /atharha/u.html  200',
+    return ['/atharha/p/*  /atharha/p.html?s=:splat  200',
+            '/atharha/a/*  /atharha/a.html?s=:splat  200',
+            '/atharha/u/*  /atharha/u.html?s=:splat  200',
             '/atharha/admin  /atharha/admin/index.html  200']
