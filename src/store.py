@@ -208,7 +208,7 @@ def cart_body(L, fn):
     return f'''<section class="cartwrap">
 <h1>{E(t(L, "cart"))}</h1>
 <div id="cart-list" class="cartlist"></div>
-<p class="empty" id="cart-empty">{E(t(L, "cart_empty"))}</p>
+<p class="empty" id="cart-empty">{E(t(L, "cart_empty"))} <a href="{fn("cart.html", L).rsplit("/", 1)[0]}/">{E(t(L, "store"))}</a></p>
 <form id="order-form" class="orderform" data-endpoint="{E(WORKER_ENDPOINT)}" data-key="{E(WORKER_KEY)}">
   <div class="frow"><label for="of-name">{E(t(L, "name"))}</label><input id="of-name" name="name" required autocomplete="name"></div>
   <div class="frow"><label for="of-contact">{E(t(L, "contact"))}</label><input id="of-contact" name="contact" required autocomplete="tel"></div>

@@ -5,6 +5,7 @@ from strings import *
 from icons import *
 from content import *
 import store as ST
+import account as AC
 from lang import LANGS
 from legal import LEGAL
 from articles1 import A1
@@ -44,7 +45,7 @@ BASE='https://elmostashar.web.app'
 OUT='public'
 shutil.rmtree(OUT,ignore_errors=True); os.makedirs(OUT)
 E=html.escape; [shutil.copy(p,OUT) for p in __import__('glob').glob('src/static/google*.html')]
-shutil.copy('src/static/style.css',OUT); shutil.copy('src/static/app.js',OUT); shutil.copy('src/static/store.js',OUT); shutil.copy('src/static/og.png',OUT)
+shutil.copy('src/static/style.css',OUT); shutil.copy('src/static/app.js',OUT); shutil.copy('src/static/store.js',OUT); shutil.copy('src/static/account.js',OUT); shutil.copy('src/static/og.png',OUT)
 import hashlib
 VER=hashlib.md5(open('src/static/style.css','rb').read()+open('src/static/app.js','rb').read()).hexdigest()[:8]
 PREFIX=os.environ.get('SITE_PREFIX','')
@@ -58,7 +59,7 @@ def route(name):
     if stem.startswith('ep') and stem[2:].isdigit(): return '/podcast/'+stem
     if stem.startswith('post-'): return '/blog/'+stem[5:]
     if stem.startswith('author-'): return '/author/'+stem[7:]
-    if stem in ('apps','extensions','cart'): return '/store/'+stem
+    if stem in ('apps','extensions','cart','account'): return '/store/'+stem
     if stem.startswith('p-'): return '/store/'+stem[2:]
     return '/'+stem
 def fn(name,L): return f'{PREFIX}/{L}{route(name)}'
@@ -152,8 +153,9 @@ for L in LANGS:
         page(L,f'p-{_p["id"]}.html',ST.pick(_p['title'],L),ST.product_body(L,_p,fn),desc=ST.pick(_p['desc'],L),kind='product')
         S[L].append(dict(t=ST.pick(_p['title'],L),u=fn(f'p-{_p["id"]}.html',L),k=t['section'],y=''))
     page(L,'cart.html',ST.t(L,'cart'),ST.cart_body(L,fn))
-    _sbody=f'<h1>{t["stores"]["apps"][0]}</h1><p>{t["stores"]["apps"][1]}</p>'+ST.store_index_body(L,fn)+f'<p class="note"><a href="{fn("cart.html",L)}">{ST.t(L,"cart")}</a></p>'
-    page(L,'storepage.html',t['stores']['apps'][0],_sbody,canon=f'/{L}/store/')
+    page(L,'account.html',AC.tx(L,'title'),AC.account_body(L).replace('src="/account.js"',f'src="{PREFIX}/account.js"'))
+    _sbody=f'<h1>{ST.t(L,"store")}</h1>'+ST.store_index_body(L,fn)+f'<p class="note"><a href="{fn("cart.html",L)}">{ST.t(L,"cart")}</a></p>'
+    page(L,'storepage.html',ST.t(L,'store'),_sbody,canon=f'/{L}/store/')
     os.makedirs(OUT+f'/{L}/store',exist_ok=True)
     os.replace(OUT+f'/{L}/storepage.html',OUT+f'/{L}/store/index.html')
     body=f'<h1>{t["author"]}</h1><p>{t["authorbio"]}</p><h2>{t["content"]}</h2><div class="grid">'+''.join(card(L,f'video-{x[0]}.html',vt(x),t['video'],th(x[0])) for x in V)+'</div>'
