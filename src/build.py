@@ -170,7 +170,7 @@ for _a in ARTICLES:
 for _l in ('storepage','apps','extensions','cart','account'):
     pass
 _rl += ['/ar/storepage /ar/store/ 301','/ar/apps /ar/store/apps 301','/ar/extensions /ar/store/extensions 301']
-open(OUT+'/_redirects','w',encoding='utf-8').write('\n'.join(dict.fromkeys(_rl))+'\n')
+# _redirects written at the end of the build, after every route has registered its redirects
 
 S={c:[] for c in LANGS}
 for L in LANGS:
@@ -477,3 +477,7 @@ for _L in LANGS:
     for _p in (f'{OUT}/{_L}/store/books.html',):
         try: os.remove(_p)
         except OSError: pass
+
+
+# redirect map last, so it contains every route registered above
+open(OUT+'/_redirects','w',encoding='utf-8').write('\n'.join(dict.fromkeys(_rl))+'\n')
