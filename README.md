@@ -182,6 +182,17 @@ Scope:
 
 **Moderation policy - CONFIRMED by the owner:** publish first, enforce after.
 
+## Queued from the owner (4 December 2026)
+
+1. A hosted site named **أحمد سامي**.
+2. A **developer account** on the apps store under **أحمد سامي**, with his developer page.
+3. A **publisher page** under **أحمد سامي** on the books store.
+4. **Template system for hosted sites**, WordPress-style: we supply the templates, the customer picks from
+   our catalogue, and customers cannot upload their own. Only our vetted templates render, so no
+   third-party template code ever runs on the platform. Open question for him (being asked, do not
+   assume): are templates free for everyone or part of the paid plans? The catalogue side is the same
+   either way, so it is built first.
+
 ## Podcast platform
 
 A podcast platform parallel to the videos platform: browse shows and episodes, play, follow. Our own
