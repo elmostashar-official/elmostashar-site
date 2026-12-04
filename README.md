@@ -84,6 +84,18 @@ Mirror for all three stores:
 
 (the pending proposal; the earlier slug-only query form is superseded)
 
+**FINAL (owner, 2026-12-04): one URL shape everywhere - name in the path, id in the query - for the
+three stores, articles and publishing, not just the stores.** Implementation plan, in this order:
+
+1. Canonical URLs gain `?id=<id>`: `/ar/blog/<slug>?id=<slug>` (articles), `/store/<store>/details/<name>?id=<id>`,
+   `/store/<store>/<dev|publisher|author>/<name>?id=<id>`. Query strings do not change what static
+   hosting serves, so the name-in-path part needs no router: it is a real directory per item.
+2. A redirect map committed in the repo (`public/_redirects`, Cloudflare Pages format) covering every
+   legacy form: `/ar/post-<slug>`, `/ar/blog/<slug>.html`, `/ar/p-<id>`, `/ar/store/p-<id>`,
+   `/ar/storepage`, `/ar/apps`, `/ar/extensions`, and the pre-store paths. Old URLs 301 to the new
+   canonical with its id, so anything archived or shared keeps working.
+3. Verify live: a sample of new URLs and every row of the redirect map, then report.
+
 Every old path keeps working: static redirects (Pages `_redirects`, 301/308) from `/ar/store/<slug>`,
 `/ar/store/p-<slug>` and the pre-store paths to the new URLs, so nothing already published or linked
 breaks. The query-string routes are rendered client-side from `store/products.json` (one file, so the
