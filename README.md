@@ -174,8 +174,11 @@ every hosted site (and sub-blogs). This is a platform capability, not a per-page
 
 Open decisions for the owner, do not settle silently:
 
-- Which ad network (AdSense, an alternative, or direct/sponsor slots).
-- The revenue split with hosted-site owners.
+- Which ad network (AdSense, an alternative, or direct/sponsor slots). The owner has been asked whether
+  AdSense is dropped in favour of our own ad system; answer pending.
+- The revenue split with hosted-site owners. He stated a fixed **3% of ad profits**, described as
+  competitive with other platforms. PROVISIONAL reading, pending his confirmation: the platform keeps 3%
+  and the site owner keeps 97%. Do not build or publish this split until he confirms it.
 
 Keep AdSense-style policy compliance in mind, especially alongside open publishing - user-generated
 content on pages with ads needs moderation that satisfies the network's rules.
