@@ -78,7 +78,8 @@ header a,header button{color:#fff;background:rgba(255,255,255,.14);border:0;bord
     <div class="row"><button class="btn" type="submit">دخول</button><button class="btn ghost" type="button" id="g-up">حساب جديد</button></div>
   </form>
   <p class="note" id="g-msg"></p>
-  <p class="note">نفس حساب المستشار اللي على الموقع.</p></div>
+  <p class="note">نفس حساب المستشار اللي على الموقع.</p>
+  <p class="note">بالدخول أو التسجيل بتوافق على <a href="/ar/terms-privacy/">الشروط وسياسة الخصوصية</a>.</p></div>
 </div>
 
 <div id="app" style="display:flex;flex-direction:column;flex:1;min-height:0">

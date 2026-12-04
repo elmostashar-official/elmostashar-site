@@ -612,3 +612,16 @@ The group around the owner's community work:
 - Rules (parent): no publisher/developer in the URL path, no Microsoft-signing claims, SmartScreen
   stated plainly in Arabic (warnbox), no Android listing.
 - Open: real-window screenshots (window + step log) need the running app.
+
+## الشروط وسياسة الخصوصية (استخدام المحتوى)
+
+- Page: https://elmostashar.pages.dev/ar/terms-privacy/ . Source text `src/notice-ar.md` (owner-provided, published as
+  written); built in `src/build.py`. Linked from the footer, the chat sign-in and the فورم sign-in. The trailing
+  "/start line" section of the source is a note for the bots agent and is not rendered. `/ar/privacy` is the older
+  generic privacy page and stays; the slug differs to avoid a file/directory clash.
+- **Deletion requests:** the notice promises deletion of files tied to the account. Chat uploads live in Supabase
+  bucket `chat-uploads` under a per-user folder `<auth.uid()>/...`. To delete a user's files: list and remove every
+  object with prefix `<uid>/` (Storage API `remove`, or SQL `delete from storage.objects where bucket_id='chat-uploads'
+  and (storage.foldername(name))[1] = '<uid>'`), and do it before deleting the auth user. Also delete the user's
+  `forms` (cascades to `form_responses`). Retention in the notice is up to 6 months, so a periodic purge of objects
+  older than that is needed; not automated yet.

@@ -1,3 +1,4 @@
+import re
 """Builds the static site into public/. Run: python3 src/build.py"""
 import json,os,html,shutil,urllib.parse as up
 import sys; sys.path.insert(0,os.path.dirname(__file__))
@@ -125,7 +126,7 @@ def page_html(L,name,title,body,desc=None,kind='website',ld=None,canon=None):
 <header class="top"><div class="bar"><a class="logo" href="{fn('index.html',L)}"><span class="mark">{'م' if L in ('ar','fa') else 'M'}</span><span>{t['name']}</span></a>
 <form class="sbox" action="{fn('search.html',L)}" method="get"><input type="search" name="q" placeholder="{t['ph']}" aria-label="{t['search']}"><button>{t['search']}</button></form><div class="ctrl">{sw}</div></div><nav class="main">{nav}</nav></header>
 <main>{('<div class="sboxwrap" id="store-search"><input type="search" placeholder="ابحث في المتجر" aria-label="بحث في المتجر" autocomplete="off"><div class="sresults" role="listbox" hidden></div></div>' if name.startswith(('storepage','books','apps','extensions','seller-')) else '')}{body}</main>
-<footer><div class="soc">{soc}</div><p class="rights">{t['rights']}</p><p>{E(BRAND[L])}</p><p class="flinks"><a href="{fn('terms.html',L)}">{LEGAL[L][0]}</a> · <a href="{fn('privacy.html',L)}">{LEGAL[L][1]}</a> · <a href="{fn('legal.html',L)}">{LR.IDX['ar'][0] if L=='ar' else LR.IDX['en'][0]}</a> · <a href="https://mostashar-bots.elmostashar-official.workers.dev/credits" rel="noopener">المصادر والشكر</a></p><p class="credit">{E(CREDIT.get(L,CREDIT["en"]))}</p></footer>
+<footer><div class="soc">{soc}</div><p class="rights">{t['rights']}</p><p>{E(BRAND[L])}</p><p class="flinks"><a href="{fn('terms.html',L)}">{LEGAL[L][0]}</a> · <a href="{fn('privacy.html',L)}">{LEGAL[L][1]}</a> · <a href="{fn('legal.html',L)}">{LR.IDX['ar'][0] if L=='ar' else LR.IDX['en'][0]}</a> · <a href="/ar/terms-privacy/">الشروط وسياسة الخصوصية (استخدام المحتوى)</a> · <a href="https://mostashar-bots.elmostashar-official.workers.dev/credits" rel="noopener">المصادر والشكر</a></p><p class="credit">{E(CREDIT.get(L,CREDIT["en"]))}</p></footer>
 <script>window.MS={{copied:"{t['copied']}",lang:"{L}"}}</script><script src="{PREFIX}/app.js?v={VER}"></script><script src="{PREFIX}/listen.js?v={VER}"></script><script src="{PREFIX}/laws.js?v={VER}"></script><script src="{PREFIX}/store.js?v={VER}"></script><script src="{PREFIX}/ads.js?v={VER}" defer></script><script src="{PREFIX}/detail.js?v={VER}" defer></script><script src="{PREFIX}/search.js?v={VER}" defer></script><script data-goatcounter="https://elmostashar.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></body></html>'''
     return h
 
@@ -531,6 +532,27 @@ for _lp in (OUT + '/ar/index.html', OUT + '/ar/chat.html'):
             open(_lp, 'w', encoding='utf-8').write(_h)
     except OSError:
         pass
+
+
+# شروط وسياسة الخصوصية (استخدام المحتوى): published verbatim from src/notice-ar.md at /ar/terms-privacy/
+def _notice_html():
+    import html as _H
+    src=open('src/notice-ar.md',encoding='utf-8').read()
+    # the trailing "/start line" section is an instruction for the bots, not part of the public text
+    src=src.split('## سطر /start')[0].rstrip()
+    out=[];ul=False
+    def inl(s): return re.sub(r'\*\*(.+?)\*\*',r'<strong>\1</strong>',_H.escape(s))
+    for ln in src.split('\n'):
+        if ln.startswith('- '):
+            if not ul: out.append('<ul>');ul=True
+            out.append('<li>'+inl(ln[2:])+'</li>');continue
+        if ul: out.append('</ul>');ul=False
+        if ln.startswith('# '): out.append('<h1>'+inl(ln[2:])+'</h1>')
+        elif ln.startswith('## '): out.append('<h2>'+inl(ln[3:])+'</h2>')
+        elif ln.strip(): out.append('<p>'+inl(ln)+'</p>')
+    if ul: out.append('</ul>')
+    return '<article class="legal" dir="rtl" lang="ar">'+'\n'.join(out)+'</article>'
+page_at('ar','/terms-privacy/','الشروط وسياسة الخصوصية',_notice_html(),desc='الشروط وسياسة الخصوصية: استخدام المحتوى في تطوير المستشار')
 
 # المستشار فورم: standalone forms product (builder, public fill, responses)
 import forma as FO
