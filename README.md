@@ -119,6 +119,10 @@ The legal pages are drafted early since they block nothing.
   is deducted at source, and El Mostashar settles with each merchant on that merchant's chosen cadence
   (weekly or monthly).
 
+Merchant earnings accrue **daily at midnight** (12:00 AM) and the seller sees the balance build up in
+their account; the actual payout settlement stays weekly or monthly per the merchant's choice. The
+accrual is part of the seller dashboard scope, not only the terms.
+
 The terms describe both phases and the transition between them.
 
 ## Store as a multi-seller marketplace
