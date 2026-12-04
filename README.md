@@ -180,8 +180,10 @@ in the order he listed them:
 - ماسي (diamond)
 - Premium
 - Pro
+- Plus
+- Free
 
-The list may be incomplete - his voice note cut off. Order, and what each tier includes (storage, ad
+The list may still grow ("and so on"). Order, and what each tier includes (storage, ad
 share, features, price), are NOT specified yet. Do not invent limits or prices; ask when the plan work
 starts.
 
