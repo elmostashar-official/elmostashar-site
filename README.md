@@ -97,6 +97,18 @@ Carried over / housekeeping:
 - Store polish: cart empty state needs a "browse the store" link; the store landing heading still says
   "متجر التطبيقات" and should become "المتجر" once the real catalogue lands.
 
+## Three stores and platform terms
+
+The platform runs three separate stores, each with its own Arabic Terms of Service (بنود الخدمة) and
+Privacy Policy (سياسة الخصوصية) pages:
+
+1. **المتجر** - the main products store (videos, images, files, text, audio; delivery via the Telegram bot).
+2. **متجر الكتب** - the books store.
+3. **متجر التطبيقات والإضافات** - the apps and add-ons store.
+
+Platform commission on sales is 1-2%; the drafted terms state **2%** and the owner can adjust it.
+The legal pages are drafted early since they block nothing.
+
 ## Store as a multi-seller marketplace
 
 The community projects sell what they make (e.g. مدار's perfumes), so the store grows into a
