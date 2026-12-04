@@ -70,6 +70,17 @@ The owner wants Google-Play-shaped URLs, from two Play links he sent:
     /store/apps/details?id=<app-id>
     /store/apps/dev?id=<developer-id>
 
+**Per-surface mapping to match Google literally (owner, 2026-12-04) - awaiting his final go:**
+
+    app:        /store/apps/details?id=<id>          (no name in the path)
+    developer:  /store/apps/dev?id=<id>              (no name in the path)
+    book:       /store/books/details/<title>?id=<id> (title in the path)
+
+    audio/podcast and any other surface: same rule as books - name in the path, id in the query.
+    Articles: /ar/blog/<slug>?id=<id> (already live and verified).
+
+Old shapes keep redirecting: /ar/store/<slug>, /ar/store/p-<id>, /ar/post-<slug>, /ar/blog/<slug>.html.
+
 **Status: on hold, superseded (2026-12-04).** First shape confirmed by the owner was a readable Latin
 slug in the query: `/store/apps/details?id=mostashar-notes`, `/store/apps/dev?id=ahmed-samy`. He then
 sent a Google Play Books link, where the readable name sits in the path and a short id sits in the
