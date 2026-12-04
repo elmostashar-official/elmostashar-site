@@ -203,7 +203,11 @@ Queued after videos tab phase 1.
 
 ## Scaling to a million articles (and ten million)
 
-The owner's target is a million articles, with ten million mentioned. The current architecture cannot
+**Decision (owner, 4 December 2026): stay on the free tier, target 50,000 articles (up to 100,000
+allowed), and move up only when we actually cross it. Postgres is required, so it is built from day one
+rather than bolted on later.**
+
+The long-range target is a million articles, with ten million mentioned. The current architecture cannot
 get there: the build emits one static file per article per language, so 1,000 articles are already 9,000
 article files inside a 15,038-file, 240MB deployment. A million articles would be roughly nine million
 files, and a Pages deployment tops out far below that.
@@ -231,6 +235,33 @@ Migration stages, with the current 1,000 articles working throughout:
 3. Stop emitting article pages from the build; keep a small set of pre-rendered pages as cache warmers.
 4. Move listing, search and sitemaps to dynamic.
 5. Only then raise the corpus size.
+
+### What breaks first on the way to 50,000
+
+In the order it actually happens:
+
+1. **The static build, at about 2,000 articles.** Nine language shells per article means 2,000 articles is
+   ~18,000 files before anything else is counted, and a Pages deployment tops out there. This is the first
+   wall and it is far below 50,000 - which is exactly why the migration starts now and not at 40,000.
+2. **The git repository and build time.** `public/` is committed, so every article adds weight to the repo
+   and time to every build.
+3. **The database size**, at roughly 100,000 articles: 4KB of text each plus the full-text index lands
+   around 500MB, which is the free Supabase ceiling. At 50,000 we sit near 250-300MB and are fine.
+4. **Workers requests**, if traffic grows: the free plan is 100,000 requests/day. Search crawlers on a
+   large corpus can consume that on their own.
+5. **Search latency** last: Postgres full-text is comfortable at 50,000 rows and gets slow in the hundreds
+   of thousands.
+
+### The idle-pause risk (free tier)
+
+Supabase pauses a free project after a week without activity (https://supabase.com/pricing). A paused
+database is a dead article site, so this is a real availability risk, not a footnote. Handling:
+
+- A scheduled Worker cron does a trivial read once a day. Cron triggers are free and the query is tiny, so
+  the project never goes a week idle.
+- If the database is unreachable anyway, article routes serve a cached copy or a clean fallback page with
+  the static shell, never a raw error - the site stays browsable.
+- The admin side shows database status, so a pause or a quota stop is visible instead of silent.
 
 ### What the ceiling and the cost look like
 
