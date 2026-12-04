@@ -109,6 +109,11 @@ Privacy Policy (سياسة الخصوصية) pages:
 Platform commission on sales is 1-2%; the drafted terms state **2%** and the owner can adjust it.
 The legal pages are drafted early since they block nothing.
 
+**Payout model (owner's rule: he has no involvement in anyone's money):** the seller is paid directly
+by the buyer (Vodafone Cash / InstaPay, as the store works today). The platform never holds seller
+funds and is a venue, not a payment intermediary. The 2% commission is settled between El Mostashar
+and the seller afterwards, periodically. The terms are drafted on that flow.
+
 ## Store as a multi-seller marketplace
 
 The community projects sell what they make (e.g. مدار's perfumes), so the store grows into a
