@@ -30,17 +30,23 @@
   function err(msg) { box.insertAdjacentHTML('beforeend', '<div class="msg bot"><div class="bub err">' + esc(msg) + '</div></div>'); box.scrollTop = box.scrollHeight; }
 
   var NOTICE_V = '2026-12-04.3';
+  async function tok() { var s = await sb.auth.getSession(); return s.data.session ? s.data.session.access_token : ''; }
+  async function wk(path, method, body) {
+    var r = await fetch(BOTS + path, { method: method || 'GET', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + (await tok()) }, body: body ? JSON.stringify(body) : undefined });
+    var j = null; try { j = await r.json(); } catch (e) {}
+    return { ok: r.ok, status: r.status, j: j };
+  }
   async function ensureConsent() {
-    var r = await sb.from('privacy_consents').select('version').eq('user_id', state.user.id).eq('version', NOTICE_V).maybeSingle();
-    if (r.error) { return true === false; }
-    if (r.data) return true;
+    var r = await wk('/chat/consent');
+    if (!r.ok || !r.j) return false;
+    if (r.j.consent === true && (!r.j.ver || r.j.v === r.j.ver)) return true;
     $('#app').hidden = true; $('#consent').hidden = false;
     return new Promise(function (resolve) {
       $('#agree-btn').onclick = async function () {
         if (!$('#agree').checked) { $('#consent-msg').textContent = 'لازم تعلّم على الموافقة الأول.'; return; }
         $('#consent-msg').textContent = 'بيحفظ…';
-        var ins = await sb.from('privacy_consents').insert({ user_id: state.user.id, version: NOTICE_V });
-        if (ins.error && ins.error.code !== '23505') { $('#consent-msg').textContent = 'مقدرتش أحفظ موافقتك. جرّب تاني.'; return; }
+        var p = await wk('/chat/consent', 'POST', { agree: true });
+        if (!p.ok) { $('#consent-msg').textContent = 'مقدرتش أحفظ موافقتك. جرّب تاني.'; return; }
         $('#consent').hidden = true; $('#app').hidden = false; resolve(true);
       };
     });
@@ -177,21 +183,28 @@
     } else { state.rec.stop(); }
   });
 
-  /* privacy settings: training opt-out (table privacy_prefs, own row only) */
+  /* privacy settings: the worker (/chat/privacy) is the single source of truth */
   var setBtn = $('#set-btn'), setBox = $('#settings'), opt = $('#optout'), optMsg = $('#opt-msg');
   if (setBtn) setBtn.addEventListener('click', async function () {
     setBox.hidden = false; optMsg.textContent = '';
     if (!state.user) { optMsg.textContent = 'ادخل الأول عشان تغيّر الإعداد.'; opt.disabled = true; return; }
     opt.disabled = false;
-    var r = await sb.from('privacy_prefs').select('training_opt_out').eq('user_id', state.user.id).maybeSingle();
-    opt.checked = !(r.data && r.data.training_opt_out);
+    var r = await wk('/chat/privacy');
+    if (r.ok && r.j && typeof r.j.train === 'boolean') opt.checked = r.j.train; else optMsg.textContent = 'مقدرتش أقرأ الإعداد دلوقتي. جرّب تاني بعد شوية.';
   });
   if ($('#set-close')) $('#set-close').addEventListener('click', function () { setBox.hidden = true; });
   if (opt) opt.addEventListener('change', async function () {
     optMsg.textContent = 'بيحفظ…';
-    var r = await sb.from('privacy_prefs').upsert({ user_id: state.user.id, training_opt_out: !opt.checked, updated_at: now() });
-    if (r.error) { opt.checked = !opt.checked; optMsg.textContent = 'مقدرتش أحفظ الإعداد. جرّب تاني بعد شوية.'; return; }
+    var r = await wk('/chat/privacy', 'POST', { train: opt.checked });
+    if (!r.ok) { opt.checked = !opt.checked; optMsg.textContent = 'مقدرتش أحفظ الإعداد. جرّب تاني بعد شوية.'; return; }
     optMsg.textContent = opt.checked ? 'تمام. بياناتك ممكن تتستخدم في تحسين المستشار زي الأصل.' : 'تمام. بياناتك مش هتتستخدم في التدريب.';
+  });
+  var delBtn = $('#del-data');
+  if (delBtn) delBtn.addEventListener('click', async function () {
+    if (!confirm('تمسح بياناتك المحفوظة؟ مفيش رجوع.')) return;
+    optMsg.textContent = 'بيمسح…';
+    var r = await wk('/chat/privacy', 'POST', { delete: true });
+    optMsg.textContent = r.ok ? 'طلب المسح اتسجّل.' : 'مقدرتش أنفّذ المسح دلوقتي. جرّب تاني.';
   });
 
   /* auth gate */

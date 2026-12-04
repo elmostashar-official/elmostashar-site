@@ -555,7 +555,7 @@ def _notice_html():
     import html as _H
     src=open('src/notice-ar.md',encoding='utf-8').read()
     # the trailing "/start line" section is an instruction for the bots, not part of the public text
-    src=src.split('## سطر /start')[0].rstrip()+'\n\nإصدار النص: '+open('src/notice_version.txt').read().strip()
+    src=src.split('## سطر /start')[0].rstrip().replace('__V__',open('src/notice_version.txt').read().strip())
     out=[];ul=False
     def inl(s): return re.sub(r'\*\*(.+?)\*\*',r'<strong>\1</strong>',_H.escape(s))
     for ln in src.split('\n'):

@@ -112,6 +112,7 @@ header a,header button{color:#fff;background:rgba(255,255,255,.14);border:0;bord
   <div class="card" style="max-width:420px;margin:16px"><h2>إعدادات الخصوصية</h2>
   <label style="display:flex;gap:10px;align-items:flex-start;color:var(--ink)"><input id="optout" type="checkbox" checked style="width:auto;margin:6px 0 0"><span>استخدام بياناتي في تحسين المستشار<br><span class="note">مفعّل افتراضيًا. لو شلت العلامة، بياناتك بتتشال من مجموعة التدريب ومتتضافش ليها.</span></span></label>
   <p class="note" id="opt-msg"></p>
+  <p><button class="btn ghost small" type="button" id="del-data">امسح بياناتي</button></p>
   <p class="note"><a href="/ar/terms-privacy/">الشروط وسياسة الخصوصية</a></p>
   <div class="row"><button class="btn" type="button" id="set-close">تمام</button></div></div>
 </div>
@@ -153,7 +154,7 @@ def manifest():
 
 def sw():
     return '''/* المستشار service worker: an app shell that opens without a connection. */
-const CACHE = 'ms-v1';
+const CACHE = 'ms-v2';
 const SHELL = ['/ar/chat', '/ar/chat.html', '/offline.html', '/chat.js', '/icons/icon-192.png', '/icons/icon-512.png', '/manifest.webmanifest'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL).catch(() => {})).then(() => self.skipWaiting()));
@@ -166,7 +167,7 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;
-  if (req.mode === 'navigate') {
+  if (req.mode === 'navigate' || url.pathname === '/chat.js') {
     e.respondWith(fetch(req).then(r => { const cp = r.clone(); caches.open(CACHE).then(c => c.put(req, cp)); return r; })
       .catch(() => caches.match(req).then(m => m || caches.match('/offline.html'))));
     return;
