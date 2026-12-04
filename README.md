@@ -154,6 +154,16 @@ accrual is part of the seller dashboard scope, not only the terms.
 
 The terms describe both phases and the transition between them.
 
+## Open publishing on the blog
+
+The blog becomes open publishing: anyone can create an account and publish their own articles on the
+El Mostashar blog, not only the owner. Scope:
+
+- Author accounts, and an article editor / dashboard per author.
+- Author attribution on every article.
+- Moderation: **open decision for the owner** - review before publish, or publish-then-report. He did
+  not specify it; do not decide it silently, ask when the blog work starts.
+
 ## Legal coverage across the platform
 
 The legal pages are not only for the stores. Every product and service we run needs its own Arabic
