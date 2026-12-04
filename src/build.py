@@ -532,6 +532,15 @@ for _lp in (OUT + '/ar/index.html', OUT + '/ar/chat.html'):
     except OSError:
         pass
 
+# المستشار فورم: standalone forms product (builder, public fill, responses)
+import forma as FO
+for _rel, _html in (('ar/forma/index.html', FO.index()), ('ar/forma/build/index.html', FO.build()),
+                    ('ar/forma/f/index.html', FO.fill()), ('ar/forma/r/index.html', FO.responses())):
+    _p = OUT + '/' + _rel
+    os.makedirs(os.path.dirname(_p), exist_ok=True)
+    open(_p, 'w', encoding='utf-8').write(_html)
+_sh.copy('src/static/forma.js', OUT)
+
 # hosted site: أثرها, served from our own infrastructure at /atharha/
 for _rel, _html in ATH.pages():
     _p = OUT + '/' + _rel
