@@ -99,8 +99,11 @@ Carried over / housekeeping:
 
 ## Three stores and platform terms
 
-The platform runs three separate stores, each with its own Arabic Terms of Service (بنود الخدمة) and
-Privacy Policy (سياسة الخصوصية) pages:
+The platform runs three separate stores. The legal pages are **per account type**, so there are six in
+total - مطور (developer), ناشر (publisher) and تاجر (merchant), each with its own Arabic Terms of
+Service (بنود الخدمة) and Privacy Policy (سياسة الخصوصية):
+
+The three stores:
 
 1. **المتجر** - the main products store (videos, images, files, text, audio; delivery via the Telegram
    bot). Seller account type: **حساب تاجر** (merchant).
