@@ -99,9 +99,10 @@ Carried over / housekeeping:
 
 ## Three stores and platform terms
 
-The platform runs three separate stores. The legal pages are **per account type**, so there are six in
-total - مطور (developer), ناشر (publisher) and تاجر (merchant), each with its own Arabic Terms of
-Service (بنود الخدمة) and Privacy Policy (سياسة الخصوصية):
+The platform runs three separate stores. The legal pages are **per account type plus the buyer**, so
+there are eight in total - مطور (developer), ناشر (publisher), تاجر (merchant) and المستخدم/المشتري
+(buyer/visitor) - each with its own Arabic Terms of Service (بنود الخدمة) and Privacy Policy
+(سياسة الخصوصية):
 
 The three stores:
 
