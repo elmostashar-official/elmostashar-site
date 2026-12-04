@@ -97,6 +97,13 @@ Carried over / housekeeping:
 - Store polish: cart empty state needs a "browse the store" link; the store landing heading still says
   "متجر التطبيقات" and should become "المتجر" once the real catalogue lands.
 
+## Store as a multi-seller marketplace
+
+The community projects sell what they make (e.g. مدار's perfumes), so the store grows into a
+marketplace: each seller gets a page on the El Mostashar store plus its own admin dashboard - manage
+products, view sales and orders - scoped to that seller. Seller pages and the per-seller dashboard
+are queued after المستشار فورم.
+
 ## Hosting platform (strategic direction)
 
 El Mostashar will host websites for others. The academy rebuild is the first hosted site and the
@@ -115,4 +122,7 @@ Upcoming hosted sites (names confirmed by the owner; content briefs below, no bu
 - **اتوم** - the technical arm of اثرها (the tech entity behind the women's-empowerment work).
 - **كنوز الـ27** - a national initiative spreading archaeological and cultural awareness among young
   people and youth.
+- **مدار** - a community project like اثرها but based in Cairo (اثرها works in 6th of October / Giza).
+  Teaches perfume-making to blind women and mothers of people with disabilities; the women make and
+  sell the perfumes.
 - **نوت يارو** - brief still pending from the owner.
