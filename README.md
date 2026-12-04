@@ -154,6 +154,20 @@ accrual is part of the seller dashboard scope, not only the terms.
 
 The terms describe both phases and the transition between them.
 
+## Legal coverage across the platform
+
+The legal pages are not only for the stores. Every product and service we run needs its own Arabic
+Terms of Service, Privacy Policy and User Agreement:
+
+1. Hosted websites (the hosting platform).
+2. The AI service.
+3. The Telegram bots.
+4. المستشار فورم (the forms product).
+5. The messaging app (the WhatsApp alternative).
+6. The videos platform.
+
+Plus anything else added later. All draftable early, they block nothing.
+
 ## Store as a multi-seller marketplace
 
 The community projects sell what they make (e.g. مدار's perfumes), so the store grows into a
