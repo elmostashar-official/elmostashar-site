@@ -588,4 +588,27 @@ The group around the owner's community work:
   (any endpoint + key in settings.storage). Swap without touching the admin UI.
 - Public routes: /atharha/p/?s=<slug>, /atharha/a/?s=<slug>, /atharha/u/<author-slug>.
   Pretty /atharha/p/<slug> needs a Pages Function; _redirects rewrites drop the path segment.
-- Open: render DB products on /atharha/products.html and on /ar/seller-atharha-merchant.
+- Live product lists: /atharha/products.html and /ar/seller-atharha-merchant render DB products.
+- Open: pretty /atharha/p/<slug> (Pages Function); articles list on the /atharha/ index.
+
+## Chat PWA (live)
+
+- Screen: https://elmostashar.pages.dev/ar/chat (sign-in required; src/chat.py, src/static/chat.js).
+- PWA: /manifest.webmanifest (المستشار, standalone), /sw.js (offline shell /offline.html),
+  icons in /icons/ (192/512/maskable from base.svg). beforeinstallprompt fires; install prompt in Arabic.
+- API contract (parent): POST https://mostashar-bots.elmostashar-official.workers.dev/chat
+  (Bearer Supabase token, {conversation_id?, text, attachments?}) -> {conversation_id, reply};
+  GET /chat/history. The UI renders the server's reply only; it never fakes one.
+- State: /chat returns 403 {"error":"waitlist"} for our test account - bots-worker side gates access.
+  A real conversation screenshot needs an accepted account.
+- Storage: Supabase bucket `chat-uploads`, per-user write policy (folder = auth.uid()), public read.
+
+## Desktop app listings (live)
+
+- Windows: https://elmostashar.pages.dev/ar/store/apps/details?id=mostashar-desktop
+  (currently 0.3, file /dl/MostasharDesktop-0.3.exe on the bots worker; previous version kept as a
+  secondary ghost button via old_file/old_label in src/products.json).
+- Linux: details?id=mostashar-desktop-linux (/dl/MostasharDesktop-0.3-linux).
+- Rules (parent): no publisher/developer in the URL path, no Microsoft-signing claims, SmartScreen
+  stated plainly in Arabic (warnbox), no Android listing.
+- Open: real-window screenshots (window + step log) need the running app.
