@@ -182,6 +182,34 @@ Scope:
 
 **Moderation policy - CONFIRMED by the owner:** publish first, enforce after.
 
+## Podcast platform
+
+A podcast platform parallel to the videos platform: browse shows and episodes, play, follow. Our own
+podcast is the first show; it opens to others later the same way the videos platform is planned.
+Queued after videos tab phase 1.
+
+## Storage proposal: a Telegram channel as the file backend
+
+The owner's proposal for the archive and large files: keep files in a Telegram channel through a bot
+that sends and receives them, to save storage cost. Recorded as HIS proposal, not adopted.
+
+Assessment (checked 4 December 2026):
+
+- **Size limits.** The cloud Bot API lets a bot download files of up to 20 MB (getFile) and upload files
+  of up to 50 MB (sendDocument). Unlimited downloads and 2000 MB uploads need a self-hosted local Bot API
+  server, which means running a server - not free-tier friendly.
+  Sources: https://core.telegram.org/bots/api/methods/getfile.md,
+  https://core.telegram.org/bots/api/methods/senddocument.md, https://core.telegram.org/bots/faq/
+- **Durability.** A channel is not storage: no SLA, no backup, no restore, and Telegram can remove content
+  or a channel without notice. Losing the channel loses the archive.
+- **Terms risk.** Using the platform as a file backend is outside its intended use and the terms need a
+  lawyer's read, not ours. A channel takedown would take every file with it.
+- **User-uploaded content.** A bad fit. We would be holding other people's files in a channel under our
+  account, with no access control, no audit trail, and full liability for whatever is uploaded.
+- **Recommendation:** do not use Telegram as the primary store. For cheap object storage, R2 is the right
+  shape (free tier, no egress fees - check the current limits before relying on them). Telegram could at
+  most be a secondary mirror for our own public files.
+
 ## Unscoped idea: an archive
 
 The owner wants "something like Internet Archive". No scope yet - it could be an archive of our own
