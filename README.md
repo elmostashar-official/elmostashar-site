@@ -65,25 +65,22 @@ the order reaches the bot (Vodafone Cash / InstaPay); no card gateway yet.
 
 ## Pending work
 
-Queue, in order (owner-confirmed):
+Queue, in the owner's order (4 December 2026):
 
-1. **Article listen button** - an "استمع" button on every article page. Gemini TTS, audio generated on
-   demand and cached (KV or R2), wired through the Worker `/web/listen` route. Part of the article
-   template, so all 1000 articles get it at once.
-2. **Laws library** - core Egyptian law PDFs, in-page PDF.js reader + download, Arabic, matching the
-   site look.
-3. **Videos tab, phase 1** - our own videos, including the ملزمة explainer series (YouTube channel
-   UCd4skujrzLDjp8PbAE0wLA). Phase 2 is a design report only, no build.
-4. **Academy analysis** - https://mostafamahmoudacademy.web.app/ (Mostafa Mahmoud Academy, Firebase).
-   Inventory, confirm it is the owner's own project, and a concrete plan for the rebuild under El
-   Mostashar. Extract the complete معادلات (French-equivalency for law students) offering from the
-   site itself: what it is, structure, pricing, how students register.
-5. **المستشار فورم** - our own Google Forms, a standalone El Mostashar product: anyone creates a form,
-   shares a link, collects responses, admin views/exports them. Supabase tables + the accounts system.
-   Mobile-first Arabic, own platform section.
-6. **Catalogue** - replace the 3 draft products with the owner's real catalogue and prices (drafts
-   currently read "السعر عند الطلب"). `src/products.json` is the single source of truth for both the
-   site and the bots agent.
+1. **Videos tab, phase 1** - live. Our own videos from the channel, embedded in place, plus the podcast
+   episodes. Phase 2 is a design report only, no build.
+2. **The أحمد سامي site and its pages** - his hosted site, his developer account and developer page on the
+   apps store, and his publisher page on the books store.
+3. **The three stores** - المتجر (products), متجر الكتب (books), متجر التطبيقات والإضافات (apps and
+   add-ons), with per-store seller accounts, seller dashboards, categories, ratings and reviews,
+   shareable products, free listings, and the multi-seller marketplace.
+4. **المستشار فورما** - our own Google Forms as a standalone product. (Position relative to the stores is
+   being confirmed with the owner; built after them until he says otherwise.)
+5. Everything else after that: laws library expansion, academy site, blog open publishing, hosting,
+   ads, plans.
+
+Not droppable: the **database migration** has to land before about 2,000 articles - see the scaling
+section. Laws library, listen button and legal pages are already live.
 
 Carried over / housekeeping:
 
