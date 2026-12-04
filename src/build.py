@@ -72,7 +72,7 @@ for _f in __import__('glob').glob('src/downloads/*.pdf'):
 _os.makedirs(OUT+'/covers',exist_ok=True)
 for _f in __import__('glob').glob('src/covers/*.jpg'):
     shutil.copy(_f,OUT+'/covers')
-for _f in ('detail.js','search.js'):
+for _f in ('detail.js','search.js','atharha-admin.js','atharha-public.js'):
     shutil.copy('src/static/'+_f,OUT)
 for _L in LANGS:
     try: _os.remove(OUT+f'/{_L}/store/books.html')
@@ -496,6 +496,7 @@ for _L in LANGS:
 
 
 # redirect map last, so it contains every route registered above
+_rl += ATH.redirects()
 open(OUT+'/_redirects','w',encoding='utf-8').write('\n'.join(dict.fromkeys(_rl))+'\n')
 
 
