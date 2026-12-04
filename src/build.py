@@ -6,6 +6,7 @@ from icons import *
 from content import *
 import store as ST
 import laws as LW
+import legal_roles as LR
 import account as AC
 import ai as AI
 from lang import LANGS
@@ -100,7 +101,7 @@ def page(L,name,title,body,desc=None,kind='website',ld=None,canon=None):
 <header class="top"><div class="bar"><a class="logo" href="{fn('index.html',L)}"><span class="mark">{'م' if L in ('ar','fa') else 'M'}</span><span>{t['name']}</span></a>
 <form class="sbox" action="{fn('search.html',L)}" method="get"><input type="search" name="q" placeholder="{t['ph']}" aria-label="{t['search']}"><button>{t['search']}</button></form><div class="ctrl">{sw}</div></div><nav class="main">{nav}</nav></header>
 <main>{body}</main>
-<footer><div class="soc">{soc}</div><p class="rights">{t['rights']}</p><p>{E(BRAND[L])}</p><p class="flinks"><a href="{fn('terms.html',L)}">{LEGAL[L][0]}</a> · <a href="{fn('privacy.html',L)}">{LEGAL[L][1]}</a></p><p class="credit">{E(CREDIT.get(L,CREDIT["en"]))}</p></footer>
+<footer><div class="soc">{soc}</div><p class="rights">{t['rights']}</p><p>{E(BRAND[L])}</p><p class="flinks"><a href="{fn('terms.html',L)}">{LEGAL[L][0]}</a> · <a href="{fn('privacy.html',L)}">{LEGAL[L][1]}</a> · <a href="{fn('legal.html',L)}">{LR.IDX['ar'][0] if L=='ar' else LR.IDX['en'][0]}</a></p><p class="credit">{E(CREDIT.get(L,CREDIT["en"]))}</p></footer>
 <script>window.MS={{copied:"{t['copied']}",lang:"{L}"}}</script><script src="{PREFIX}/app.js?v={VER}"></script><script src="{PREFIX}/listen.js?v={VER}"></script><script src="{PREFIX}/laws.js?v={VER}"></script><script src="{PREFIX}/store.js?v={VER}"></script><script data-goatcounter="https://elmostashar.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></body></html>'''
     write(L,name,h)
 def share(L,name,title):
@@ -230,6 +231,25 @@ for L in LANGS:
               f'<p>{E(x["d"][L] if L in x["d"] else x["d"]["en"])}</p>{reader}<p class="meta">{srcl}</p></article>')
         page(L,'laws-'+x['id']+'.html',x['t']['ar'],body,x['d']['ar'])
         S[L].append(dict(t=x['t']['ar'],u=fn('laws-'+x['id']+'.html',L),k=t['section'],y=''))
+    # legal pages per account type: 4 roles x (terms, privacy)
+    it, il = LR.IDX['ar'] if L=='ar' else LR.IDX['en']
+    rows=''
+    for rk in ('merchant','publisher','developer','buyer'):
+        rn=LR.ROLES[rk]['ar'] if L=='ar' else LR.ROLES[rk]['en']
+        rows+=(f'<article class="lawcard"><h3>{E(rn)}</h3><p class="lawact">'
+               f'<a class="btn" href="{fn("legal-"+rk+"-terms.html",L)}">{"بنود الخدمة" if L=="ar" else "Terms of Service"}</a> '
+               f'<a class="btn ghost" href="{fn("legal-"+rk+"-privacy.html",L)}">{"سياسة الخصوصية" if L=="ar" else "Privacy Policy"}</a></p></article>')
+    page(L,'legal.html',it,f'<h1>{E(it)}</h1><p class="lead">{E(il)}</p><div class="lawgrid">{rows}</div><p class="meta">{LR.UPD["ar"] if L=="ar" else LR.UPD["en"]}</p>')
+    S[L].append(dict(t=it,u=fn('legal.html',L),k=t['section'],y=''))
+    for rk in ('merchant','publisher','developer','buyer'):
+        for which in ('terms','privacy'):
+            tt=LR.title(L,rk,which); blocks=LR.T(L,rk,which)
+            secs=''.join(f'<h2>{E(h)}</h2><p>{E(b)}</p>' for h,b in blocks)
+            body=(f'<article class="art" lang="{"ar" if L=="ar" else "en"}" dir="{"rtl" if L=="ar" else "ltr"}">'
+                  f'<nav class="crumb"><a href="{home}">{t["home"]}</a> / <a href="{fn("legal.html",L)}">{E(it)}</a></nav>'
+                  f'<h1>{E(tt)}</h1><p class="meta">{LR.UPD["ar"] if L=="ar" else LR.UPD["en"]}</p>{secs}</article>')
+            page(L,'legal-'+rk+'-'+which+'.html',tt,body,tt)
+            S[L].append(dict(t=tt,u=fn('legal-'+rk+'-'+which+'.html',L),k=t['section'],y=''))
     # assistive sections
     for key,sec in SECTIONS.items():
         rows=''
