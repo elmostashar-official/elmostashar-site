@@ -58,6 +58,8 @@ T = {
     'ar': {
         'store': 'المتجر',
         'books': 'متجر الكتب',
+        'other_platform': 'منصات تانية',
+        'appsintro': 'تطبيقات وإضافات للمستشار على ويندوز ولينكس وأندرويد. الإضافات والامتدادات نوع لوحده.',
         'empty': 'مفيش منتجات منشورة هنا لسه. أول ما ينزل منتج هيظهر في المكان ده.',
         'booksintro': 'كتب ومراجع قانونية بصيغة PDF، تنزيل فوري بعد الطلب. حسابات الناشرين منفصلة عن المتجر الرئيسي.',
         'apps': 'التطبيقات',
@@ -227,6 +229,25 @@ def product_body(L, p, fn):
 <p>{E(t(L, "delivery_note"))}</p>
 <p class="note">{E(t(L, "pay_note"))}</p>
 </article>'''
+
+
+PLATFORMS = {'windows': 'ويندوز', 'linux': 'لينكس', 'android': 'أندرويد'}
+PLATFORM_ORDER = ('windows', 'linux', 'android')
+
+
+def apps_body(L, fn, products=None):
+    """Apps store body: one section per platform (Windows, Linux, Android)."""
+    items = products if products is not None else [p for p in PRODUCTS if p.get('kind') == 'app']
+    out = []
+    for plat in PLATFORM_ORDER:
+        group = [p for p in items if (p.get('platform') or '').lower() == plat]
+        label = PLATFORMS[plat]
+        body = store_index_body(L, fn, group) if group else f'<p class="note">{E(t(L, "empty"))}</p>'
+        out.append(f'<section class="platsec" id="{plat}"><h2>{E(label)}</h2>{body}</section>')
+    other = [p for p in items if (p.get('platform') or '').lower() not in PLATFORM_ORDER]
+    if other:
+        out.append('<section class="platsec" id="other"><h2>' + E(t(L, 'other_platform')) + '</h2>' + store_index_body(L, fn, other) + '</section>')
+    return ''.join(out)
 
 
 def cart_body(L, fn):

@@ -2,7 +2,7 @@
   "version": 1,
   "updated": "2026-12-04",
   "currency": "EGP",
-  "note": "Single source of truth for El Mostashar products. Edit this file, rebuild, and both the site and the Telegram store bot pick it up. price is in EGP; null means price on request (the bot quotes the final price).",
+  "note": "Single source of truth for El Mostashar products. Edit this file, rebuild, and both the site and the Telegram store bot pick it up. price is in EGP; null means price on request (the bot quotes the final price). App products carry platform: windows|linux|android. kind 'app' = app, kind 'ext' = add-on/extension (its own kind, not a sub-type).",
   "products": [
     {
       "id": "civil-law-notes",

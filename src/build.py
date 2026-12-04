@@ -188,7 +188,8 @@ for L in LANGS:
             continue
         want={'apps':('app',),'extensions':('ext',)}.get(s,())
         prods=[x for x in ST.PRODUCTS if (x.get('kind') or '') in want] if want else ST.PRODUCTS
-        sbody=f'<h1>{n}</h1><p>{d}</p>'+ST.store_index_body(L,fn,prods)+f'<p class="note"><a href="{fn("cart.html",L)}">{ST.t(L,"cart")}</a></p>'
+        _idx = ST.apps_body(L,fn,prods) if s=='apps' else ST.store_index_body(L,fn,prods)
+        sbody=f'<h1>{n}</h1><p>{d}</p>'+_idx+f'<p class="note"><a href="{fn("cart.html",L)}">{ST.t(L,"cart")}</a></p>'
         page(L,f'{s}.html',n,sbody); S[L].append(dict(t=n,u=fn(f'{s}.html',L),k=t['section'],y=''))
     for _p in ST.PRODUCTS:
         page(L,f'p-{_p["id"]}.html',ST.pick(_p['title'],L),ST.product_body(L,_p,fn),desc=ST.pick(_p['desc'],L),kind='product')
