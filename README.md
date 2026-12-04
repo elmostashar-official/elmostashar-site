@@ -65,15 +65,52 @@ the order reaches the bot (Vodafone Cash / InstaPay); no card gateway yet.
 
 ## Pending work
 
-1. Replace the 3 draft products in `src/store.py` (`PRODUCTS`) with the user's real catalogue and
-   prices. Drafts currently read "السعر عند الطلب".
-2. Accounts system (Supabase): phone identity verified through the Telegram bot, then Google, then
-   X sign-in. Schema must carry membership tiers: `waitlist`, `free`, `paid`, `gifted` (giftable),
-   paid optional, free tier ad-supported (ad serving later). The bots agent needs: project URL,
-   service-role key (vault), site origin for CORS, and a test auth user id.
-3. Render: manual deploy from its dashboard (auto-deploy off).
-4. InfinityFree: full FTP refresh after big template changes (`python3 deploy-infinityfree.py`,
-   run it in batches; it resumes from `.ftp_done.txt`).
-5. Netlify: dead until credits are added; do not spend money on it.
-6. Store polish: cart empty state needs a "browse the store" link; the store landing heading still
-   says "متجر التطبيقات" and should become "المتجر" once the real catalogue lands.
+Queue, in order (owner-confirmed):
+
+1. **Article listen button** - an "استمع" button on every article page. Gemini TTS, audio generated on
+   demand and cached (KV or R2), wired through the Worker `/web/listen` route. Part of the article
+   template, so all 1000 articles get it at once.
+2. **Laws library** - core Egyptian law PDFs, in-page PDF.js reader + download, Arabic, matching the
+   site look.
+3. **Videos tab, phase 1** - our own videos, including the ملزمة explainer series (YouTube channel
+   UCd4skujrzLDjp8PbAE0wLA). Phase 2 is a design report only, no build.
+4. **Academy analysis** - https://mostafamahmoudacademy.web.app/ (Mostafa Mahmoud Academy, Firebase).
+   Inventory, confirm it is the owner's own project, and a concrete plan for the rebuild under El
+   Mostashar. Extract the complete معادلات (French-equivalency for law students) offering from the
+   site itself: what it is, structure, pricing, how students register.
+5. **المستشار فورم** - our own Google Forms, a standalone El Mostashar product: anyone creates a form,
+   shares a link, collects responses, admin views/exports them. Supabase tables + the accounts system.
+   Mobile-first Arabic, own platform section.
+6. **Catalogue** - replace the 3 draft products with the owner's real catalogue and prices (drafts
+   currently read "السعر عند الطلب"). `src/products.json` is the single source of truth for both the
+   site and the bots agent.
+
+Carried over / housekeeping:
+
+- Accounts system (Supabase): phone identity verified through the Telegram bot, then Google, then
+  X sign-in. Schema carries membership tiers: `waitlist`, `free`, `paid`, `gifted`, paid optional,
+  free tier ad-supported (ad serving later).
+- Render: manual deploy from its dashboard (auto-deploy off).
+- Netlify: dead, no credits. Do not spend money on it. InfinityFree and surge.sh are out of the mirror
+  rotation; the live mirrors are Cloudflare Pages (`elmostashar.pages.dev`, canonical) and
+  `elmostashar-official.github.io`.
+- Store polish: cart empty state needs a "browse the store" link; the store landing heading still says
+  "متجر التطبيقات" and should become "المتجر" once the real catalogue lands.
+
+## Hosting platform (strategic direction)
+
+El Mostashar will host websites for others. The academy rebuild is the first hosted site and the
+template for the rest:
+
+- **Budget:** keep each hosted site under 50MB (100MB absolute ceiling).
+- **Architecture:** keep builds host-agnostic so moving a site onto our own infrastructure is a
+  deploy step, not a rewrite.
+- **Owner admin panel:** every hosted site gets one, scoped to that site - the owner logs in and
+  publishes/edits content and manages the site without us. Reusable capability, not a one-off.
+
+Upcoming hosted sites (names confirmed by the owner; content direction still to come, no build yet):
+
+- اثارها
+- كنوز الـ27
+- نوت يارو
+- اتوم
