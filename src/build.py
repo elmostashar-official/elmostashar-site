@@ -9,6 +9,7 @@ import laws as LW
 import legal_roles as LR
 import sellers as SL
 import detail as DT
+import hosted_atharha as ATH
 import account as AC
 import ai as AI
 from lang import LANGS
@@ -496,3 +497,10 @@ for _L in LANGS:
 
 # redirect map last, so it contains every route registered above
 open(OUT+'/_redirects','w',encoding='utf-8').write('\n'.join(dict.fromkeys(_rl))+'\n')
+
+
+# hosted site: أثرها, served from our own infrastructure at /atharha/
+for _rel, _html in ATH.pages():
+    _p = OUT + '/' + _rel
+    os.makedirs(os.path.dirname(_p), exist_ok=True)
+    open(_p, 'w', encoding='utf-8').write(_html)

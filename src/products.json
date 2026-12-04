@@ -230,6 +230,60 @@
           "Laws reader"
         ]
       }
+    },
+    {
+      "id": "atharha-sample-1",
+      "kind": "craft",
+      "draft": true,
+      "seller": "atharha",
+      "price": null,
+      "title": {
+        "ar": "منتج يدوي مبدئي 1",
+        "en": "Handmade sample 1"
+      },
+      "desc": {
+        "ar": "منتج مبدئي لحد ما توصل القائمة الحقيقية من أثرها.",
+        "en": "Placeholder until Atharha sends the real list."
+      },
+      "features": {
+        "ar": [
+          "محتاج وصف حقيقي",
+          "محتاج صورة",
+          "محتاج سعر"
+        ],
+        "en": [
+          "Needs real description",
+          "Needs photo",
+          "Needs price"
+        ]
+      }
+    },
+    {
+      "id": "atharha-sample-2",
+      "kind": "craft",
+      "draft": true,
+      "seller": "atharha",
+      "price": null,
+      "title": {
+        "ar": "منتج يدوي مبدئي 2",
+        "en": "Handmade sample 2"
+      },
+      "desc": {
+        "ar": "منتج مبدئي لحد ما توصل القائمة الحقيقية من أثرها.",
+        "en": "Placeholder until Atharha sends the real list."
+      },
+      "features": {
+        "ar": [
+          "محتاج وصف حقيقي",
+          "محتاج صورة",
+          "محتاج سعر"
+        ],
+        "en": [
+          "Needs real description",
+          "Needs photo",
+          "Needs price"
+        ]
+      }
     }
   ]
 }

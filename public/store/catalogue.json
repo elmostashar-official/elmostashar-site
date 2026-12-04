@@ -4,7 +4,7 @@
   "currency": "EGP",
   "site": "https://elmostashar.pages.dev",
   "lang": "ja",
-  "count": 8,
+  "count": 10,
   "items": [
     {
       "id": "civil-law-notes",
@@ -283,6 +283,76 @@
       "cover": null,
       "download_url": null,
       "url": "https://elmostashar.web.app/ja/store/apps/details?id=mostashar-app"
+    },
+    {
+      "id": "atharha-sample-1",
+      "kind": "craft",
+      "store": "main",
+      "platform": null,
+      "title": {
+        "ar": "منتج يدوي مبدئي 1",
+        "en": "Handmade sample 1"
+      },
+      "description": {
+        "ar": "منتج مبدئي لحد ما توصل القائمة الحقيقية من أثرها.",
+        "en": "Placeholder until Atharha sends the real list."
+      },
+      "features": {
+        "ar": [
+          "محتاج وصف حقيقي",
+          "محتاج صورة",
+          "محتاج سعر"
+        ],
+        "en": [
+          "Needs real description",
+          "Needs photo",
+          "Needs price"
+        ]
+      },
+      "price": null,
+      "currency": "EGP",
+      "free": false,
+      "draft": true,
+      "seller": "atharha",
+      "pages": null,
+      "cover": null,
+      "download_url": null,
+      "url": "https://elmostashar.web.app/ja/store/atharha-sample-1"
+    },
+    {
+      "id": "atharha-sample-2",
+      "kind": "craft",
+      "store": "main",
+      "platform": null,
+      "title": {
+        "ar": "منتج يدوي مبدئي 2",
+        "en": "Handmade sample 2"
+      },
+      "description": {
+        "ar": "منتج مبدئي لحد ما توصل القائمة الحقيقية من أثرها.",
+        "en": "Placeholder until Atharha sends the real list."
+      },
+      "features": {
+        "ar": [
+          "محتاج وصف حقيقي",
+          "محتاج صورة",
+          "محتاج سعر"
+        ],
+        "en": [
+          "Needs real description",
+          "Needs photo",
+          "Needs price"
+        ]
+      },
+      "price": null,
+      "currency": "EGP",
+      "free": false,
+      "draft": true,
+      "seller": "atharha",
+      "pages": null,
+      "cover": null,
+      "download_url": null,
+      "url": "https://elmostashar.web.app/ja/store/atharha-sample-2"
     }
   ]
 }

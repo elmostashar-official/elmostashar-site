@@ -132,6 +132,38 @@
       "price_egp": 0,
       "currency": "EGP",
       "url": "https://elmostashar.pages.dev/fa/store/mostashar-app"
+    },
+    {
+      "id": "atharha-sample-1",
+      "kind": "craft",
+      "deliverable": "text",
+      "draft": true,
+      "title": "منتج يدوي مبدئي 1",
+      "description": "منتج مبدئي لحد ما توصل القائمة الحقيقية من أثرها.",
+      "features": [
+        "محتاج وصف حقيقي",
+        "محتاج صورة",
+        "محتاج سعر"
+      ],
+      "price_egp": null,
+      "currency": "EGP",
+      "url": "https://elmostashar.pages.dev/fa/store/atharha-sample-1"
+    },
+    {
+      "id": "atharha-sample-2",
+      "kind": "craft",
+      "deliverable": "text",
+      "draft": true,
+      "title": "منتج يدوي مبدئي 2",
+      "description": "منتج مبدئي لحد ما توصل القائمة الحقيقية من أثرها.",
+      "features": [
+        "محتاج وصف حقيقي",
+        "محتاج صورة",
+        "محتاج سعر"
+      ],
+      "price_egp": null,
+      "currency": "EGP",
+      "url": "https://elmostashar.pages.dev/fa/store/atharha-sample-2"
     }
   ]
 }

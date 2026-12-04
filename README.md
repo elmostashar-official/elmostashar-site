@@ -531,6 +531,20 @@ marketplace: each seller gets a page on the El Mostashar store plus its own admi
 products, view sales and orders - scoped to that seller. Seller pages and the per-seller dashboard
 are queued after المستشار فورم.
 
+## Hosted site: أثرها (live 2026-12-04)
+
+Community project, hosted on our own infrastructure - no third-party platform.
+
+- Site: `/atharha/` -> index, products, about (الحكاية), contact. Its own header, footer and palette
+  (warm handmade look), not the main site's nav. Source `src/hosted_atharha.py`.
+- Seller page on the main products store: `/ar/seller-atharha-merchant`, account type حساب تاجر, with
+  two clearly marked placeholder products (`atharha-sample-1/2`, kind `craft` = منتج يدوي).
+- Every slot we do not have is a visible placeholder ("محتوى مبدئي - محتاج النص الحقيقي"), never
+  invented copy. Content still needed from the owner: logo, the real product list (name, description,
+  price, photo each), the story text, the categories of craft work, and real contact channels
+  (WhatsApp / Instagram / Facebook). His admin-panel request for this project is a later item, not
+  built yet.
+
 ## Hosting platform (strategic direction)
 
 El Mostashar will host websites for others. The academy rebuild is the first hosted site and the

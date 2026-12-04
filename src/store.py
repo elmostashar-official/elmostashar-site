@@ -34,10 +34,10 @@ WORKER_ENDPOINT = 'https://mostashar-bots.elmostashar-official.workers.dev/order
 WORKER_KEY = 'BthGNLGqkDPY5mdw0I11LQjf4VNwuS'
 ORDER_LIVE = bool(WORKER_ENDPOINT and WORKER_KEY)
 # product kind -> delivery type the bot understands
-DELIVERY = {'pdf': 'file', 'audio': 'audio', 'course': 'video', 'app': 'file', 'ext': 'file'}
+DELIVERY = {'pdf': 'file', 'audio': 'audio', 'course': 'video', 'app': 'file', 'ext': 'file', 'craft': 'text'}
 
 
-KIND_STORE = {'pdf': 'main', 'audio': 'main', 'course': 'main', 'book': 'books', 'app': 'apps', 'ext': 'apps'}
+KIND_STORE = {'pdf': 'main', 'audio': 'main', 'course': 'main', 'craft': 'main', 'book': 'books', 'app': 'apps', 'ext': 'apps'}
 
 def store_of(p):
     """Which of the three stores a product belongs to, derived from its kind."""
@@ -52,6 +52,7 @@ KINDS = {
     'course': {'ar': 'كورس', 'en': 'Course'},
     'app':   {'ar': 'تطبيق', 'en': 'App'},
     'ext':   {'ar': 'إضافة', 'en': 'Extension'},
+    'craft': {'ar': 'منتج يدوي', 'en': 'Handmade'},
 }
 
 T = {

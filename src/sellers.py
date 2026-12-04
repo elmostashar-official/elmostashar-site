@@ -13,6 +13,12 @@ SELLERS = [
       bio={'ar': 'حساب المستشار الرسمي على متجر الكتب ومتجر التطبيقات. بينشر الملازم والملخصات والتطبيقات مجانًا للجميع، والتحميل كله من موقعنا نفسه.',
            'en': 'The official El Mostashar account on the books store and the apps store. Publishes the study notes, summaries and apps free for everyone, with every download served from our own site.'},
       since='2026'),
+ dict(id='atharha',
+      name={'ar': 'أثرها', 'en': 'Atharha'},
+      roles=['merchant'],
+      bio={'ar': 'أثرها مشروع مجتمعي لمنتجات يدوية. الصفحة دي على متجر المستشار، والموقع الكامل مستضاف عندنا على /atharha/.',
+           'en': 'Atharha is a community project for handmade products. This page is on the El Mostashar store; the full site is hosted with us at /atharha/.'},
+      since='2026'),
 ]
 ROLE = {
  'developer': {'ar': 'حساب مطور', 'en': 'Developer account', 'store': 'apps'},
