@@ -301,6 +301,21 @@ for L in LANGS:
                             kind=SL.ROLE[_role]['ar'],url=_u,store='seller'))
     _os.makedirs(OUT+'/store',exist_ok=True)
     open(OUT+'/store/search.json','w',encoding='utf-8').write(json.dumps(_si,ensure_ascii=False))
+    # public catalogue: one normalized JSON the store API, the bots and any client read
+    _cat={'version':1,'updated':'2026-12-04','currency':'EGP','site':PUB,'lang':L,'count':len(ST.PRODUCTS),'items':[]}
+    for _x in ST.PRODUCTS:
+        _st=ST.store_of(_x)
+        _url=(f'{PREFIX}/{L}{_bpath(_x)}?id={_x["id"]}' if _st=='books' else
+              (f'{PREFIX}/{L}/store/apps/details?id={_x["id"]}' if _x.get('kind')=='app' else fn(f'p-{_x["id"]}.html',L)))
+        _cat['items'].append(dict(
+            id=_x['id'], kind=_x.get('kind'), store=_st, platform=_x.get('platform'),
+            title=_x.get('title'), description=_x.get('desc'), features=_x.get('features'),
+            price=_x.get('price'), currency='EGP', free=bool(_x.get('free') or _x.get('price')==0),
+            draft=bool(_x.get('draft')), seller=_x.get('seller') or 'ahmed-sami',
+            pages=_x.get('pages'), cover=(BASE+_x['cover']) if _x.get('cover') else None,
+            download_url=(BASE+_x['file']) if _x.get('file') else None,
+            url=BASE+_url))
+    open(OUT+'/store/catalogue.json','w',encoding='utf-8').write(json.dumps(_cat,ensure_ascii=False,indent=2))
     # redirects from the old store shapes to the Google shapes
     for _x in _books:
         _rl.append(f'/{L}/store/{_bslug(_x)} /{L}{_bpath(_x)}?id={_x["id"]} 301')

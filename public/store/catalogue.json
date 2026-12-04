@@ -1,0 +1,288 @@
+{
+  "version": 1,
+  "updated": "2026-12-04",
+  "currency": "EGP",
+  "site": "https://elmostashar.pages.dev",
+  "lang": "ja",
+  "count": 8,
+  "items": [
+    {
+      "id": "civil-law-notes",
+      "kind": "pdf",
+      "store": "main",
+      "platform": null,
+      "title": {
+        "ar": "ملزمة القانون المدني - الجزء الأول",
+        "en": "Civil Law Notes - Part One"
+      },
+      "description": {
+        "ar": "شرح مبسط لأهم نقاط المادة، مع ملخصات وجداول مراجعة سريعة قبل الامتحان.",
+        "en": "A simplified walk through the subject with summaries and quick revision tables."
+      },
+      "features": {
+        "ar": [
+          "ملف PDF منسق للطباعة",
+          "ملخصات وجداول مراجعة",
+          "تحديثات مجانية للملزمة"
+        ],
+        "en": [
+          "Print-ready PDF",
+          "Summaries and revision tables",
+          "Free updates"
+        ]
+      },
+      "price": null,
+      "currency": "EGP",
+      "free": false,
+      "draft": true,
+      "seller": "ahmed-sami",
+      "pages": null,
+      "cover": null,
+      "download_url": null,
+      "url": "https://elmostashar.web.app/ja/store/civil-law-notes"
+    },
+    {
+      "id": "study-course",
+      "kind": "course",
+      "store": "main",
+      "platform": null,
+      "title": {
+        "ar": "كورس المذاكرة الفعّالة",
+        "en": "Effective Study Course"
+      },
+      "description": {
+        "ar": "خطة مذاكرة عملية بالأسبوع واليوم، وإزاي تتعامل مع المواد الكبيرة قبل الامتحان.",
+        "en": "A practical weekly and daily study plan for big subjects before exams."
+      },
+      "features": {
+        "ar": [
+          "فيديوهات قصيرة",
+          "خطة جاهزة للتطبيق",
+          "متابعة على البوت"
+        ],
+        "en": [
+          "Short videos",
+          "A plan you can start today",
+          "Follow-up on the bot"
+        ]
+      },
+      "price": null,
+      "currency": "EGP",
+      "free": false,
+      "draft": true,
+      "seller": "ahmed-sami",
+      "pages": null,
+      "cover": null,
+      "download_url": null,
+      "url": "https://elmostashar.web.app/ja/store/study-course"
+    },
+    {
+      "id": "intro-law-audio",
+      "kind": "audio",
+      "store": "main",
+      "platform": null,
+      "title": {
+        "ar": "كتاب صوتي: مدخل إلى القانون",
+        "en": "Audiobook: Introduction to Law"
+      },
+      "description": {
+        "ar": "مدخل مسموع للمادة، تسمعه في المواصلات أو قبل النوم بدل ما تقرا.",
+        "en": "A listenable introduction to the subject for commutes and before sleep."
+      },
+      "features": {
+        "ar": [
+          "ملفات صوتية عالية الجودة",
+          "مدة إجمالية قصيرة ومركزة"
+        ],
+        "en": [
+          "High-quality audio files",
+          "Short and focused"
+        ]
+      },
+      "price": null,
+      "currency": "EGP",
+      "free": false,
+      "draft": true,
+      "seller": "ahmed-sami",
+      "pages": null,
+      "cover": null,
+      "download_url": null,
+      "url": "https://elmostashar.web.app/ja/store/intro-law-audio"
+    },
+    {
+      "id": "civil-law-book",
+      "kind": "book",
+      "store": "books",
+      "platform": null,
+      "title": {
+        "ar": "القانون المدني - الكتاب الكامل",
+        "en": "Civil Law - Full Book"
+      },
+      "description": {
+        "ar": "نسخة الكتاب الكاملة: شرح المادة بالتفصيل مع الأمثلة وأسئلة الامتحانات.",
+        "en": "The full book: detailed explanation with examples and exam questions."
+      },
+      "features": {
+        "ar": [
+          "نسخة PDF كاملة",
+          "أمثلة محلولة",
+          "أسئلة امتحانات سابقة"
+        ],
+        "en": [
+          "Full PDF",
+          "Worked examples",
+          "Past exam questions"
+        ]
+      },
+      "price": null,
+      "currency": "EGP",
+      "free": false,
+      "draft": true,
+      "seller": "ahmed-sami",
+      "pages": null,
+      "cover": null,
+      "download_url": null,
+      "url": "https://elmostashar.web.app/ja/store/books/details/civil-law-book?id=civil-law-book"
+    },
+    {
+      "id": "book-judicial-admin-simplified",
+      "kind": "book",
+      "store": "books",
+      "platform": null,
+      "title": {
+        "ar": "شرح مبسط - القضاء الإداري",
+        "en": "Simplified Explanation - Administrative Judiciary"
+      },
+      "description": {
+        "ar": "شرح مبسط لمادة القضاء الإداري، 67 صفحة. مجاني للجميع والتحميل من موقعنا.",
+        "en": "A simplified walk through Administrative Judiciary, 67 pages. Free, downloaded from our own site."
+      },
+      "features": {
+        "ar": [
+          "67 صفحة",
+          "PDF جاهز للطباعة",
+          "تحميل مباشر من موقع المستشار"
+        ],
+        "en": [
+          "67 pages",
+          "Print-ready PDF",
+          "Direct download from El Mostashar"
+        ]
+      },
+      "price": 0,
+      "currency": "EGP",
+      "free": true,
+      "draft": false,
+      "seller": "mostashar",
+      "pages": 67,
+      "cover": "https://elmostashar.web.app/covers/judicial-admin-simplified.jpg",
+      "download_url": "https://elmostashar.web.app/dl/judicial-admin-simplified.pdf",
+      "url": "https://elmostashar.web.app/ja/store/books/details/judicial-admin-simplified?id=book-judicial-admin-simplified"
+    },
+    {
+      "id": "book-judicial-admin-question-bank",
+      "kind": "book",
+      "store": "books",
+      "platform": null,
+      "title": {
+        "ar": "بنك الأسئلة - القضاء الإداري",
+        "en": "Question Bank - Administrative Judiciary"
+      },
+      "description": {
+        "ar": "بنك أسئلة القضاء الإداري: 628 سؤال مقالي و366 موضوعي، 666 صفحة. مجاني والتحميل من موقعنا.",
+        "en": "Administrative Judiciary question bank: 628 essay and 366 objective questions, 666 pages. Free from our own site."
+      },
+      "features": {
+        "ar": [
+          "628 سؤال مقالي",
+          "366 سؤال موضوعي",
+          "666 صفحة"
+        ],
+        "en": [
+          "628 essay questions",
+          "366 objective questions",
+          "666 pages"
+        ]
+      },
+      "price": 0,
+      "currency": "EGP",
+      "free": true,
+      "draft": false,
+      "seller": "mostashar",
+      "pages": 666,
+      "cover": "https://elmostashar.web.app/covers/judicial-admin-question-bank.jpg",
+      "download_url": "https://elmostashar.web.app/dl/judicial-admin-question-bank.pdf",
+      "url": "https://elmostashar.web.app/ja/store/books/details/judicial-admin-question-bank?id=book-judicial-admin-question-bank"
+    },
+    {
+      "id": "book-judicial-admin-summary",
+      "kind": "book",
+      "store": "books",
+      "platform": null,
+      "title": {
+        "ar": "ملخص المراجعة الأخيرة - القضاء الإداري",
+        "en": "Final Review Summary - Administrative Judiciary"
+      },
+      "description": {
+        "ar": "ملخص 8 صفحات للمراجعة الأخيرة قبل الامتحان. مجاني والتحميل من موقعنا.",
+        "en": "An 8-page summary for the last review before the exam. Free from our own site."
+      },
+      "features": {
+        "ar": [
+          "8 صفحات",
+          "مراجعة سريعة قبل الامتحان",
+          "تحميل مباشر"
+        ],
+        "en": [
+          "8 pages",
+          "Fast pre-exam review",
+          "Direct download"
+        ]
+      },
+      "price": 0,
+      "currency": "EGP",
+      "free": true,
+      "draft": false,
+      "seller": "mostashar",
+      "pages": 8,
+      "cover": "https://elmostashar.web.app/covers/judicial-admin-summary.jpg",
+      "download_url": "https://elmostashar.web.app/dl/judicial-admin-final-summary.pdf",
+      "url": "https://elmostashar.web.app/ja/store/books/details/judicial-admin-summary?id=book-judicial-admin-summary"
+    },
+    {
+      "id": "mostashar-app",
+      "kind": "app",
+      "store": "apps",
+      "platform": "android",
+      "title": {
+        "ar": "تطبيق المستشار",
+        "en": "El Mostashar app"
+      },
+      "description": {
+        "ar": "تطبيق المستشار للموبايل: الملازم والكتب والقوانين في مكان واحد. قيد الإنشاء.",
+        "en": "The El Mostashar mobile app: notes, books and laws in one place. In progress."
+      },
+      "features": {
+        "ar": [
+          "واجهة عربية",
+          "تحميل الملازم",
+          "قارئ القوانين"
+        ],
+        "en": [
+          "Arabic UI",
+          "Notes downloads",
+          "Laws reader"
+        ]
+      },
+      "price": 0,
+      "currency": "EGP",
+      "free": true,
+      "draft": true,
+      "seller": "mostashar",
+      "pages": null,
+      "cover": null,
+      "download_url": null,
+      "url": "https://elmostashar.web.app/ja/store/apps/details?id=mostashar-app"
+    }
+  ]
+}
