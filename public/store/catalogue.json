@@ -4,7 +4,7 @@
   "currency": "EGP",
   "site": "https://elmostashar.pages.dev",
   "lang": "ja",
-  "count": 10,
+  "count": 11,
   "items": [
     {
       "id": "civil-law-notes",
@@ -329,7 +329,7 @@
         "en": "El Mostashar for Desktop"
       },
       "description": {
-        "ar": "تطبيق ويندوز بيجمع كل حاجة على المستشار في مكان واحد: المقالات، والملازم، والقوانين، والأدوات. بيفتح على طول من غير متصفح، وحجمه صغير.\n\nالملف مش موقّع رقميًا، فوندوز هيعرض تحذير SmartScreen أول مرة تفتحه. ده طبيعي: دوس More info وبعدين Run anyway، والتطبيق هيفتح عادي.\n\nالإصدار 0.1، لوندوز ١٠ و١١ (٦٤ بت).",
+        "ar": "تطبيق ويندوز بيجمع كل حاجة على المستشار في مكان واحد: المقالات، والملازم، والقوانين، والأدوات. نافذة واحدة، وسجل خطوات بيوريك كل خطوة بتتنفذ.\n\nالملف مش موقّع رقميًا، فوندوز هيعرض تحذير SmartScreen أول مرة تفتحه. ده طبيعي: دوس More info وبعدين Run anyway.\n\nالإصدار 0.2، لوندوز ١٠ و١١ (٦٤ بت).",
         "en": "The El Mostashar desktop app for Windows: articles, study notes, laws and tools in one window, without a browser.\n\nThe file is not code-signed, so Windows shows a SmartScreen warning on first run. That is expected: click More info, then Run anyway.\n\nVersion 0.1, Windows 10 and 11 (64-bit)."
       },
       "features": {
@@ -353,8 +353,43 @@
       "seller": "mostashar",
       "pages": null,
       "cover": null,
-      "download_url": "https://elmostashar.web.apphttps://mostashar-bots.elmostashar-official.workers.dev/dl/MostasharDesktop-0.1.exe",
+      "download_url": "https://elmostashar.web.apphttps://mostashar-bots.elmostashar-official.workers.dev/dl/MostasharDesktop-0.2.exe",
       "url": "https://elmostashar.web.app/ja/store/apps/details?id=mostashar-desktop"
+    },
+    {
+      "id": "mostashar-desktop-linux",
+      "kind": "app",
+      "store": "apps",
+      "platform": "linux",
+      "title": {
+        "ar": "المستشار للكمبيوتر (لينكس)",
+        "en": "El Mostashar for Desktop (Linux)"
+      },
+      "description": {
+        "ar": "نفس تطبيق المستشار للكمبيوتر، نسخة لينكس ٦٤ بت. الملف تنفيذي مباشر: نزّله، واعمله chmod +x، وشغّله.\n\nالإصدار 0.2.",
+        "en": "The same desktop app for Linux, 64-bit. The download is the binary itself: chmod +x and run.\n\nVersion 0.2."
+      },
+      "features": {
+        "ar": [
+          "لينكس ٦٤ بت",
+          "حجم ١٠.٩ ميجا",
+          "ملف تنفيذي مباشر"
+        ],
+        "en": [
+          "Linux 64-bit",
+          "10.9 MB",
+          "Direct binary"
+        ]
+      },
+      "price": 0,
+      "currency": "EGP",
+      "free": true,
+      "draft": false,
+      "seller": "mostashar",
+      "pages": null,
+      "cover": null,
+      "download_url": "https://elmostashar.web.apphttps://mostashar-bots.elmostashar-official.workers.dev/dl/MostasharDesktop-0.2-linux",
+      "url": "https://elmostashar.web.app/ja/store/apps/details?id=mostashar-desktop-linux"
     }
   ]
 }

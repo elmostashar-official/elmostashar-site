@@ -75,6 +75,8 @@ def _cta(p, L):
         out.append(f'<button type="button" class="btn big add" data-id="{E(p["id"])}" '
                    f'data-title="{E(pick(p["title"], L))}" data-kind="{E(p.get("kind", ""))}" '
                    f'data-price="{E(_price_line(p, L))}">{E(t(L, "buy"))}</button>')
+    if p.get('old_file'):
+        out.append(f'<a class="btn ghost" href="{E(p["old_file"])}" download rel="noopener">{E(pick(p.get("old_label"), L) or "0.1")}</a>')
     return ''.join(out)
 
 

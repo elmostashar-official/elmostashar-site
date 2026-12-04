@@ -165,6 +165,22 @@
       "price_egp": 0,
       "currency": "EGP",
       "url": "https://elmostashar.pages.dev/en/store/mostashar-desktop"
+    },
+    {
+      "id": "mostashar-desktop-linux",
+      "kind": "app",
+      "deliverable": "file",
+      "draft": false,
+      "title": "El Mostashar for Desktop (Linux)",
+      "description": "The same desktop app for Linux, 64-bit. The download is the binary itself: chmod +x and run.\n\nVersion 0.2.",
+      "features": [
+        "Linux 64-bit",
+        "10.9 MB",
+        "Direct binary"
+      ],
+      "price_egp": 0,
+      "currency": "EGP",
+      "url": "https://elmostashar.pages.dev/en/store/mostashar-desktop-linux"
     }
   ]
 }

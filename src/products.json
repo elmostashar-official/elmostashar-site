@@ -261,21 +261,21 @@
    "platform_label": "ويندوز ١٠/١١",
    "price": 0,
    "free": true,
-   "version": "0.1",
-   "size": "8.5 MB",
+   "version": "0.2",
+   "size": "11.5 MB",
    "downloads": "0",
-   "file": "https://mostashar-bots.elmostashar-official.workers.dev/dl/MostasharDesktop-0.1.exe",
+   "file": "https://mostashar-bots.elmostashar-official.workers.dev/dl/MostasharDesktop-0.2.exe",
    "title": {
     "ar": "المستشار للكمبيوتر",
     "en": "El Mostashar for Desktop"
    },
    "desc": {
-    "ar": "تطبيق ويندوز بيجمع كل حاجة على المستشار في مكان واحد: المقالات، والملازم، والقوانين، والأدوات. بيفتح على طول من غير متصفح، وحجمه صغير.\n\nالملف مش موقّع رقميًا، فوندوز هيعرض تحذير SmartScreen أول مرة تفتحه. ده طبيعي: دوس More info وبعدين Run anyway، والتطبيق هيفتح عادي.\n\nالإصدار 0.1، لوندوز ١٠ و١١ (٦٤ بت).",
+    "ar": "تطبيق ويندوز بيجمع كل حاجة على المستشار في مكان واحد: المقالات، والملازم، والقوانين، والأدوات. نافذة واحدة، وسجل خطوات بيوريك كل خطوة بتتنفذ.\n\nالملف مش موقّع رقميًا، فوندوز هيعرض تحذير SmartScreen أول مرة تفتحه. ده طبيعي: دوس More info وبعدين Run anyway.\n\nالإصدار 0.2، لوندوز ١٠ و١١ (٦٤ بت).",
     "en": "The El Mostashar desktop app for Windows: articles, study notes, laws and tools in one window, without a browser.\n\nThe file is not code-signed, so Windows shows a SmartScreen warning on first run. That is expected: click More info, then Run anyway.\n\nVersion 0.1, Windows 10 and 11 (64-bit)."
    },
    "whats_new": {
-    "ar": "أول إصدار: تصفح المقالات، تحميل الملازم، وقارئ القوانين.",
-    "en": "First release: browse articles, download notes, read laws."
+    "ar": "الإصدار 0.2: نافذة التطبيق الحقيقية، وسجل الخطوات بيتملى أثناء تنفيذ الأمر.",
+    "en": "0.2: the real app window, and a step log that fills in while a command runs."
    },
    "features": {
     "ar": [
@@ -294,6 +294,48 @@
    "warn": {
     "ar": "تحذير ويندوز SmartScreen: الملف مش موقّع. دوس More info ثم Run anyway.",
     "en": "Windows SmartScreen: the file is not signed. Click More info, then Run anyway."
+   },
+   "old_file": "https://mostashar-bots.elmostashar-official.workers.dev/dl/MostasharDesktop-0.1.exe",
+   "old_label": {
+    "ar": "الإصدار 0.1 (لسه متاح)",
+    "en": "Version 0.1 (still available)"
+   }
+  },
+  {
+   "id": "mostashar-desktop-linux",
+   "kind": "app",
+   "seller": "mostashar",
+   "platform": "linux",
+   "platform_label": "لينكس (٦٤ بت)",
+   "price": 0,
+   "free": true,
+   "version": "0.2",
+   "size": "10.9 MB",
+   "downloads": "0",
+   "file": "https://mostashar-bots.elmostashar-official.workers.dev/dl/MostasharDesktop-0.2-linux",
+   "title": {
+    "ar": "المستشار للكمبيوتر (لينكس)",
+    "en": "El Mostashar for Desktop (Linux)"
+   },
+   "desc": {
+    "ar": "نفس تطبيق المستشار للكمبيوتر، نسخة لينكس ٦٤ بت. الملف تنفيذي مباشر: نزّله، واعمله chmod +x، وشغّله.\n\nالإصدار 0.2.",
+    "en": "The same desktop app for Linux, 64-bit. The download is the binary itself: chmod +x and run.\n\nVersion 0.2."
+   },
+   "whats_new": {
+    "ar": "أول إصدار لينكس: 0.2.",
+    "en": "First Linux build: 0.2."
+   },
+   "features": {
+    "ar": [
+     "لينكس ٦٤ بت",
+     "حجم ١٠.٩ ميجا",
+     "ملف تنفيذي مباشر"
+    ],
+    "en": [
+     "Linux 64-bit",
+     "10.9 MB",
+     "Direct binary"
+    ]
    }
   }
  ]
