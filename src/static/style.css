@@ -120,3 +120,16 @@ footer p{max-width:720px;margin:.8rem auto 0;font-size:.88rem;color:var(--mut)}.
 .frow label{font-size:.9rem;color:var(--mut)}
 .frow input,.frow textarea{font:inherit;padding:.7rem .9rem;border-radius:12px;border:1px solid var(--edge);background:var(--glass);color:var(--ink)}
 .ptotal{margin-top:.4rem;font-size:1.05rem}
+
+/* law library */
+.lawgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin:18px 0}
+.lawcard{border:1px solid rgba(0,0,0,.12);border-radius:14px;padding:16px;background:rgba(0,0,0,.015)}
+.lawcard h3{margin:.2em 0 .3em;font-size:1.05rem}
+.lawact{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.lawread{max-width:900px;margin:18px auto}
+.lawbar{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;margin-bottom:12px}
+.lawbar button{padding:8px 14px;border-radius:10px;border:1px solid rgba(0,0,0,.18);background:transparent;cursor:pointer;font:inherit}
+.lawbar button:disabled{opacity:.45;cursor:default}
+#law-cv{width:100%;height:auto;display:block;border:1px solid rgba(0,0,0,.12);border-radius:10px;background:#fff}
+.artaudio{display:block;width:100%;max-width:520px;margin:10px 0}
+.listenrow{margin:10px 0 18px}

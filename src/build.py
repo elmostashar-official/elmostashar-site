@@ -5,6 +5,7 @@ from strings import *
 from icons import *
 from content import *
 import store as ST
+import laws as LW
 import account as AC
 import ai as AI
 from lang import LANGS
@@ -57,7 +58,11 @@ PUB=os.environ.get('SITE_PUBLIC_ORIGIN','https://elmostashar.pages.dev')
 OUT='public'
 shutil.rmtree(OUT,ignore_errors=True); os.makedirs(OUT)
 E=html.escape; [shutil.copy(p,OUT) for p in __import__('glob').glob('src/static/google*.html')]
-shutil.copy('src/static/style.css',OUT); shutil.copy('src/static/app.js',OUT); shutil.copy('src/static/store.js',OUT); shutil.copy('src/static/account.js',OUT); shutil.copy('src/static/ai.js',OUT);shutil.copy('src/static/listen.js',OUT); shutil.copy('src/static/og.png',OUT)
+shutil.copy('src/static/style.css',OUT); shutil.copy('src/static/app.js',OUT); shutil.copy('src/static/store.js',OUT); shutil.copy('src/static/account.js',OUT); shutil.copy('src/static/ai.js',OUT);shutil.copy('src/static/listen.js',OUT);shutil.copy('src/static/laws.js',OUT);
+shutil.copy('src/static/og.png',OUT)
+import glob as _g, os as _os
+_os.makedirs(OUT+'/laws',exist_ok=True)
+for _f in _g.glob('src/laws/*.pdf'): shutil.copy(_f, OUT+'/laws/'+_os.path.basename(_f))
 import hashlib
 VER=hashlib.md5(open('src/static/style.css','rb').read()+open('src/static/app.js','rb').read()).hexdigest()[:8]
 PREFIX=os.environ.get('SITE_PREFIX','')
@@ -81,7 +86,7 @@ def write(L,name,content):
     os.makedirs(os.path.dirname(p),exist_ok=True); open(p,'w',encoding='utf-8').write(content)
 def page(L,name,title,body,desc=None,kind='website',ld=None,canon=None):
     t=T[L]; d=desc or BRAND[L]
-    nav=''.join(f'<a href="{fn(h,L)}">{x}</a>' for h,x in [('index.html',t['home']),('blog.html',t['blog']),('about.html',t['about']),('contact.html',t['contact']),('year-3.html',t['years']),('sections.html',t['sectionslabel']),('apps.html',t['apps']),('extensions.html',t['ext']),('library.html',t['lib']),('videos.html',t['videos']),('ai.html','AI')])
+    nav=''.join(f'<a href="{fn(h,L)}">{x}</a>' for h,x in [('index.html',t['home']),('blog.html',t['blog']),('about.html',t['about']),('contact.html',t['contact']),('year-3.html',t['years']),('sections.html',t['sectionslabel']),('apps.html',t['apps']),('extensions.html',t['ext']),('library.html',t['lib']),('videos.html',t['videos']),('laws.html','القوانين' if L=='ar' else 'Laws'),('ai.html','AI')])
     sw='<details class="langs"><summary aria-label="Language">🌐 '+LANGS[L][0]+'</summary><div>'+''.join(f'<a href="{fn(name,c)}" hreflang="{c}" lang="{c}">{v[0]}</a>' for c,v in LANGS.items())+'</div></details><button type="button" class="theme" id="theme" aria-label="Light / Dark">◐</button>'
     soc=''.join(f'<a href="{u}" rel="noopener" target="_blank" aria-label="{n[L]}" title="{n[L]}">{svg(k)}</a>' for k,n,u in SOC)
     dr=LANGS[L][1]
@@ -96,7 +101,7 @@ def page(L,name,title,body,desc=None,kind='website',ld=None,canon=None):
 <form class="sbox" action="{fn('search.html',L)}" method="get"><input type="search" name="q" placeholder="{t['ph']}" aria-label="{t['search']}"><button>{t['search']}</button></form><div class="ctrl">{sw}</div></div><nav class="main">{nav}</nav></header>
 <main>{body}</main>
 <footer><div class="soc">{soc}</div><p class="rights">{t['rights']}</p><p>{E(BRAND[L])}</p><p class="flinks"><a href="{fn('terms.html',L)}">{LEGAL[L][0]}</a> · <a href="{fn('privacy.html',L)}">{LEGAL[L][1]}</a></p><p class="credit">{E(CREDIT.get(L,CREDIT["en"]))}</p></footer>
-<script>window.MS={{copied:"{t['copied']}",lang:"{L}"}}</script><script src="{PREFIX}/app.js?v={VER}"></script><script src="{PREFIX}/listen.js?v={VER}"></script><script src="{PREFIX}/store.js?v={VER}"></script><script data-goatcounter="https://elmostashar.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></body></html>'''
+<script>window.MS={{copied:"{t['copied']}",lang:"{L}"}}</script><script src="{PREFIX}/app.js?v={VER}"></script><script src="{PREFIX}/listen.js?v={VER}"></script><script src="{PREFIX}/laws.js?v={VER}"></script><script src="{PREFIX}/store.js?v={VER}"></script><script data-goatcounter="https://elmostashar.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></body></html>'''
     write(L,name,h)
 def share(L,name,title):
     t=T[L]; u=BASE+fn(name,L); tt=up.quote(title+' - '+t['name']); l=up.quote(u)
@@ -205,6 +210,26 @@ for L in LANGS:
     secs=''.join(f'<section id="{k}" lang="ar" dir="rtl"><h2>{v[0]}</h2><p class="cdesc">{v[1]}</p><div class="grid">'+''.join(acard(L,x,False) for x in lat if x['cat']==k)+'</div></section>' for k,v in CATS.items())
     bl=''.join(card(L,p['id']+'.html',p[L]['t'],p[L]['d'],th(p['vid'])) for p in POSTS)
     page(L,'blog.html',t['blogt'],f'<h1>{t["blogt"]}</h1><nav class="catnav" lang="ar" dir="rtl">{chips}</nav>{feat}{secs}<section id="site"><h2>{t["name"]}</h2><div class="grid">{bl}</div></section>'); S[L].append(dict(t=t['blogt'],u=fn('blog.html',L),k=t['section'],y=''))
+    # law library: index + an in-page PDF reader per law
+    lw=LW.LAWS; rd=PREFIX or ''
+    cards=''.join(
+        f'<article class="lawcard"><h3><a href="{fn("laws-"+x["id"]+".html",L)}">{E(x["t"][L] if L in x["t"] else x["t"]["en"])}</a></h3>'
+        f'<p class="meta">{E(x["cat"][L] if L in x["cat"] else x["cat"]["en"])} · {E(x["meta"][L] if L in x["meta"] else x["meta"]["en"])}</p>'
+        f'<p>{E(x["d"][L] if L in x["d"] else x["d"]["en"])}</p>'
+        f'<p class="lawact"><a class="btn" href="{fn("laws-"+x["id"]+".html",L)}">{LW.tx(L,"read")}</a> '
+        f'<a class="btn ghost" href="{rd}/laws/{x["file"]}" download>{LW.tx(L,"dl")}</a></p></article>'
+        for x in lw)
+    page(L,'laws.html',LW.tx(L,'title'),f'<h1>{LW.tx(L,"title")}</h1><p class="lead">{LW.tx(L,"lead")}</p><div class="lawgrid">{cards}</div><p class="meta">{LW.tx(L,"note")}</p>')
+    S[L].append(dict(t=LW.tx(L,'title'),u=fn('laws.html',L),k=t['section'],y=''))
+    for x in lw:
+        pdf=f'{rd}/laws/{x["file"]}'
+        srcl=f'<a href="{x["src"][1]}" rel="noopener" target="_blank">{LW.tx(L,"src")}: {E(x["src"][0])}</a>'
+        reader=f'''<div class="lawread" data-pdf="{pdf}"><div class="lawbar"><button type="button" id="law-prev">{LW.tx(L,"prev")}</button><span id="law-pg">1 / -</span><button type="button" id="law-next">{LW.tx(L,"nxt")}</button><a class="btn ghost" href="{pdf}" download>{LW.tx(L,"dl")}</a></div><canvas id="law-cv"></canvas><p class="meta" id="law-msg">{LW.tx(L,"loading")}</p></div>'''
+        body=(f'<article class="art" lang="ar" dir="rtl"><nav class="crumb"><a href="{home}">{t["home"]}</a> / <a href="{fn("laws.html",L)}">{LW.tx(L,"title")}</a></nav>'
+              f'<h1>{E(x["t"][L] if L in x["t"] else x["t"]["en"])}</h1><p class="meta">{E(x["cat"][L] if L in x["cat"] else x["cat"]["en"])} · {E(x["meta"][L] if L in x["meta"] else x["meta"]["en"])}</p>'
+              f'<p>{E(x["d"][L] if L in x["d"] else x["d"]["en"])}</p>{reader}<p class="meta">{srcl}</p></article>')
+        page(L,'laws-'+x['id']+'.html',x['t']['ar'],body,x['d']['ar'])
+        S[L].append(dict(t=x['t']['ar'],u=fn('laws-'+x['id']+'.html',L),k=t['section'],y=''))
     # assistive sections
     for key,sec in SECTIONS.items():
         rows=''
