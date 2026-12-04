@@ -189,9 +189,11 @@ Scope:
 3. A **publisher page** under **أحمد سامي** on the books store.
 4. **Template system for hosted sites**, WordPress-style: we supply the templates, the customer picks from
    our catalogue, and customers cannot upload their own. Only our vetted templates render, so no
-   third-party template code ever runs on the platform. Open question for him (being asked, do not
-   assume): are templates free for everyone or part of the paid plans? The catalogue side is the same
-   either way, so it is built first.
+   third-party template code ever runs on the platform. **Two classes, confirmed by the owner:** free
+   templates unlock on the free plan, and the free catalogue stays available to everyone including paying
+   subscribers. Paid templates are a **one-off purchase** the customer then owns and can download.
+5. A hosted site for **اتوم**, plus an apps-store account and a developer account under its own name, the
+   same as the أحمد سامي ones.
 
 ## Podcast platform
 
