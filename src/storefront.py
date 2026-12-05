@@ -249,6 +249,7 @@ def admin_body(L, fn, prefix=''):
   <div class="sf-field"><label for="ad-pass">كلمة السر</label><input id="ad-pass" type="password" autocomplete="current-password" dir="ltr" required></div>
   <p class="sf-status" id="ad-msg" role="status"></p>
   <button class="btn" type="submit">دخول</button>
+  <p class="note"><button type="button" class="btn ghost" id="ad-forgot">نسيت كلمة السر؟</button></p>
 </form>
 <div id="ad-app" hidden>
   <p class="note">مسجل دخول: <b id="ad-who"></b> · <button type="button" class="btn ghost" id="ad-out">خروج</button></p>
@@ -279,4 +280,4 @@ def admin_body(L, fn, prefix=''):
 {_css()}
 {_cfg(L, fn)}
 <script>window.SF_ADMIN_EMAILS={json.dumps(ADMIN_EMAILS)};window.SF_API_KEY={json.dumps(API_KEY)}</script>
-<script src="{prefix}/shop-admin.js?v=1" defer></script>'''
+<script src="{prefix}/shop-admin.js?v=2" defer></script>'''

@@ -35,6 +35,19 @@
     }).catch(function () { say('ad-msg', 'تعذر الدخول. تأكد من الإيميل وكلمة السر.', false); });
   });
   $('ad-out').addEventListener('click', function () { token = null; location.reload(); });
+  var fg = $('ad-forgot');
+  if (fg) fg.addEventListener('click', function () {
+    var email = ($('ad-email').value || '').trim();
+    if (!email) { say('ad-msg', 'اكتب الإيميل الأول.', false); return; }
+    say('ad-msg', '...', true);
+    fetch(IT + 'sendOobCode?key=' + KEY, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ requestType: 'PASSWORD_RESET', email: email })
+    }).then(function (r) { return r.json(); }).then(function (d) {
+      if (d.error) throw new Error(d.error.message || 'reset');
+      say('ad-msg', 'بعتنالك لينك إعادة تعيين كلمة السر على الإيميل.', true);
+    }).catch(function () { say('ad-msg', 'تعذر إرسال اللينك. اتأكد من الإيميل.', false); });
+  });
 
   /* ---- load ---- */
   function load() {
