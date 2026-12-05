@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
-Sitemap: https://elmostashar.web.app/sitemap.xml
+Sitemap: https://elmostashar.pages.dev/sitemap.xml
 Disallow: /preview/

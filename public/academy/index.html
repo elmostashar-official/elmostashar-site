@@ -45,15 +45,29 @@ footer{border-top:1px solid var(--line);margin-top:3rem;padding:1.3rem 1rem 2rem
 .credit b{color:var(--gold)}
 h2.sec{scroll-margin-top:4rem}
 .legal p,.legal li{font-size:.95rem}
+
+.mut{color:var(--mut)}.ok{color:#1c7c3a}.bad{color:#b3261e}
+.note{margin:.6rem 0;min-height:1.4em;font-weight:600}
+.narrow{max-width:420px;margin:2rem auto}
+label{display:block;margin:.6rem 0 .2rem;font-weight:600;font-size:.92rem}
+input,select{width:100%;font:inherit;padding:.6rem .8rem;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+button.main{font:inherit;width:100%;margin-top:1rem;padding:.75rem;border:0;border-radius:14px;background:var(--navy);color:#fff;font-weight:700;cursor:pointer}
+button.main:disabled{opacity:.6}
+.tabs{display:flex;gap:.4rem;margin-bottom:.6rem}.tab{flex:1;font:inherit;padding:.5rem;border:1px solid var(--line);border-radius:12px;background:transparent;color:var(--ink);cursor:pointer}.tab.on{background:var(--navy);color:#fff}
+.linkbtn{font:inherit;background:none;border:0;color:var(--link);cursor:pointer;padding:.4rem 0;text-decoration:underline}
+.lbtn{display:block;width:100%;text-align:start;font:inherit;padding:.5rem .8rem;margin:.25rem 0;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);cursor:pointer}
+.sm{font:inherit;font-size:.82rem;padding:.2rem .6rem;margin-inline-end:.3rem;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--ink);cursor:pointer}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{text-align:start;padding:.45rem .5rem;border-bottom:1px solid var(--line)}
+.row{display:flex;gap:.5rem;flex-wrap:wrap}.row>*{flex:1 1 160px;width:auto}.row button{flex:0 0 auto}
 </style></head><body>
 <header><div class="bar">
 <a class="logo" href="/academy/"><span class="mark">م</span><span>أكاديمية د. مصطفى محمود</span></a>
-<nav><a href="/academy/lessons/">الدروس</a><a href="/academy/exams/">الاختبارات</a><a href="/academy/legal/">القانونية</a><a href="https://mostafamahmoudacademy.web.app/" rel="noopener">دخول الطلبة</a><button class="thm" type="button" onclick="var d=document.documentElement,t=d.dataset.theme==='dark'?'light':'dark';d.dataset.theme=t;try{localStorage.setItem('theme',t)}catch(e){}">🌙</button></nav>
+<nav><a href="/academy/lessons/">الدروس</a><a href="/academy/exams/">الاختبارات</a><a href="/academy/legal/">القانونية</a><a href="/academy/login/" rel="noopener">دخول الطلبة</a><button class="thm" type="button" onclick="var d=document.documentElement,t=d.dataset.theme==='dark'?'light':'dark';d.dataset.theme=t;try{localStorage.setItem('theme',t)}catch(e){}">🌙</button></nav>
 </div></header>
 <main class="wrap"><section class="hero">
 <h1>أكاديمية د. مصطفى محمود</h1>
 <p>منصة علمية وتعليمية لطلبة الحقوق: دروس المعادلة الفرنسية، وبنوك أسئلة، وامتحانات الشهور، واختبارات تفاعلية بتصحيح فوري.</p>
-<div class="cta"><a class="btn primary" href="https://mostafamahmoudacademy.web.app/" rel="noopener">دخول الطلبة</a><a class="btn ghost" href="/academy/lessons/">الدروس</a><a class="btn ghost" href="/academy/exams/">الاختبارات</a></div>
+<div class="cta"><a class="btn primary" href="/academy/login/" rel="noopener">دخول الطلبة</a><a class="btn ghost" href="/academy/lessons/">الدروس</a><a class="btn ghost" href="/academy/exams/">الاختبارات</a></div>
 </section>
 <div class="stats">
 <div class="stat"><b>16</b><span>درس</span></div>
@@ -88,7 +102,7 @@ h2.sec{scroll-margin-top:4rem}
 <li>بنك الاختيار من متعدد (74 سؤال)</li>
 <li>الامتحانات التكميلية بالجامعات المصرية</li></ol><p style="margin:.6rem 0 0"><a href="/academy/exams/">تفاصيل الاختبارات</a></p></div>
 <h2>تواصل</h2><div class="card"><p style="margin:0">للاستفسار عن الاشتراك أو كود الدخول: <a href="https://wa.me/201146681064" rel="noopener">واتساب الأكاديمية</a>.</p></div></main><footer>
-<p style="margin:.2rem 0"><a href="/academy/lessons/">الدروس</a> · <a href="/academy/exams/">الاختبارات</a> · <a href="/academy/legal/">حقوق الملكية والخصوصية والشروط</a> · <a href="https://mostafamahmoudacademy.web.app/" rel="noopener">دخول الطلبة</a></p>
+<p style="margin:.2rem 0"><a href="/academy/lessons/">الدروس</a> · <a href="/academy/exams/">الاختبارات</a> · <a href="/academy/legal/">حقوق الملكية والخصوصية والشروط</a> · <a href="/academy/login/" rel="noopener">دخول الطلبة</a></p>
 <p style="margin:.6rem 0 0"><a class="credit" href="/" dir="ltr">Powered by <b>المستشار</b></a></p>
 <p style="margin:.5rem 0 0;font-size:.82rem">أكاديمية د. مصطفى محمود، منصة علمية وتعليمية لطلبة الحقوق.</p>
 </footer></body></html>

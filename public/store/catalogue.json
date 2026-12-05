@@ -37,9 +37,9 @@
       "draft": false,
       "seller": "mostashar",
       "pages": 73,
-      "cover": "https://elmostashar.web.app/covers/mostashar-social-prep3-t1.jpg",
-      "download_url": "https://elmostashar.web.app/dl/mostashar-social-prep3-t1.pdf",
-      "url": "https://elmostashar.web.app/ja/store/books/details/mostashar-social-prep3-t1?id=book-mostashar-social-prep3-t1"
+      "cover": "https://elmostashar.pages.dev/covers/mostashar-social-prep3-t1.jpg",
+      "download_url": "https://elmostashar.pages.dev/dl/mostashar-social-prep3-t1.pdf",
+      "url": "https://elmostashar.pages.dev/ja/store/books/details/mostashar-social-prep3-t1?id=book-mostashar-social-prep3-t1"
     },
     {
       "id": "civil-law-notes",
@@ -74,7 +74,7 @@
       "pages": null,
       "cover": null,
       "download_url": null,
-      "url": "https://elmostashar.web.app/ja/store/civil-law-notes"
+      "url": "https://elmostashar.pages.dev/ja/store/civil-law-notes"
     },
     {
       "id": "study-course",
@@ -109,7 +109,7 @@
       "pages": null,
       "cover": null,
       "download_url": null,
-      "url": "https://elmostashar.web.app/ja/store/study-course"
+      "url": "https://elmostashar.pages.dev/ja/store/study-course"
     },
     {
       "id": "intro-law-audio",
@@ -142,7 +142,7 @@
       "pages": null,
       "cover": null,
       "download_url": null,
-      "url": "https://elmostashar.web.app/ja/store/intro-law-audio"
+      "url": "https://elmostashar.pages.dev/ja/store/intro-law-audio"
     },
     {
       "id": "civil-law-book",
@@ -177,7 +177,7 @@
       "pages": null,
       "cover": null,
       "download_url": null,
-      "url": "https://elmostashar.web.app/ja/store/books/details/civil-law-book?id=civil-law-book"
+      "url": "https://elmostashar.pages.dev/ja/store/books/details/civil-law-book?id=civil-law-book"
     },
     {
       "id": "book-judicial-admin-simplified",
@@ -210,9 +210,9 @@
       "draft": false,
       "seller": "mostashar",
       "pages": 67,
-      "cover": "https://elmostashar.web.app/covers/judicial-admin-simplified.jpg",
-      "download_url": "https://elmostashar.web.app/dl/judicial-admin-simplified.pdf",
-      "url": "https://elmostashar.web.app/ja/store/books/details/judicial-admin-simplified?id=book-judicial-admin-simplified"
+      "cover": "https://elmostashar.pages.dev/covers/judicial-admin-simplified.jpg",
+      "download_url": "https://elmostashar.pages.dev/dl/judicial-admin-simplified.pdf",
+      "url": "https://elmostashar.pages.dev/ja/store/books/details/judicial-admin-simplified?id=book-judicial-admin-simplified"
     },
     {
       "id": "book-judicial-admin-question-bank",
@@ -245,9 +245,9 @@
       "draft": false,
       "seller": "mostashar",
       "pages": 666,
-      "cover": "https://elmostashar.web.app/covers/judicial-admin-question-bank.jpg",
-      "download_url": "https://elmostashar.web.app/dl/judicial-admin-question-bank.pdf",
-      "url": "https://elmostashar.web.app/ja/store/books/details/judicial-admin-question-bank?id=book-judicial-admin-question-bank"
+      "cover": "https://elmostashar.pages.dev/covers/judicial-admin-question-bank.jpg",
+      "download_url": "https://elmostashar.pages.dev/dl/judicial-admin-question-bank.pdf",
+      "url": "https://elmostashar.pages.dev/ja/store/books/details/judicial-admin-question-bank?id=book-judicial-admin-question-bank"
     },
     {
       "id": "book-judicial-admin-summary",
@@ -280,9 +280,9 @@
       "draft": false,
       "seller": "mostashar",
       "pages": 8,
-      "cover": "https://elmostashar.web.app/covers/judicial-admin-final-summary.jpg",
-      "download_url": "https://elmostashar.web.app/dl/judicial-admin-final-summary.pdf",
-      "url": "https://elmostashar.web.app/ja/store/books/details/judicial-admin-summary?id=book-judicial-admin-summary"
+      "cover": "https://elmostashar.pages.dev/covers/judicial-admin-final-summary.jpg",
+      "download_url": "https://elmostashar.pages.dev/dl/judicial-admin-final-summary.pdf",
+      "url": "https://elmostashar.pages.dev/ja/store/books/details/judicial-admin-summary?id=book-judicial-admin-summary"
     },
     {
       "id": "atharha-sample-1",
@@ -317,7 +317,7 @@
       "pages": null,
       "cover": null,
       "download_url": null,
-      "url": "https://elmostashar.web.app/ja/store/atharha-sample-1"
+      "url": "https://elmostashar.pages.dev/ja/store/atharha-sample-1"
     },
     {
       "id": "atharha-sample-2",
@@ -352,7 +352,7 @@
       "pages": null,
       "cover": null,
       "download_url": null,
-      "url": "https://elmostashar.web.app/ja/store/atharha-sample-2"
+      "url": "https://elmostashar.pages.dev/ja/store/atharha-sample-2"
     },
     {
       "id": "mostashar-desktop",
@@ -389,7 +389,7 @@
       "pages": null,
       "cover": null,
       "download_url": "https://mostashar-bots.elmostashar-official.workers.dev/dl/MostasharDesktop-0.4.exe",
-      "url": "https://elmostashar.web.app/ja/store/apps/details?id=mostashar-desktop"
+      "url": "https://elmostashar.pages.dev/ja/store/apps/details?id=mostashar-desktop"
     },
     {
       "id": "mostashar-desktop-linux",
@@ -424,7 +424,7 @@
       "pages": null,
       "cover": null,
       "download_url": "https://mostashar-bots.elmostashar-official.workers.dev/dl/MostasharDesktop-0.4-linux",
-      "url": "https://elmostashar.web.app/ja/store/apps/details?id=mostashar-desktop-linux"
+      "url": "https://elmostashar.pages.dev/ja/store/apps/details?id=mostashar-desktop-linux"
     }
   ]
 }
