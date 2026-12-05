@@ -106,7 +106,7 @@ def apps_body():
 </section>
 <style>.apcard{display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);border-radius:14px;padding:16px;background:color-mix(in srgb,var(--brand) 3%,var(--bg))}
 .apcard h3{margin:0;font-size:1.05rem}.apcard p{margin:0;color:var(--mut);font-size:.92rem}
-.apbadge{display:inline-block;font-size:.72rem;padding:2px 8px;border-radius:999px;background:rgba(217,180,106,.18);color:#8a6a22}</style>
+.apbadge{align-self:flex-start;display:inline-block;font-size:.72rem;padding:2px 8px;border-radius:999px;background:rgba(217,180,106,.18);color:#8a6a22}</style>
 <script>
 (function(){
   var DB='https://elmostashar-default-rtdb.firebaseio.com';
