@@ -626,3 +626,8 @@ _txt = open(_rb, encoding='utf-8').read() if os.path.exists(_rb) else 'User-agen
 if '/preview/' not in _txt:
     _txt = _txt.rstrip('\n') + '\nDisallow: /preview/\n'
     open(_rb, 'w', encoding='utf-8').write(_txt)
+
+# seats lookup page (third year): static page + prebuilt JSON index
+import shutil as _shs
+_shs.copytree('src/static/seats', OUT + '/seats', dirs_exist_ok=True)
+print('path: /seats built')
