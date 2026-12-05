@@ -28,16 +28,31 @@ function search(raw){
 }
 function cors(req){const o=req.headers.get('Origin');const h={'Vary':'Origin','Cache-Control':'no-store','X-Robots-Tag':'noindex'};if(o&&ALLOW.includes(o)){h['Access-Control-Allow-Origin']=o}return h}
 function json(b,s,h){return new Response(JSON.stringify(b),{status:s,headers:{...h,'Content-Type':'application/json; charset=utf-8'}})}
+const DAILY=300,MISS=10;
+async function bump(cache,name,ttl){
+  const key=new Request('https://rl.invalid/'+name);
+  const hit=await cache.match(key);
+  const n=(hit?(+(await hit.text())||0):0)+1;
+  await cache.put(key,new Response(String(n),{headers:{'Cache-Control':'max-age='+ttl}}));
+  return n;
+}
 async function limited(req){
-  const ip=req.headers.get('CF-Connecting-IP')||'unknown';
-  const min=Math.floor(Date.now()/60000);
-  const key=new Request('https://rl.invalid/'+encodeURIComponent(ip)+'/'+min);
+  const ip=encodeURIComponent(req.headers.get('CF-Connecting-IP')||'unknown');
   const cache=caches.default;
+  const min=Math.floor(Date.now()/60000);
+  const day=Math.floor(Date.now()/86400000);
+  const key=new Request('https://rl.invalid/'+ip+'/'+min);
   const hit=await cache.match(key);
   const n=hit?(+(await hit.text())||0):0;
   if(n>=LIMIT)return true;
   await cache.put(key,new Response(String(n+1),{headers:{'Cache-Control':'max-age=70'}}));
-  return false;
+  const d=await bump(cache,'d/'+ip+'/'+day,90000);
+  return d>DAILY;
+}
+async function missDelay(req){
+  const ip=encodeURIComponent(req.headers.get('CF-Connecting-IP')||'unknown');
+  const m=await bump(caches.default,'m/'+ip+'/'+Math.floor(Date.now()/60000),70);
+  if(m>MISS)await new Promise(r=>setTimeout(r,1500));
 }
 export async function onRequest({request,env}){
   const h=cors(request);
@@ -50,5 +65,6 @@ export async function onRequest({request,env}){
   try{await load(env)}catch(e){return json({error:'data'},500,h)}
   const r=search(q);
   if(r===null)return json({total:0,rows:[]},200,h);
+  if(!r.length)await missDelay(request);
   return json({total:r.length,rows:r.slice(0,20).map(i=>[D[i][0],D[i][1],D[i][2],D[i][3]])},200,h);
 }
