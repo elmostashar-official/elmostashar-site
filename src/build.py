@@ -120,7 +120,7 @@ def write(L,name,content):
     os.makedirs(os.path.dirname(p),exist_ok=True); open(p,'w',encoding='utf-8').write(content)
 def page_html(L,name,title,body,desc=None,kind='website',ld=None,canon=None):
     t=T[L]; d=desc or BRAND[L]
-    nav=''.join(f'<a href="{fn(h,L)}">{x}</a>' for h,x in [('index.html',t['home']),('blog.html',t['blog']),('about.html',t['about']),('contact.html',t['contact']),('year-3.html',t['years']),('sections.html',t['sectionslabel']),('apps.html',t['apps']),('extensions.html',t['ext']),('books.html',ST.t(L,'books')),('library.html',t['lib']),('videos.html',t['videos']),('laws.html','القوانين' if L=='ar' else 'Laws'),('ai.html','AI')])
+    nav=''.join(f'<a href="{fn(h,L)}">{x}</a>' for h,x in [('index.html',t['home']),('blog.html',t['blog']),('about.html',t['about']),('contact.html',t['contact']),('year-3.html',t['years']),('sections.html',t['sectionslabel']),('apps.html',t['apps']),('extensions.html',t['ext']),('books.html',ST.t(L,'books')),('library.html',t['lib']),('videos.html',t['videos']),('laws.html','القوانين' if L=='ar' else 'Laws'),('ai.html','AI')])+('<a href="/seats/">أرقام الجلوس</a>' if L=='ar' else '')
     sw='<details class="langs"><summary aria-label="Language">🌐 '+LANGS[L][0]+'</summary><div>'+''.join(f'<a href="{fn(name,c)}" hreflang="{c}" lang="{c}">{v[0]}</a>' for c,v in LANGS.items())+'</div></details><button type="button" class="theme" id="theme" aria-label="Light / Dark">◐</button>'
     soc=''.join(f'<a href="{u}" rel="noopener" target="_blank" aria-label="{n[L]}" title="{n[L]}">{svg(k)}</a>' for k,n,u in SOC)
     dr=LANGS[L][1]

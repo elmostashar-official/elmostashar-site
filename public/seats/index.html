@@ -3,7 +3,6 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>استعلام رقم الجلوس - الفرقة الثالثة</title>
 <meta name="robots" content="noindex">
-<link rel="preload" href="seats.json" as="fetch" crossorigin>
 <style>
 :root{--bg:#f6f3ec;--ink:#1f2a37;--mute:#6b7280;--acc:#1e4d46;--card:#fff;--line:#e4dfd3}
 *{box-sizing:border-box}
@@ -34,31 +33,27 @@ mark{background:#fdf0b8;color:inherit;border-radius:3px}
 <footer>البيانات من كشوف توزيع المقررات للفرقة الثالثة، ولو فيه خطأ راسلنا.</footer>
 <script>
 (function(){
-var D=null,N=null,q=document.getElementById('q'),out=document.getElementById('out');
-function ad(s){return s.replace(/[٠-٩]/g,function(c){return c.charCodeAt(0)-1632}).replace(/[۰-۹]/g,function(c){return c.charCodeAt(0)-1776})}
-function nm(s){return ad(s).replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/[ىئ]/g,'ي').replace(/ؤ/g,'و').replace(/[^\u0621-\u063A\u0641-\u064A0-9a-zA-Z ]+/g,' ').replace(/\s+/g,' ').trim()}
+var q=document.getElementById('q'),out=document.getElementById('out');
+var API='/api/seat',cache={},tm=null,ctl=null,cur='';
 function esc(s){return s.replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
-function search(raw){
- var t=nm(raw);if(t.replace(/ /g,'').length<2)return null;
- var res=[],m=t.match(/^(?:لجنه\s*)?(\d{1,2})$/);
- if(/^\d+$/.test(t)){
-  if(t.length>=2){
-   if(m&&t.length<=2){var c=+m[1];for(var i=0;i<D.length;i++)if(D[i][2]===c)res.push(i)}
-   if(t.length>2||!res.length)for(var i=0;i<D.length;i++)if(D[i][0].indexOf(t)>-1)res.push(i);
-  }
- }else if(/^لجنه\s*\d{1,2}$/.test(t)){var c=+t.replace(/\D/g,'');for(var i=0;i<D.length;i++)if(D[i][2]===c)res.push(i)}
- else{var w=t.split(' ');for(var i=0;i<D.length;i++){var ok=true,s=N[i];for(var j=0;j<w.length;j++)if(s.indexOf(w[j])<0){ok=false;break}if(ok)res.push(i)}}
- return res;
-}
-function render(){
- if(!D)return;var r=search(q.value);
- if(r===null){out.innerHTML='';return}
- if(!r.length){out.innerHTML='<div class="empty">لا توجد نتيجة.<br>راجع كتابة الاسم أو الرقم وحاول مرة أخرى.</div>';return}
- var h='<p class="count">'+(r.length>20?'يوجد '+r.length+' نتيجة، يظهر أول 20. أضف المزيد من الاسم أو الرقم لتضييق البحث.':(r.length===1?'نتيجة واحدة':r.length+' نتائج'))+'</p>';
- r.slice(0,20).forEach(function(i){var d=D[i];h+='<div class="card"><div class="name">'+esc(d[1])+'</div><div class="meta"><span class="chip">رقم الجلوس <b>'+d[0]+'</b></span><span class="chip">لجنة <b>'+d[2]+'</b></span></div></div>'});
+function show(j){
+ if(!j.total){out.innerHTML='<div class="empty">لا توجد نتيجة.<br>راجع كتابة الاسم أو الرقم وحاول مرة أخرى.</div>';return}
+ var h='<p class="count">'+(j.total>20?'يوجد '+j.total+' نتيجة، يظهر أول 20. أضف المزيد من الاسم أو الرقم لتضييق البحث.':(j.total===1?'نتيجة واحدة':j.total+' نتائج'))+'</p>';
+ j.rows.forEach(function(d){h+='<div class="card"><div class="name">'+esc(d[1])+'</div><div class="meta"><span class="chip">رقم الجلوس <b>'+d[0]+'</b></span><span class="chip">لجنة <b>'+d[2]+'</b></span></div></div>'});
  out.innerHTML=h;
 }
-q.addEventListener('input',render);
-fetch('seats.json').then(function(r){return r.json()}).then(function(j){D=j;N=j.map(function(x){return nm(x[1])});render()});
+function msg(t){out.innerHTML='<div class="empty">'+t+'</div>'}
+function go(v){
+ if(cache[v]){show(cache[v]);return}
+ if(ctl)ctl.abort();ctl=new AbortController();var my=v;
+ fetch(API+'?q='+encodeURIComponent(v),{signal:ctl.signal}).then(function(r){
+  if(r.status===429){msg('طلبات كثيرة، انتظر نصف دقيقة ثم حاول مرة أخرى.');return null}
+  if(!r.ok)throw 0;return r.json()}).then(function(j){if(!j||q.value.trim()!==my)return;cache[my]=j;show(j)}).catch(function(e){if(e&&e.name==='AbortError')return;msg('تعذر الاتصال. حاول مرة أخرى.')});
+}
+q.addEventListener('input',function(){
+ var v=q.value.trim();clearTimeout(tm);
+ if(v.replace(/\s/g,'').length<2){if(ctl)ctl.abort();out.innerHTML='';return}
+ tm=setTimeout(function(){go(v)},220);
+});
 })();
 </script></body></html>
