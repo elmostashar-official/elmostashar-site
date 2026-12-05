@@ -66,8 +66,13 @@
   function renderList() {
     var box = $('sf-list'); if (!box) return;
     get('/store/catalog.json').then(function (data) {
-      var items = [];
-      for (var k in (data || {})) { var p = data[k] || {}; p.id = k; items.push(p); }
+      var items = [], kind = C.kind || 'book';
+      for (var k in (data || {})) {
+        var p = data[k] || {};
+        if (kind === 'book' && p.kind === 'app') continue;
+        if (kind === 'app' && p.kind !== 'app') continue;
+        p.id = k; items.push(p);
+      }
       items.sort(function (a, b) { return (a.order || 99) - (b.order || 99) || String(a.title || '').localeCompare(String(b.title || ''), 'ar'); });
       box.textContent = '';
       box.setAttribute('aria-busy', 'false');

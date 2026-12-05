@@ -116,6 +116,7 @@
     ids.forEach(function (id) {
       var p = products[id], tr = el('tr');
       var t = el('td', null, p.title || id);
+      if (p.kind === 'app') t.appendChild(el('span', 'sf-badge', 'تطبيق'));
       if (p.sample) t.appendChild(el('span', 'sf-badge', 'نموذج'));
       tr.appendChild(t);
       tr.appendChild(el('td', null, p.price == null ? '—' : p.price + ' EGP'));
@@ -135,17 +136,19 @@
     $('ad-id').value = id; $('ad-title').value = p.title || ''; $('ad-author').value = p.author || '';
     $('ad-desc').value = p.desc || ''; $('ad-price').value = p.price == null ? 0 : p.price;
     $('ad-cover').value = p.cover || ''; $('ad-pub').checked = !!p.published;
+    if ($('ad-kind')) $('ad-kind').value = p.kind === 'app' ? 'app' : 'book';
     say('ad-pmsg', 'بتعدل: ' + (p.title || id), true);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
   function saveProduct(id, rec) {
     rec = rec || {};
     var p = Object.assign({ kind: 'book' }, products[id] || {}, rec, { updatedAt: Date.now() });
+    p.kind = p.kind === 'app' ? 'app' : 'book';
     if (!p.createdAt) p.createdAt = Date.now();
     var pub = {
       title: p.title || '', author: p.author || '', desc: p.desc || '',
       price: p.price == null || p.price === '' ? null : Number(p.price),
-      cover: p.cover || '', sample: p.sample === true, order: p.order || 0, kind: 'book'
+      cover: p.cover || '', sample: p.sample === true, order: p.order || 0, kind: p.kind
     };
     var jobs = [api('/store/products/' + encodeURIComponent(id), 'PUT', p)];
     jobs.push(p.published ? api('/store/catalog/' + encodeURIComponent(id), 'PUT', pub)
@@ -163,11 +166,13 @@
     if (!title) return say('ad-pmsg', 'العنوان مطلوب.', false);
     saveProduct(id, {
       title: title, author: ($('ad-author').value || '').trim(), desc: ($('ad-desc').value || '').trim(),
-      price: Number($('ad-price').value || 0), cover: ($('ad-cover').value || '').trim(), published: $('ad-pub').checked
+      price: Number($('ad-price').value || 0), cover: ($('ad-cover').value || '').trim(), published: $('ad-pub').checked,
+      kind: ($('ad-kind') && $('ad-kind').value) === 'app' ? 'app' : 'book'
     });
   });
   $('ad-reset').addEventListener('click', function () {
     $('ad-id').value = ''; $('ad-title').value = ''; $('ad-desc').value = ''; $('ad-price').value = 0; $('ad-cover').value = ''; $('ad-pub').checked = false;
+    if ($('ad-kind')) $('ad-kind').value = 'book';
     say('ad-pmsg', 'منتج جديد.', true);
   });
 

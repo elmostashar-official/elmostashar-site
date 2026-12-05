@@ -273,6 +273,7 @@ def admin_body(L, fn, prefix=''):
       <div class="sf-field"><label for="ad-author">الكاتب</label><input id="ad-author" value="أحمد سامي"></div>
     </div>
     <div class="sf-field"><label for="ad-desc">وصف قصير</label><textarea id="ad-desc" rows="2"></textarea></div>
+    <div class="sf-field"><label for="ad-kind">النوع</label><select id="ad-kind"><option value="book">كتاب</option><option value="app">تطبيق</option></select></div>
     <div class="row">
       <div class="sf-field"><label for="ad-price">السعر بالجنيه</label><input id="ad-price" type="number" min="0" step="1" value="0" dir="ltr"></div>
       <div class="sf-field"><label for="ad-cover">رابط صورة الغلاف</label><input id="ad-cover" dir="ltr" placeholder="/covers/... أو https://..."></div>
@@ -291,4 +292,4 @@ def admin_body(L, fn, prefix=''):
 {_css()}
 {_cfg(L, fn)}
 <script>window.SF_ADMIN_EMAILS={json.dumps(ADMIN_EMAILS)};window.SF_API_KEY={json.dumps(API_KEY)}</script>
-<script src="{prefix}/shop-admin.js?v=3" defer></script>'''
+<script src="{prefix}/shop-admin.js?v=4" defer></script>'''
