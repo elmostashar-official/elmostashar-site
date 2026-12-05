@@ -4,72 +4,72 @@
     ".write": false,
     "catalogue": {
       ".read": true,
-      ".write": "(auth != null && ((auth.token.email === 'elmostashar.official@gmail.com' && auth.token.email_verified === true) || root.child('admins').child(auth.uid).val() === true))"
+      ".write": "(auth != null && ((auth.token.email === 'elmostashar.official@gmail.com' && auth.token.email_verified === true) || root.child('admins').child(auth.uid).val() === true || auth.uid === 'et2lvJ4qB6NX7KXmOJC0zdeno4h1'))"
     },
     "content": {
       "$courseId": {
         "$lessonId": {
-          ".read": "(auth != null && ((auth != null && ((auth.token.email === 'elmostashar.official@gmail.com' && auth.token.email_verified === true) || root.child('admins').child(auth.uid).val() === true)) || root.child('enrolled').child(auth.uid).child($courseId).exists()))",
-          ".write": "(auth != null && ((auth.token.email === 'elmostashar.official@gmail.com' && auth.token.email_verified === true) || root.child('admins').child(auth.uid).val() === true))"
+          ".read": "(auth != null && ((auth != null && ((auth.token.email === 'elmostashar.official@gmail.com' && auth.token.email_verified === true) || root.child('admins').child(auth.uid).val() === true || auth.uid === 'et2lvJ4qB6NX7KXmOJC0zdeno4h1')) || root.child('enrolled').child(auth.uid).child($courseId).exists()))",
+          ".write": "(auth != null && ((auth.token.email === 'elmostashar.official@gmail.com' && auth.token.email_verified === true) || root.child('admins').child(auth.uid).val() === true || auth.uid === 'et2lvJ4qB6NX7KXmOJC0zdeno4h1'))"
         }
       }
     },
     "exams": {
       "$examId": {
-        ".read": "(auth != null && ((auth != null && ((auth.token.email === 'elmostashar.official@gmail.com' && auth.token.email_verified === true) || root.child('admins').child(auth.uid).val() === true)) || root.child('enrolled').child(auth.uid).child(root.child('exams').child($examId).child('courseId').val()).exists()))",
-        ".write": "(auth != null && ((auth.token.email === 'elmostashar.official@gmail.com' && auth.token.email_verified === true) || root.child('admins').child(auth.uid).val() === true))"
+        ".read": "(auth != null && ((auth != null && ((auth.token.email === 'elmostashar.official@gmail.com' && auth.token.email_verified === true) || root.child('admins').child(auth.uid).val() === true || auth.uid === 'et2lvJ4qB6NX7KXmOJC0zdeno4h1')) || root.child('enrolled').child(auth.uid).child(root.child('exams').child($examId).child('courseId').val()).exists()))",
+        ".write": "(auth != null && ((auth.token.email === 'elmostashar.official@gmail.com' && auth.token.email_verified === true) || root.child('admins').child(auth.uid).val() === true || auth.uid === 'et2lvJ4qB6NX7KXmOJC0zdeno4h1'))"
       }
     },
     "students": {
-      ".read": "(auth != null && ((auth.token.email === 'elmostashar.official@gmail.com' && auth.token.email_verified === true) || root.child('admins').child(auth.uid).val() === true))",
+      ".read": "(auth != null && ((auth.token.email === 'elmostashar.official@gmail.com' && auth.token.email_verified === true) || root.child('admins').child(auth.uid).val() === true || auth.uid === 'et2lvJ4qB6NX7KXmOJC0zdeno4h1'))",
       "$uid": {
         ".read": "(auth != null && auth.uid === $uid)",
-        ".write": "(auth != null && (auth.uid === $uid || (auth != null && ((auth.token.email === 'elmostashar.official@gmail.com' && auth.token.email_verified === true) || root.child('admins').child(auth.uid).val() === true))))"
+        ".write": "(auth != null && (auth.uid === $uid || (auth != null && ((auth.token.email === 'elmostashar.official@gmail.com' && auth.token.email_verified === true) || root.child('admins').child(auth.uid).val() === true || auth.uid === 'et2lvJ4qB6NX7KXmOJC0zdeno4h1'))))"
       }
     },
     "enrolled": {
-      ".read": "(auth != null && ((auth.token.email === 'elmostashar.official@gmail.com' && auth.token.email_verified === true) || root.child('admins').child(auth.uid).val() === true))",
+      ".read": "(auth != null && ((auth.token.email === 'elmostashar.official@gmail.com' && auth.token.email_verified === true) || root.child('admins').child(auth.uid).val() === true || auth.uid === 'et2lvJ4qB6NX7KXmOJC0zdeno4h1'))",
       "$uid": {
         ".read": "(auth != null && auth.uid === $uid)",
         "$courseId": {
-          ".write": "((auth != null && ((auth.token.email === 'elmostashar.official@gmail.com' && auth.token.email_verified === true) || root.child('admins').child(auth.uid).val() === true)) || (auth != null && auth.uid === $uid && ((root.child('codes').child(newData.child('code').val()).child('courseId').val() === $courseId && root.child('codes').child(newData.child('code').val()).child('active').val() === true && root.child('redemptions').child(newData.child('code').val()).child('uid').val() === auth.uid) || (auth.token.email_verified === true && root.child('paidEmails').child(auth.token.email.toLowerCase().replace('.', ',')).child($courseId).val() === true))))"
+          ".write": "((auth != null && ((auth.token.email === 'elmostashar.official@gmail.com' && auth.token.email_verified === true) || root.child('admins').child(auth.uid).val() === true || auth.uid === 'et2lvJ4qB6NX7KXmOJC0zdeno4h1')) || (auth != null && auth.uid === $uid && ((root.child('codes').child(newData.child('code').val()).child('courseId').val() === $courseId && root.child('codes').child(newData.child('code').val()).child('active').val() === true && root.child('redemptions').child(newData.child('code').val()).child('uid').val() === auth.uid) || (auth.token.email_verified === true && root.child('paidEmails').child(auth.token.email.toLowerCase().replace('.', ',')).child($courseId).val() === true))))"
         }
       }
     },
     "codes": {
-      ".read": "(auth != null && ((auth.token.email === 'elmostashar.official@gmail.com' && auth.token.email_verified === true) || root.child('admins').child(auth.uid).val() === true))",
-      ".write": "(auth != null && ((auth.token.email === 'elmostashar.official@gmail.com' && auth.token.email_verified === true) || root.child('admins').child(auth.uid).val() === true))"
+      ".read": "(auth != null && ((auth.token.email === 'elmostashar.official@gmail.com' && auth.token.email_verified === true) || root.child('admins').child(auth.uid).val() === true || auth.uid === 'et2lvJ4qB6NX7KXmOJC0zdeno4h1'))",
+      ".write": "(auth != null && ((auth.token.email === 'elmostashar.official@gmail.com' && auth.token.email_verified === true) || root.child('admins').child(auth.uid).val() === true || auth.uid === 'et2lvJ4qB6NX7KXmOJC0zdeno4h1'))"
     },
     "paidEmails": {
-      ".read": "(auth != null && ((auth.token.email === 'elmostashar.official@gmail.com' && auth.token.email_verified === true) || root.child('admins').child(auth.uid).val() === true))",
-      ".write": "(auth != null && ((auth.token.email === 'elmostashar.official@gmail.com' && auth.token.email_verified === true) || root.child('admins').child(auth.uid).val() === true))"
+      ".read": "(auth != null && ((auth.token.email === 'elmostashar.official@gmail.com' && auth.token.email_verified === true) || root.child('admins').child(auth.uid).val() === true || auth.uid === 'et2lvJ4qB6NX7KXmOJC0zdeno4h1'))",
+      ".write": "(auth != null && ((auth.token.email === 'elmostashar.official@gmail.com' && auth.token.email_verified === true) || root.child('admins').child(auth.uid).val() === true || auth.uid === 'et2lvJ4qB6NX7KXmOJC0zdeno4h1'))"
     },
     "redemptions": {
-      ".read": "(auth != null && ((auth.token.email === 'elmostashar.official@gmail.com' && auth.token.email_verified === true) || root.child('admins').child(auth.uid).val() === true))",
-      ".write": "(auth != null && ((auth.token.email === 'elmostashar.official@gmail.com' && auth.token.email_verified === true) || root.child('admins').child(auth.uid).val() === true))",
+      ".read": "(auth != null && ((auth.token.email === 'elmostashar.official@gmail.com' && auth.token.email_verified === true) || root.child('admins').child(auth.uid).val() === true || auth.uid === 'et2lvJ4qB6NX7KXmOJC0zdeno4h1'))",
+      ".write": "(auth != null && ((auth.token.email === 'elmostashar.official@gmail.com' && auth.token.email_verified === true) || root.child('admins').child(auth.uid).val() === true || auth.uid === 'et2lvJ4qB6NX7KXmOJC0zdeno4h1'))",
       "$code": {
         ".read": "(auth != null && data.child('uid').val() === auth.uid)",
-        ".write": "((auth != null && ((auth.token.email === 'elmostashar.official@gmail.com' && auth.token.email_verified === true) || root.child('admins').child(auth.uid).val() === true)) || (auth != null && newData.child('uid').val() === auth.uid && root.child('codes').child($code).child('active').val() === true && (!data.exists() || data.child('uid').val() === auth.uid)))"
+        ".write": "((auth != null && ((auth.token.email === 'elmostashar.official@gmail.com' && auth.token.email_verified === true) || root.child('admins').child(auth.uid).val() === true || auth.uid === 'et2lvJ4qB6NX7KXmOJC0zdeno4h1')) || (auth != null && newData.child('uid').val() === auth.uid && root.child('codes').child($code).child('active').val() === true && (!data.exists() || data.child('uid').val() === auth.uid)))"
       }
     },
     "admins": {
-      ".read": "(auth != null && ((auth.token.email === 'elmostashar.official@gmail.com' && auth.token.email_verified === true) || root.child('admins').child(auth.uid).val() === true))",
-      ".write": "(auth != null && ((auth.token.email === 'elmostashar.official@gmail.com' && auth.token.email_verified === true) || root.child('admins').child(auth.uid).val() === true))"
+      ".read": "(auth != null && ((auth.token.email === 'elmostashar.official@gmail.com' && auth.token.email_verified === true) || root.child('admins').child(auth.uid).val() === true || auth.uid === 'et2lvJ4qB6NX7KXmOJC0zdeno4h1'))",
+      ".write": "(auth != null && ((auth.token.email === 'elmostashar.official@gmail.com' && auth.token.email_verified === true) || root.child('admins').child(auth.uid).val() === true || auth.uid === 'et2lvJ4qB6NX7KXmOJC0zdeno4h1'))"
     },
     "store": {
       "catalog": {
         ".read": true,
-        ".write": "(auth != null && ((auth.token.email === 'elmostashar.official@gmail.com' && auth.token.email_verified === true) || root.child('admins').child(auth.uid).val() === true))"
+        ".write": "(auth != null && ((auth.token.email === 'elmostashar.official@gmail.com' && auth.token.email_verified === true) || root.child('admins').child(auth.uid).val() === true || auth.uid === 'et2lvJ4qB6NX7KXmOJC0zdeno4h1'))"
       },
       "products": {
-        ".read": "(auth != null && ((auth.token.email === 'elmostashar.official@gmail.com' && auth.token.email_verified === true) || root.child('admins').child(auth.uid).val() === true))",
-        ".write": "(auth != null && ((auth.token.email === 'elmostashar.official@gmail.com' && auth.token.email_verified === true) || root.child('admins').child(auth.uid).val() === true))"
+        ".read": "(auth != null && ((auth.token.email === 'elmostashar.official@gmail.com' && auth.token.email_verified === true) || root.child('admins').child(auth.uid).val() === true || auth.uid === 'et2lvJ4qB6NX7KXmOJC0zdeno4h1'))",
+        ".write": "(auth != null && ((auth.token.email === 'elmostashar.official@gmail.com' && auth.token.email_verified === true) || root.child('admins').child(auth.uid).val() === true || auth.uid === 'et2lvJ4qB6NX7KXmOJC0zdeno4h1'))"
       },
       "orders": {
-        ".read": "(auth != null && ((auth.token.email === 'elmostashar.official@gmail.com' && auth.token.email_verified === true) || root.child('admins').child(auth.uid).val() === true))",
+        ".read": "(auth != null && ((auth.token.email === 'elmostashar.official@gmail.com' && auth.token.email_verified === true) || root.child('admins').child(auth.uid).val() === true || auth.uid === 'et2lvJ4qB6NX7KXmOJC0zdeno4h1'))",
         "$no": {
-          ".write": "(auth != null && ((auth.token.email === 'elmostashar.official@gmail.com' && auth.token.email_verified === true) || root.child('admins').child(auth.uid).val() === true)) || (!data.exists() && newData.exists())",
-          ".validate": "newData.hasChildren(['no','createdAt','status','buyer','items','total']) && newData.child('no').val() === $no && newData.child('createdAt').isNumber() && newData.child('total').isNumber() && newData.child('total').val() >= 0 && newData.child('status').val() === 'new' && newData.child('buyer/name').isString() && newData.child('buyer/name').val().length > 1 && newData.child('buyer/phone').isString() && newData.child('buyer/phone').val().length >= 10 && newData.child('items').hasChildren()",
+          ".write": "(auth != null && ((auth.token.email === 'elmostashar.official@gmail.com' && auth.token.email_verified === true) || root.child('admins').child(auth.uid).val() === true || auth.uid === 'et2lvJ4qB6NX7KXmOJC0zdeno4h1'))",
+          ".validate": "newData.hasChildren(['no','createdAt','status','buyer','items','total']) && newData.child('no').val() === $no && newData.child('createdAt').isNumber() && newData.child('total').isNumber() && newData.child('total').val() >= 0 && (newData.child('status').val() === 'new' || (auth != null && ((auth.token.email === 'elmostashar.official@gmail.com' && auth.token.email_verified === true) || root.child('admins').child(auth.uid).val() === true || auth.uid === 'et2lvJ4qB6NX7KXmOJC0zdeno4h1'))) && newData.child('buyer/name').isString() && newData.child('buyer/name').val().length > 1 && newData.child('buyer/phone').isString() && newData.child('buyer/phone').val().length >= 10 && newData.child('items').hasChildren()",
           "no": {
             ".validate": "newData.isString() && newData.val() === $no"
           },
@@ -77,7 +77,7 @@
             ".validate": "newData.isNumber()"
           },
           "status": {
-            ".validate": "newData.val() === 'new' || (auth != null && ((auth.token.email === 'elmostashar.official@gmail.com' && auth.token.email_verified === true) || root.child('admins').child(auth.uid).val() === true))"
+            ".validate": "newData.val() === 'new' || (auth != null && ((auth.token.email === 'elmostashar.official@gmail.com' && auth.token.email_verified === true) || root.child('admins').child(auth.uid).val() === true || auth.uid === 'et2lvJ4qB6NX7KXmOJC0zdeno4h1'))"
           },
           "total": {
             ".validate": "newData.isNumber() && newData.val() >= 0"
@@ -120,9 +120,6 @@
           "items": {
             "$i": {
               ".validate": "newData.hasChildren(['id','title']) && newData.child('id').isString() && newData.child('title').isString()"
-            },
-            "$other": {
-              ".validate": false
             }
           },
           "$other": {

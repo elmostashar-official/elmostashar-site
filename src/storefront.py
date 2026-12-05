@@ -28,13 +28,16 @@ CONTACT_BOT = 'https://t.me/ElMostasharContact_bot'
 T = {
     'ar': {
         'books': 'متجر الكتب',
-        'booksintro': 'كتب ومراجع بصيغة PDF، تنزل بعد تأكيد الطلب. الدفع فودافون كاش أو إنستاباي.',
+        'booksintro': 'كتب ومراجع بصيغة PDF، تنزل بعد تأكيد الطلب.',
         'cart': 'السلة',
         'loading': 'بيتم تحميل المنتجات…',
         'empty': 'مفيش كتب منشورة دلوقتي. أول ما ينزل كتاب هيظهر هنا.',
         'error': 'تعذر تحميل المنتجات. جرب تحديث الصفحة.',
         'samplesnote': 'أول ٤ منتجات دي نماذج تجريبية عشان تشوف المتجر شغال — بتتمسح أول ما تضيف كتبك الحقيقية.',
-        'paynote': 'الدفع بعد تأكيد الطلب: فودافون كاش أو إنستاباي، وبعدها بيوصلك الكتاب.',
+        'paynote': 'الدفع بيتم بعد تأكيد الطلب، وبيانات الدفع بتتبعت مع التأكيد.',
+        'preview': 'نسخة معاينة: الطلبات مش مفتوحة للجمهور لسه، والتسجيل متقفل لحد التشغيل الرسمي.',
+        'previewblock': 'دي نسخة معاينة — الطلبات مش مفتوحة للجمهور لسه، فالأوردر ماتسجلش. جرب تاني بعد التشغيل الرسمي.',
+        'paysoon': 'بيانات الدفع بتتعلن قبل التشغيل الرسمي.',
         'add': 'أضف إلى السلة',
         'added': 'اتضاف ✓',
         'buy': 'اطلب دلوقتي',
@@ -75,13 +78,16 @@ T = {
     },
     'en': {
         'books': 'Books store',
-        'booksintro': 'Books and study notes as PDF, delivered after the order is confirmed. Payment by Vodafone Cash or InstaPay.',
+        'booksintro': 'Books and study notes as PDF, delivered after the order is confirmed.',
         'cart': 'Cart',
         'loading': 'Loading products…',
         'empty': 'No published books yet. They show up here as soon as one is added.',
         'error': 'Could not load the products. Try refreshing.',
         'samplesnote': 'The first 4 products are clearly-labelled samples, so you can see the store working. They go away when your real books are added.',
-        'paynote': 'Payment after the order is confirmed: Vodafone Cash or InstaPay, then the book reaches you.',
+        'paynote': 'Payment happens after the order is confirmed, and the payment details come with the confirmation.',
+        'preview': 'Preview build: ordering is not open to the public yet, and submission is closed until launch.',
+        'previewblock': 'This is a preview: ordering is not open to the public yet, so the order was not saved. Try again after launch.',
+        'paysoon': 'Payment details will be announced before launch.',
         'add': 'Add to cart',
         'added': 'Added ✓',
         'buy': 'Order now',
@@ -140,7 +146,7 @@ def base(L, fn):
 
 def _cfg(L, fn, extra=''):
     b = base(L, fn)
-    cfg = {'db': DB, 'lang': L, 'item': b + '/item/', 'cart': fn('cart.html', L), 'pay': PAY,
+    cfg = {'db': DB, 'lang': L, 'item': b + '/item/', 'cart': fn('cart.html', L), 'pay': PAY, 'preview': True,
            'admin': '/' + L + '/store/admin/', 's': {k: t(L, k) for k in T['ar']}}
     return f'<script>window.SF={json.dumps(cfg, ensure_ascii=False)};window.SF_GOVS={json.dumps(GOVS, ensure_ascii=False)}</script>'
 
@@ -196,25 +202,27 @@ def books_list_body(L, fn, prefix=''):
 <div class="sf-head"><div><h1>{E(t(L,'books'))}</h1><p class="sf-intro">{E(t(L,'booksintro'))}</p></div>
 <a class="btn ghost sf-cartlink" href="{fn('cart.html',L)}">{E(t(L,'cart'))} · <b id="sf-count">0</b></a></div>
 <p class="sf-samples" id="sf-samples" hidden></p>
+<p class="sf-samples" id="sf-preview">{E(t(L,'preview'))}</p>
 <div id="sf-list" class="storegrid" aria-busy="true"><p class="note">{E(t(L,'loading'))}</p></div>
 <p class="note">{E(t(L,'paynote'))}</p>
 </section>
 {_css()}
 {_cfg(L, fn)}
-<script src="{prefix}/shop.js?v=1" defer></script>'''
+<script src="{prefix}/shop.js?v=2" defer></script>'''
 
 
 def item_body(L, fn, prefix=''):
     return f'''<article class="product sf" id="sf-item"><p class="note">{E(t(L,'loading'))}</p></article>
 {_css()}
 {_cfg(L, fn)}
-<script src="{prefix}/shop.js?v=1" defer></script>'''
+<script src="{prefix}/shop.js?v=2" defer></script>'''
 
 
 def cart_body(L, fn, prefix=''):
     govs = ''.join(f'<option value="{E(g)}">{E(g)}</option>' for g in GOVS)
     return f'''<section class="cartwrap sf">
 <h1>{E(t(L,'cart'))}</h1>
+<p class="sf-samples" id="sf-preview">{E(t(L,'preview'))}</p>
 <div id="sf-cart" class="cartlist"></div>
 <p class="empty" id="sf-cart-empty" hidden>{E(t(L,'cartempty'))} <a href="{base(L,fn)}/">{E(t(L,'books'))}</a></p>
 <form id="sf-checkout" class="sf-form" novalidate>
@@ -237,7 +245,7 @@ def cart_body(L, fn, prefix=''):
 </section>
 {_css()}
 {_cfg(L, fn)}
-<script src="{prefix}/shop.js?v=1" defer></script>'''
+<script src="{prefix}/shop.js?v=2" defer></script>'''
 
 
 def admin_body(L, fn, prefix=''):

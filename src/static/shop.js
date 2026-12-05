@@ -36,13 +36,13 @@
     var v = (C.pay || {}).vodafone || {}, i = (C.pay || {}).instapay || {};
     var d = el('div', 'sf-pay');
     d.appendChild(el('h3', null, S.payhead));
+    if (v.placeholder || i.placeholder) { d.appendChild(el('p', 'sf-warn', S.paysoon)); return d; }
     var dl = el('dl');
     dl.appendChild(el('dt', null, C.lang === 'ar' ? v.label_ar : v.label_en));
     dl.appendChild(el('dd', null, v.value));
     dl.appendChild(el('dt', null, C.lang === 'ar' ? i.label_ar : i.label_en));
     dl.appendChild(el('dd', null, i.value));
     d.appendChild(dl);
-    if (v.placeholder || i.placeholder) d.appendChild(el('p', 'sf-warn', S.paywarn));
     return d;
   }
 
@@ -218,7 +218,11 @@
         showDone(no, items, m);
         form.reset();
         btn.disabled = false;
-      }).catch(function () { say(S.orderfailed, true); btn.disabled = false; });
+      }).catch(function (e) {
+        var blocked = /http (401|403)/.test(String(e && e.message));
+        say(blocked && S.previewblock ? S.previewblock : S.orderfailed, true);
+        btn.disabled = false;
+      });
     });
   }
 
