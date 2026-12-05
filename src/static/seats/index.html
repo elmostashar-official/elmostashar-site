@@ -21,11 +21,12 @@ input:focus{border-color:var(--acc);box-shadow:0 0 0 3px rgba(30,77,70,.15)}
 .chip b{color:var(--acc);font-variant-numeric:tabular-nums}
 .empty{text-align:center;color:var(--mute);padding:26px 10px;background:var(--card);border:1px dashed var(--line);border-radius:14px}
 footer{text-align:center;color:var(--mute);font-size:.85rem;padding:18px 16px 26px}
+  .st{background:#e8eef8}.st.s{background:#f6ecd9}
 mark{background:#fdf0b8;color:inherit;border-radius:3px}
 </style></head><body>
 <main>
 <h1>استعلام رقم الجلوس</h1>
-<p class="sub">الفرقة الثالثة - انتظام، كلية الحقوق</p>
+<p class="sub">الفرقة الثالثة، انتظام وانتساب، كلية الحقوق</p>
 <input id="q" type="search" inputmode="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="رقم الجلوس أو الاسم أو رقم اللجنة" aria-label="بحث">
 <p class="hint">اكتب رقم الجلوس، أو اسمك، أو «لجنة 5».</p>
 <div id="out" aria-live="polite"></div>
@@ -39,7 +40,7 @@ function esc(s){return s.replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&l
 function show(j){
  if(!j.total){out.innerHTML='<div class="empty">لا توجد نتيجة.<br>راجع كتابة الاسم أو الرقم وحاول مرة أخرى.</div>';return}
  var h='<p class="count">'+(j.total>20?'يوجد '+j.total+' نتيجة، يظهر أول 20. أضف المزيد من الاسم أو الرقم لتضييق البحث.':(j.total===1?'نتيجة واحدة':j.total+' نتائج'))+'</p>';
- j.rows.forEach(function(d){h+='<div class="card"><div class="name">'+esc(d[1])+'</div><div class="meta"><span class="chip">رقم الجلوس <b>'+d[0]+'</b></span><span class="chip">لجنة <b>'+d[2]+'</b></span></div></div>'});
+ j.rows.forEach(function(d){h+='<div class="card"><div class="name">'+(d[1]?esc(d[1]):'<span style="color:#6b7280">الاسم غير واضح في الكشف</span>')+'</div><div class="meta"><span class="chip">رقم الجلوس <b>'+d[0]+'</b></span><span class="chip">لجنة <b>'+d[2]+'</b></span><span class="chip st'+(d[3]==='s'?' s':'')+'">'+(d[3]==='s'?'انتساب':'انتظام')+'</span></div></div>'});
  out.innerHTML=h;
 }
 function msg(t){out.innerHTML='<div class="empty">'+t+'</div>'}

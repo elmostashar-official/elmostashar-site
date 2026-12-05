@@ -8,7 +8,7 @@ async function load(env){
   let b='';for(let i=0;env['SEATS_'+i];i++)b+=env['SEATS_'+i];
   const bin=Uint8Array.from(atob(b),c=>c.charCodeAt(0));
   const txt=await new Response(new Blob([bin]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
-  D=txt.split('\n').map(l=>{const p=l.split('|');return [p[0],p[1],+p[2]]});
+  D=txt.split('\n').map(l=>{const p=l.split('|');return [p[0],p[1],+p[2],p[3]]});
   N=D.map(x=>nm(x[1]));
 }
 function search(raw){
@@ -50,5 +50,5 @@ export async function onRequest({request,env}){
   try{await load(env)}catch(e){return json({error:'data'},500,h)}
   const r=search(q);
   if(r===null)return json({total:0,rows:[]},200,h);
-  return json({total:r.length,rows:r.slice(0,20).map(i=>[D[i][0],D[i][1],D[i][2]])},200,h);
+  return json({total:r.length,rows:r.slice(0,20).map(i=>[D[i][0],D[i][1],D[i][2],D[i][3]])},200,h);
 }
