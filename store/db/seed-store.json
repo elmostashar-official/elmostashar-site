@@ -1,0 +1,98 @@
+{
+  "products": {
+    "book-sample-civil-law": {
+      "title": "القانون المدني — ملزمة تجريبية",
+      "author": "أحمد سامي",
+      "desc": "نموذج تجريبي: شرح مبسط لأهم نقاط القانون المدني، مع جداول مراجعة سريعة قبل الامتحان، ٤٢ صفحة PDF.",
+      "price": 120,
+      "cover": "/covers/sample-civil-law.svg",
+      "published": true,
+      "sample": true,
+      "kind": "book",
+      "order": 1,
+      "createdAt": 1796441400000,
+      "updatedAt": 1796441400000
+    },
+    "book-sample-admin-court": {
+      "title": "القضاء الإداري — بنك أسئلة تجريبي",
+      "author": "أحمد سامي",
+      "desc": "نموذج تجريبي: ٢٠٠ سؤال وإجابة على القضاء الإداري بصيغة PDF، ١٢٠ صفحة.",
+      "price": 150,
+      "cover": "/covers/sample-admin-court.svg",
+      "published": true,
+      "sample": true,
+      "kind": "book",
+      "order": 2,
+      "createdAt": 1796441400000,
+      "updatedAt": 1796441400000
+    },
+    "book-sample-criminal": {
+      "title": "القانون الجنائي — شرح تجريبي",
+      "author": "أحمد سامي",
+      "desc": "نموذج تجريبي: شرح القسم العام من قانون العقوبات بأمثلة وتمارين، ٣٦ صفحة PDF.",
+      "price": 90,
+      "cover": "/covers/sample-criminal.svg",
+      "published": true,
+      "sample": true,
+      "kind": "book",
+      "order": 3,
+      "createdAt": 1796441400000,
+      "updatedAt": 1796441400000
+    },
+    "book-sample-study": {
+      "title": "دليل المذاكرة الفعّالة — منتج تجريبي",
+      "author": "أحمد سامي",
+      "desc": "نموذج تجريبي: خطة مذاكرة أسبوعية ويومية وملف PDF قابل للطباعة.",
+      "price": 60,
+      "cover": "/covers/sample-study.svg",
+      "published": true,
+      "sample": true,
+      "kind": "book",
+      "order": 4,
+      "createdAt": 1796441400000,
+      "updatedAt": 1796441400000
+    }
+  },
+  "catalog": {
+    "book-sample-civil-law": {
+      "title": "القانون المدني — ملزمة تجريبية",
+      "author": "أحمد سامي",
+      "desc": "نموذج تجريبي: شرح مبسط لأهم نقاط القانون المدني، مع جداول مراجعة سريعة قبل الامتحان، ٤٢ صفحة PDF.",
+      "price": 120,
+      "cover": "/covers/sample-civil-law.svg",
+      "sample": true,
+      "kind": "book",
+      "order": 1
+    },
+    "book-sample-admin-court": {
+      "title": "القضاء الإداري — بنك أسئلة تجريبي",
+      "author": "أحمد سامي",
+      "desc": "نموذج تجريبي: ٢٠٠ سؤال وإجابة على القضاء الإداري بصيغة PDF، ١٢٠ صفحة.",
+      "price": 150,
+      "cover": "/covers/sample-admin-court.svg",
+      "sample": true,
+      "kind": "book",
+      "order": 2
+    },
+    "book-sample-criminal": {
+      "title": "القانون الجنائي — شرح تجريبي",
+      "author": "أحمد سامي",
+      "desc": "نموذج تجريبي: شرح القسم العام من قانون العقوبات بأمثلة وتمارين، ٣٦ صفحة PDF.",
+      "price": 90,
+      "cover": "/covers/sample-criminal.svg",
+      "sample": true,
+      "kind": "book",
+      "order": 3
+    },
+    "book-sample-study": {
+      "title": "دليل المذاكرة الفعّالة — منتج تجريبي",
+      "author": "أحمد سامي",
+      "desc": "نموذج تجريبي: خطة مذاكرة أسبوعية ويومية وملف PDF قابل للطباعة.",
+      "price": 60,
+      "cover": "/covers/sample-study.svg",
+      "sample": true,
+      "kind": "book",
+      "order": 4
+    }
+  }
+}

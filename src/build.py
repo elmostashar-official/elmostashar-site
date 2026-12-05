@@ -6,6 +6,7 @@ from strings import *
 from icons import *
 from content import *
 import store as ST
+import storefront as SF
 import laws as LW
 import legal_roles as LR
 import sellers as SL
@@ -64,7 +65,7 @@ PUB=os.environ.get('SITE_PUBLIC_ORIGIN','https://elmostashar.pages.dev')
 OUT='public'
 shutil.rmtree(OUT,ignore_errors=True); os.makedirs(OUT)
 E=html.escape; [shutil.copy(p,OUT) for p in __import__('glob').glob('src/static/google*.html')]
-shutil.copy('src/static/style.css',OUT); shutil.copy('src/static/app.js',OUT); shutil.copy('src/static/store.js',OUT); shutil.copy('src/static/account.js',OUT); shutil.copy('src/static/ai.js',OUT);shutil.copy('src/static/listen.js',OUT);shutil.copy('src/static/laws.js',OUT);shutil.copy('src/static/ads.js',OUT);
+shutil.copy('src/static/style.css',OUT); shutil.copy('src/static/app.js',OUT); shutil.copy('src/static/store.js',OUT); shutil.copy('src/static/shop.js',OUT); shutil.copy('src/static/shop-admin.js',OUT); shutil.copy('src/static/account.js',OUT); shutil.copy('src/static/ai.js',OUT);shutil.copy('src/static/listen.js',OUT);shutil.copy('src/static/laws.js',OUT);shutil.copy('src/static/ads.js',OUT);
 import os as _os
 _os.makedirs(OUT+'/ar/library/books',exist_ok=True)
 shutil.copy('src/static/library-books-ar.html',OUT+'/ar/library/books/index.html');
@@ -73,6 +74,8 @@ for _f in __import__('glob').glob('src/downloads/*.pdf'):
     shutil.copy(_f,OUT+'/dl')
 _os.makedirs(OUT+'/covers',exist_ok=True)
 for _f in __import__('glob').glob('src/covers/*.jpg'):
+    shutil.copy(_f,OUT+'/covers')
+for _f in __import__('glob').glob('src/static/covers/*.svg'):
     shutil.copy(_f,OUT+'/covers')
 for _f in ('detail.js','search.js','atharha-admin.js','atharha-public.js'):
     shutil.copy('src/static/'+_f,OUT)
@@ -233,15 +236,15 @@ for L in LANGS:
         page(L,f'p-{_p["id"]}.html',ST.pick(_p['title'],L),ST.product_body(L,_p,fn),desc=ST.pick(_p['desc'],L),kind='product')
         S[L].append(dict(t=ST.pick(_p['title'],L),u=fn(f'p-{_p["id"]}.html',L),k=t['section'],y=''))
     _books=[x for x in ST.PRODUCTS if ST.store_of(x)=='books']
-    _bbody=(f'<h1>{ST.t(L,"books")}</h1><p>{ST.t(L,"booksintro")}</p>'
-            +ST.store_index_body(L,fn,_books)
-            +f'<p class="note"><a href="{fn("cart.html",L)}">{ST.t(L,"cart")}</a></p>'
+    _bbody=(SF.books_list_body(L,fn,PREFIX)
             +'<div class="adslot" data-surface="store" data-slot="inline" data-page="books"></div>')
+    page_at(L,'/store/books/item/',ST.t(L,'books'),SF.item_body(L,fn,PREFIX),canon=f'{PREFIX}/{L}/store/books/item/')
+    page_at(L,'/store/admin/','لوحة المتجر',SF.admin_body(L,fn,PREFIX))
     page(L,'books.html',ST.t(L,'books'),_bbody,canon=f'/{L}/store/books/')
     os.makedirs(OUT+f'/{L}/store/books',exist_ok=True)
     os.replace(OUT+f'/{L}/store/books.html',OUT+f'/{L}/store/books/index.html')
     S[L].append(dict(t=ST.t(L,'books'),u=fn('books.html',L),k=t['section'],y=''))
-    page(L,'cart.html',ST.t(L,'cart'),ST.cart_body(L,fn))
+    page(L,'cart.html',ST.t(L,'cart'),SF.cart_body(L,fn,PREFIX))
     page(L,'account.html',AC.tx(L,'title'),AC.account_body(L).replace('src="/account.js"',f'src="{PREFIX}/account.js"'))
     page(L,'ai.html',AI.tx(L,'title'),AI.ai_body(L).replace('src="/ai.js"',f'src="{PREFIX}/ai.js"'))
     S[L].append(dict(t=AI.tx(L,'title'),u=fn('ai.html',L),k=t['section'],y=''))

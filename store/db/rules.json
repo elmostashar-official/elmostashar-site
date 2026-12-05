@@ -1,0 +1,135 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "catalogue": {
+      ".read": true,
+      ".write": "(auth != null && ((auth.token.email === 'elmostashar.official@gmail.com' && auth.token.email_verified === true) || root.child('admins').child(auth.uid).val() === true))"
+    },
+    "content": {
+      "$courseId": {
+        "$lessonId": {
+          ".read": "(auth != null && ((auth != null && ((auth.token.email === 'elmostashar.official@gmail.com' && auth.token.email_verified === true) || root.child('admins').child(auth.uid).val() === true)) || root.child('enrolled').child(auth.uid).child($courseId).exists()))",
+          ".write": "(auth != null && ((auth.token.email === 'elmostashar.official@gmail.com' && auth.token.email_verified === true) || root.child('admins').child(auth.uid).val() === true))"
+        }
+      }
+    },
+    "exams": {
+      "$examId": {
+        ".read": "(auth != null && ((auth != null && ((auth.token.email === 'elmostashar.official@gmail.com' && auth.token.email_verified === true) || root.child('admins').child(auth.uid).val() === true)) || root.child('enrolled').child(auth.uid).child(root.child('exams').child($examId).child('courseId').val()).exists()))",
+        ".write": "(auth != null && ((auth.token.email === 'elmostashar.official@gmail.com' && auth.token.email_verified === true) || root.child('admins').child(auth.uid).val() === true))"
+      }
+    },
+    "students": {
+      ".read": "(auth != null && ((auth.token.email === 'elmostashar.official@gmail.com' && auth.token.email_verified === true) || root.child('admins').child(auth.uid).val() === true))",
+      "$uid": {
+        ".read": "(auth != null && auth.uid === $uid)",
+        ".write": "(auth != null && (auth.uid === $uid || (auth != null && ((auth.token.email === 'elmostashar.official@gmail.com' && auth.token.email_verified === true) || root.child('admins').child(auth.uid).val() === true))))"
+      }
+    },
+    "enrolled": {
+      ".read": "(auth != null && ((auth.token.email === 'elmostashar.official@gmail.com' && auth.token.email_verified === true) || root.child('admins').child(auth.uid).val() === true))",
+      "$uid": {
+        ".read": "(auth != null && auth.uid === $uid)",
+        "$courseId": {
+          ".write": "((auth != null && ((auth.token.email === 'elmostashar.official@gmail.com' && auth.token.email_verified === true) || root.child('admins').child(auth.uid).val() === true)) || (auth != null && auth.uid === $uid && ((root.child('codes').child(newData.child('code').val()).child('courseId').val() === $courseId && root.child('codes').child(newData.child('code').val()).child('active').val() === true && root.child('redemptions').child(newData.child('code').val()).child('uid').val() === auth.uid) || (auth.token.email_verified === true && root.child('paidEmails').child(auth.token.email.toLowerCase().replace('.', ',')).child($courseId).val() === true))))"
+        }
+      }
+    },
+    "codes": {
+      ".read": "(auth != null && ((auth.token.email === 'elmostashar.official@gmail.com' && auth.token.email_verified === true) || root.child('admins').child(auth.uid).val() === true))",
+      ".write": "(auth != null && ((auth.token.email === 'elmostashar.official@gmail.com' && auth.token.email_verified === true) || root.child('admins').child(auth.uid).val() === true))"
+    },
+    "paidEmails": {
+      ".read": "(auth != null && ((auth.token.email === 'elmostashar.official@gmail.com' && auth.token.email_verified === true) || root.child('admins').child(auth.uid).val() === true))",
+      ".write": "(auth != null && ((auth.token.email === 'elmostashar.official@gmail.com' && auth.token.email_verified === true) || root.child('admins').child(auth.uid).val() === true))"
+    },
+    "redemptions": {
+      ".read": "(auth != null && ((auth.token.email === 'elmostashar.official@gmail.com' && auth.token.email_verified === true) || root.child('admins').child(auth.uid).val() === true))",
+      ".write": "(auth != null && ((auth.token.email === 'elmostashar.official@gmail.com' && auth.token.email_verified === true) || root.child('admins').child(auth.uid).val() === true))",
+      "$code": {
+        ".read": "(auth != null && data.child('uid').val() === auth.uid)",
+        ".write": "((auth != null && ((auth.token.email === 'elmostashar.official@gmail.com' && auth.token.email_verified === true) || root.child('admins').child(auth.uid).val() === true)) || (auth != null && newData.child('uid').val() === auth.uid && root.child('codes').child($code).child('active').val() === true && (!data.exists() || data.child('uid').val() === auth.uid)))"
+      }
+    },
+    "admins": {
+      ".read": "(auth != null && ((auth.token.email === 'elmostashar.official@gmail.com' && auth.token.email_verified === true) || root.child('admins').child(auth.uid).val() === true))",
+      ".write": "(auth != null && ((auth.token.email === 'elmostashar.official@gmail.com' && auth.token.email_verified === true) || root.child('admins').child(auth.uid).val() === true))"
+    },
+    "store": {
+      "catalog": {
+        ".read": true,
+        ".write": "(auth != null && ((auth.token.email === 'elmostashar.official@gmail.com' && auth.token.email_verified === true) || root.child('admins').child(auth.uid).val() === true))"
+      },
+      "products": {
+        ".read": "(auth != null && ((auth.token.email === 'elmostashar.official@gmail.com' && auth.token.email_verified === true) || root.child('admins').child(auth.uid).val() === true))",
+        ".write": "(auth != null && ((auth.token.email === 'elmostashar.official@gmail.com' && auth.token.email_verified === true) || root.child('admins').child(auth.uid).val() === true))"
+      },
+      "orders": {
+        ".read": "(auth != null && ((auth.token.email === 'elmostashar.official@gmail.com' && auth.token.email_verified === true) || root.child('admins').child(auth.uid).val() === true))",
+        "$no": {
+          ".write": "(auth != null && ((auth.token.email === 'elmostashar.official@gmail.com' && auth.token.email_verified === true) || root.child('admins').child(auth.uid).val() === true)) || (!data.exists() && newData.exists())",
+          ".validate": "newData.hasChildren(['no','createdAt','status','buyer','items','total']) && newData.child('no').val() === $no && newData.child('createdAt').isNumber() && newData.child('total').isNumber() && newData.child('total').val() >= 0 && newData.child('status').val() === 'new' && newData.child('buyer/name').isString() && newData.child('buyer/name').val().length > 1 && newData.child('buyer/phone').isString() && newData.child('buyer/phone').val().length >= 10 && newData.child('items').hasChildren()",
+          "no": {
+            ".validate": "newData.isString() && newData.val() === $no"
+          },
+          "createdAt": {
+            ".validate": "newData.isNumber()"
+          },
+          "status": {
+            ".validate": "newData.val() === 'new' || (auth != null && ((auth.token.email === 'elmostashar.official@gmail.com' && auth.token.email_verified === true) || root.child('admins').child(auth.uid).val() === true))"
+          },
+          "total": {
+            ".validate": "newData.isNumber() && newData.val() >= 0"
+          },
+          "currency": {
+            ".validate": "newData.isString()"
+          },
+          "lang": {
+            ".validate": "newData.isString()"
+          },
+          "source": {
+            ".validate": "newData.isString()"
+          },
+          "onRequest": {
+            ".validate": "newData.isBoolean()"
+          },
+          "buyer": {
+            "name": {
+              ".validate": "newData.isString() && newData.val().length > 1"
+            },
+            "phone": {
+              ".validate": "newData.isString() && newData.val().length >= 10"
+            },
+            "email": {
+              ".validate": "newData.isString()"
+            },
+            "gov": {
+              ".validate": "newData.isString()"
+            },
+            "address": {
+              ".validate": "newData.isString()"
+            },
+            "notes": {
+              ".validate": "newData.isString()"
+            },
+            "$other": {
+              ".validate": false
+            }
+          },
+          "items": {
+            "$i": {
+              ".validate": "newData.hasChildren(['id','title']) && newData.child('id').isString() && newData.child('title').isString()"
+            },
+            "$other": {
+              ".validate": false
+            }
+          },
+          "$other": {
+            ".validate": false
+          }
+        }
+      }
+    }
+  }
+}

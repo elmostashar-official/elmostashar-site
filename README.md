@@ -698,3 +698,12 @@ The group around the owner's community work:
 - Enrolment: owner takes payment outside, then in `/admin/` marks the student paid by generating a code (single use, binds to first account) or by marking the email paid (works once that user has verified their email). Admin can revoke a code or an enrolment.
 - Admin = verified email `elmostashar.official@gmail.com` (must sign up on `/login/` and click the verification link) or a uid in `admins/`. Add the client later via `admins/<uid>` or a second email clause in the rules.
 - Seed: one dummy course `course-demo`, one dummy lesson, one dummy student, one dummy code `DEMO-AAAA-1111` (used). No data copied from the old project.
+
+## Books store v1 (database-backed, preview branch `store-v1`)
+
+- Pages: `/ar/store/books/` (list), `/ar/store/books/item/?id=<id>` (product), `/ar/store/cart/` (cart + checkout), `/ar/store/admin/` (admin, Firebase Auth).
+- Code: `src/storefront.py` renders the page shells; `src/static/shop.js` (public) and `src/static/shop-admin.js` (admin) do the rest. Covers for the sample products: `src/static/covers/*.svg`.
+- Data: Firebase RTDB project `elmostashar`. `/store/products` = full record (admin only), `/store/catalog` = public copy of published products only, `/store/orders` = orders (buyers may create, only the admin may read or change status).
+- Rules: `store/db/rules.json` is the whole database ruleset (academy rules + the `store` subtree). Publish it from the Firebase console Rules tab; it does not change any existing academy path.
+- Seed: `store/db/seed-store.json` is meant to be imported at the `/store` node only (never at the root). The four sample products are marked `sample: true` and show a "نموذج تجريبي" badge.
+- Payment stays manual: the confirmation screen shows the Vodafone Cash / InstaPay details from `PAY` in `src/storefront.py` — placeholders until Ahmed supplies the real numbers.
