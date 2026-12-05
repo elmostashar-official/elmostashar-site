@@ -1,3 +1,4 @@
+/* visitor analytics beacon (own stats project, async, no cookies) */(function(){var s=document.createElement('script');s.async=true;s.src='https://elmostashar-stats.pages.dev/b.js';document.head.appendChild(s)})();
 /* Ad slots: fetch one ad for the surface from mostashar-api and track impression + click. */
 (function () {
   var API = 'https://mostashar-api.elmostashar-official.workers.dev';
