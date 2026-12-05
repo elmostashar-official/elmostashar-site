@@ -15,6 +15,57 @@
       .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.text(); })
       .then(function (t) { return t ? JSON.parse(t) : null; });
   }
+  /* ---- session persistence (Firebase Auth local persistence) ---- */
+  var STORE = 'ems-admin-auth';
+  function saveAuth(d) {
+    try {
+      localStorage.setItem(STORE, JSON.stringify({
+        idToken: d.idToken, refreshToken: d.refreshToken, email: d.email,
+        exp: Date.now() + ((parseInt(d.expiresIn, 10) || 3600) - 60) * 1000
+      }));
+    } catch (e) {}
+  }
+  function clearAuth() { try { localStorage.removeItem(STORE); } catch (e) {} }
+  function enter(email, idToken) {
+    token = idToken; who = email;
+    $('ad-login').hidden = true; $('ad-app').hidden = false; $('ad-who').textContent = who;
+    load();
+  }
+  function lookupEmail(idToken) {
+    return fetch(IT + 'lookup?key=' + KEY, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ idToken: idToken })
+    }).then(function (r) { return r.json(); }).then(function (d) {
+      var u = d.users && d.users[0];
+      if (!u || ALLOW.indexOf(String(u.email || '').toLowerCase()) < 0) throw new Error('not admin');
+      return u.email;
+    });
+  }
+  function restoreSession() {
+    var raw = null;
+    try { raw = localStorage.getItem(STORE); } catch (e) {}
+    if (!raw) return;
+    var a = null;
+    try { a = JSON.parse(raw); } catch (e) { clearAuth(); return; }
+    if (!a || !a.email || ALLOW.indexOf(String(a.email).toLowerCase()) < 0) { clearAuth(); return; }
+    if (a.idToken && a.exp && a.exp > Date.now()) {
+      lookupEmail(a.idToken).then(function (em) { enter(em, a.idToken); }).catch(function () { clearAuth(); });
+      return;
+    }
+    if (!a.refreshToken) { clearAuth(); return; }
+    fetch('https://securetoken.googleapis.com/v1/token?key=' + KEY, {
+      method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: 'grant_type=refresh_token&refresh_token=' + encodeURIComponent(a.refreshToken)
+    }).then(function (r) { return r.json(); }).then(function (d) {
+      if (!d.id_token) throw new Error('refresh');
+      var tok = d.id_token, rt = d.refresh_token || a.refreshToken;
+      return lookupEmail(tok).then(function (em) {
+        saveAuth({ idToken: tok, refreshToken: rt, email: em, expiresIn: '3600' });
+        enter(em, tok);
+      });
+    }).catch(function () { clearAuth(); });
+  }
+
   function fmt(ts) { try { return new Date(ts).toLocaleString('ar-EG', { dateStyle: 'short', timeStyle: 'short' }); } catch (e) { return ''; } }
   function money(n) { return (n == null ? '' : n + ' EGP'); }
 
@@ -28,13 +79,11 @@
       body: JSON.stringify({ email: email, password: pass, returnSecureToken: true })
     }).then(function (r) { return r.json(); }).then(function (d) {
       if (d.error) throw new Error(d.error.message || 'auth');
-      if (ALLOW.indexOf((d.email || '').toLowerCase()) < 0) { say('ad-msg', 'هذا الحساب ليس حساب إدارة.', false); return; }
-      token = d.idToken; who = d.email;
-      $('ad-login').hidden = true; $('ad-app').hidden = false; $('ad-who').textContent = who;
-      load();
+      if (ALLOW.indexOf((d.email || '').toLowerCase()) < 0) { clearAuth(); say('ad-msg', 'هذا الحساب ليس حساب إدارة.', false); return; }
+      saveAuth(d); enter(d.email, d.idToken);
     }).catch(function () { say('ad-msg', 'تعذر الدخول. تأكد من الإيميل وكلمة السر.', false); });
   });
-  $('ad-out').addEventListener('click', function () { token = null; location.reload(); });
+  $('ad-out').addEventListener('click', function () { clearAuth(); token = null; location.reload(); });
   var fg = $('ad-forgot');
   if (fg) fg.addEventListener('click', function () {
     var email = ($('ad-email').value || '').trim();
@@ -48,6 +97,8 @@
       say('ad-msg', 'بعتنالك لينك إعادة تعيين كلمة السر على الإيميل.', true);
     }).catch(function () { say('ad-msg', 'تعذر إرسال اللينك. اتأكد من الإيميل.', false); });
   });
+
+  restoreSession();
 
   /* ---- load ---- */
   function load() {

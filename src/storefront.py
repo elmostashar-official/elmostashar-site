@@ -280,4 +280,4 @@ def admin_body(L, fn, prefix=''):
 {_css()}
 {_cfg(L, fn)}
 <script>window.SF_ADMIN_EMAILS={json.dumps(ADMIN_EMAILS)};window.SF_API_KEY={json.dumps(API_KEY)}</script>
-<script src="{prefix}/shop-admin.js?v=2" defer></script>'''
+<script src="{prefix}/shop-admin.js?v=3" defer></script>'''
