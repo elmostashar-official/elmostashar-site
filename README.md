@@ -587,9 +587,9 @@ The group around the owner's community work:
 - Storage adapter lives in src/static/atharha-admin.js (Store.put): `supabase` (default) or `http`
   (any endpoint + key in settings.storage). Swap without touching the admin UI.
 - Public routes: /atharha/p/?s=<slug>, /atharha/a/?s=<slug>, /atharha/u/<author-slug>.
-  Pretty /atharha/p/<slug> needs a Pages Function; _redirects rewrites drop the path segment.
+  Pretty /atharha/{p,a,u}/<slug> are served by Pages Functions in `functions/atharha/*/[[path]].js` (they serve the static shell; the JS reads the slug from the path). The ?s= form still works as a fallback.
 - Live product lists: /atharha/products.html and /ar/seller-atharha-merchant render DB products.
-- Open: pretty /atharha/p/<slug> (Pages Function); articles list on the /atharha/ index.
+- Open: articles list on the /atharha/ index.
 
 ## Chat PWA (live)
 
