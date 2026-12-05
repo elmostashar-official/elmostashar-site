@@ -146,7 +146,10 @@ def base(L, fn):
 
 def _cfg(L, fn, extra=''):
     b = base(L, fn)
-    cfg = {'db': DB, 'lang': L, 'item': b + '/item/', 'cart': fn('cart.html', L), 'pay': PAY, 'preview': True,
+    pay = {}
+    for k, v in PAY.items():
+        pay[k] = dict(v, value='') if v.get('placeholder') else dict(v)
+    cfg = {'db': DB, 'lang': L, 'item': b + '/item/', 'cart': fn('cart.html', L), 'pay': pay, 'preview': True,
            'admin': '/' + L + '/store/admin/', 's': {k: t(L, k) for k in T['ar']}}
     return f'<script>window.SF={json.dumps(cfg, ensure_ascii=False)};window.SF_GOVS={json.dumps(GOVS, ensure_ascii=False)}</script>'
 
