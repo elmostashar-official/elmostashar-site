@@ -42,6 +42,14 @@ a{color:inherit}
 .hub a{display:block;text-decoration:none;border:1px solid var(--line);border-radius:14px;padding:20px;background:color-mix(in srgb,var(--brand) 4%,var(--bg))}
 .hub h2{margin:0 0 6px;font-size:1.15rem}
 .hub p{margin:0;color:var(--mut);font-size:.94rem}
+.storegrid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));margin:18px 0}
+.pcard{display:block;text-decoration:none;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg)}
+.pcard h3{margin:10px 12px 4px;font-size:1rem;line-height:1.4}
+.pcard .sf-cover{width:100%;aspect-ratio:3/4;object-fit:cover;display:block}
+.pcard .sf-cover-ph{aspect-ratio:3/4;display:flex;align-items:center;justify-content:center;padding:10px;text-align:center;font-weight:600;background:rgba(15,61,62,.08);color:var(--brand)}
+.pcard .prow{display:flex;justify-content:space-between;gap:8px;padding:6px 12px 14px;color:var(--mut);font-size:.9rem}
+.sf-cartlink{text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:.9rem;white-space:nowrap}
+.sf-badge{display:inline-block;margin-inline-start:8px;font-size:.72rem;padding:2px 8px;border-radius:999px;background:rgba(217,180,106,.18);color:#8a6a22}
 footer.pp2{border-top:1px solid var(--line);padding:18px 20px;color:var(--mut);font-size:.85rem;text-align:center}
 '''
 
