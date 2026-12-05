@@ -688,3 +688,13 @@ The group around the owner's community work:
   compare against `/notice-version.json`.
 - Notice version is now `2026-12-04.3` (adds the Consent section and the exact opt-out label «استخدام بياناتي في تحسين المستشار», checked by default; unchecking sets training_opt_out=true). All `/xx/privacy.html` pages drop the old "no accounts / no personal data" claim and show the accounts, training and retention sections (Arabic and English text; other languages show the English text). Terms pages get an "accounts and interactive services" line pointing to /ar/terms-privacy/.
 - **Single source of truth (parent decision):** opt-out and consent go through the bots worker (`GET/POST /chat/privacy` -> `{train}`, `{delete:true}`; `GET/POST /chat/consent` -> `{consent,v,ver,...}`), same bearer token as /chat. The Supabase tables `privacy_prefs` and `privacy_consents` are created but unused by the site; do not write to them. Service worker cache is `ms-v2` and `/chat.js` is network-first so gate changes reach returning users.
+
+## Academy accounts, enrolment and admin (Firebase RTDB project `elmostashar`)
+
+- Pages (static, vanilla JS over Firebase REST, no SDK): `/login/`, `/student/`, `/admin/` on https://mostafamahmoud-academy.pages.dev/ (also under `/academy/`). Source: `academy/static/*.js`, pages in `academy/build.py`.
+- Deploy: `academy/public` (plus a copy under `academy/`) uploaded with wrangler to project `mostafamahmoud-academy` (no git source).
+- DB: https://elmostashar-default-rtdb.firebaseio.com, email/password auth, no anonymous. Rules: `academy/db/rules.json` (published by pasting into the console Rules editor; RTDB rules have no `numChildren`).
+- Model: `catalogue` (public: titles only), `content/<course>/<lesson>/videoUrl` (enrolled or admin), `exams/<id>` (enrolled in its course), `students/<uid>`, `enrolled/<uid>/<course>`, `codes/<code>` (admin only), `redemptions/<code>` (first uid wins), `paidEmails/<email with . as ,>/<course>`, `admins/<uid>`.
+- Enrolment: owner takes payment outside, then in `/admin/` marks the student paid by generating a code (single use, binds to first account) or by marking the email paid (works once that user has verified their email). Admin can revoke a code or an enrolment.
+- Admin = verified email `elmostashar.official@gmail.com` (must sign up on `/login/` and click the verification link) or a uid in `admins/`. Add the client later via `admins/<uid>` or a second email clause in the rules.
+- Seed: one dummy course `course-demo`, one dummy lesson, one dummy student, one dummy code `DEMO-AAAA-1111` (used). No data copied from the old project.

@@ -6,7 +6,7 @@ import json, io, os
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, 'public')
 DATA = json.load(io.open(os.path.join(ROOT, 'content', 'questions.json'), encoding='utf-8'))
-APP = 'https://mostafamahmoudacademy.web.app/'
+APP = '/academy/login/'
 WA = 'https://wa.me/201146681064'
 MAIN = ''
 
@@ -60,6 +60,23 @@ h2.sec{scroll-margin-top:4rem}
 .legal p,.legal li{font-size:.95rem}
 '''
 
+
+EXTRA = """
+.mut{color:var(--mut)}.ok{color:#1c7c3a}.bad{color:#b3261e}
+.note{margin:.6rem 0;min-height:1.4em;font-weight:600}
+.narrow{max-width:420px;margin:2rem auto}
+label{display:block;margin:.6rem 0 .2rem;font-weight:600;font-size:.92rem}
+input,select{width:100%;font:inherit;padding:.6rem .8rem;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+button.main{font:inherit;width:100%;margin-top:1rem;padding:.75rem;border:0;border-radius:14px;background:var(--navy);color:#fff;font-weight:700;cursor:pointer}
+button.main:disabled{opacity:.6}
+.tabs{display:flex;gap:.4rem;margin-bottom:.6rem}.tab{flex:1;font:inherit;padding:.5rem;border:1px solid var(--line);border-radius:12px;background:transparent;color:var(--ink);cursor:pointer}.tab.on{background:var(--navy);color:#fff}
+.linkbtn{font:inherit;background:none;border:0;color:var(--link);cursor:pointer;padding:.4rem 0;text-decoration:underline}
+.lbtn{display:block;width:100%;text-align:start;font:inherit;padding:.5rem .8rem;margin:.25rem 0;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);cursor:pointer}
+.sm{font:inherit;font-size:.82rem;padding:.2rem .6rem;margin-inline-end:.3rem;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--ink);cursor:pointer}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{text-align:start;padding:.45rem .5rem;border-bottom:1px solid var(--line)}
+.row{display:flex;gap:.5rem;flex-wrap:wrap}.row>*{flex:1 1 160px;width:auto}.row button{flex:0 0 auto}
+"""
+
 HEAD = '''<!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title><meta name="description" content="{desc}">
@@ -80,7 +97,9 @@ FOOT = '''</main><footer>
 </footer></body></html>'''
 
 def page(path, title, desc, body):
-    out = HEAD.format(title=title, desc=desc, css=CSS, app=APP)
+    out = HEAD.format(title=title, desc=desc, css=CSS + EXTRA, app=APP)
+    if path.split('/')[0] in ('login', 'student', 'admin'):
+        out = out.replace('<meta name="theme-color"', '<meta name="robots" content="noindex"><meta name="theme-color"', 1)
     out += body + FOOT.format(app=APP, main=MAIN)
     dest = os.path.join(OUT, path)
     d = os.path.dirname(dest)
@@ -176,3 +195,37 @@ page('legal/index.html', 'حقوق الملكية والخصوصية والشر�
 
 io.open(os.path.join(OUT, 'robots.txt'), 'w', encoding='utf-8').write('User-agent: *\nAllow: /\n')
 print('total questions:', TOTAL_Q, 'lessons:', len(LESSONS))
+
+
+# ---- accounts, student area, admin panel (client side, Firebase REST) ----
+import shutil
+STATIC = os.path.join(ROOT, 'static')
+for f in os.listdir(STATIC):
+    shutil.copy(os.path.join(STATIC, f), os.path.join(OUT, f))
+SC = lambda *n: ''.join('<script src="/academy/%s.js" defer></script>' % x for x in n)
+page('login/index.html', 'دخول الطلبة | أكاديمية د. مصطفى محمود', 'تسجيل الدخول أو إنشاء حساب لطلبة الأكاديمية.',
+ '<div class="card narrow"><h1 style="margin:0 0 .5rem;font-size:1.4rem">دخول الطلبة</h1>'
+ '<div class="tabs"><button class="tab on" id="t-in" type="button">دخول</button><button class="tab" id="t-up" type="button">حساب جديد</button></div>'
+ '<form id="f" autocomplete="on"><div id="name-row" style="display:none"><label for="name">الاسم</label><input id="name" autocomplete="name"></div>'
+ '<label for="email">البريد الإلكتروني</label><input id="email" type="email" dir="ltr" autocomplete="email" required>'
+ '<div id="pw-row"><label for="pw">كلمة المرور</label><input id="pw" type="password" dir="ltr" autocomplete="current-password" required minlength="6"></div>'
+ '<button class="main" id="go" type="submit">دخول</button></form><p id="msg" class="note"></p>'
+ '<button class="linkbtn" id="forgot" type="button">نسيت كلمة المرور؟</button>'
+ '<p class="mut" style="font-size:.88rem;margin:.4rem 0 0">الاشتراك يتم بعد الدفع خارج الموقع، ثم يصلك كود تفعيل من الأكاديمية. للاستفسار: <a href="%s" rel="noopener">واتساب</a>.</p></div>%s' % (WA, SC('app','login')))
+page('student/index.html', 'منطقة الطالب | أكاديمية د. مصطفى محمود', 'دروس الطالب المشترك.',
+ '<section class="hero" style="padding-bottom:.5rem"><h1 style="font-size:1.6rem">منطقة الطالب</h1><p><span id="who"></span> · <button class="linkbtn" id="out" type="button">تسجيل الخروج</button></p></section>'
+ '<p id="msg" class="note"></p>'
+ '<div id="verify" class="card" style="display:none;margin-bottom:.8rem"><p style="margin:0 0 .4rem">أكّد بريدك الإلكتروني ليفتح اشتراكك تلقائياً لو الأكاديمية سجلتك كمدفوع.</p><button class="sm" id="vbtn" type="button">إرسال رابط التأكيد</button></div>'
+ '<div id="redeem" class="card" style="margin-bottom:.8rem"><h3 style="margin:0 0 .3rem">عندك كود تفعيل؟</h3><form id="rf" class="row"><input id="code" dir="ltr" placeholder="XXXX-XXXX-XXXX" autocomplete="off"><button class="sm" type="submit">تفعيل</button></form></div>'
+ '<div id="courses" class="grid" style="grid-template-columns:1fr"></div>' + SC('app','student'))
+page('admin/index.html', 'لوحة الإدارة | أكاديمية د. مصطفى محمود', 'لوحة إدارة الأكاديمية.',
+ '<section class="hero" style="padding-bottom:.5rem"><h1 style="font-size:1.6rem">لوحة الإدارة</h1><p><button class="linkbtn" id="out" type="button">تسجيل الخروج</button></p></section><p id="msg" class="note"></p>'
+ '<div id="app" style="display:none">'
+ '<h2>الطلبة <span id="cnt" class="mut" style="font-size:.9rem"></span></h2><div class="card tw"><table><thead><tr><th>الاسم</th><th>البريد</th><th>الدفع</th><th>الدورة</th><th></th></tr></thead><tbody id="stb"></tbody></table></div>'
+ '<h2>الدورة</h2><div class="card"><select id="course"></select></div>'
+ '<h2>تحديد بريد كمدفوع (بدون كود)</h2><div class="card"><form id="pf" class="row"><input id="pemail" type="email" dir="ltr" placeholder="student@email.com"><button class="sm" type="submit">تحديد كمدفوع</button></form><div class="tw"><table><tbody id="ptb"></tbody></table></div></div>'
+ '<h2>أكواد التفعيل</h2><div class="card"><div class="row"><input id="note" placeholder="ملاحظة (اسم الطالب)"><button class="sm" id="gen" type="button">إنشاء كود جديد</button></div>'
+ '<div class="tw"><table><thead><tr><th>الكود</th><th>الدورة</th><th>ملاحظة</th><th>الحالة</th><th></th></tr></thead><tbody id="ctb"></tbody></table></div></div>'
+ '<h2>المحتوى</h2><div class="card"><form id="cf" class="row"><input id="ctitle" placeholder="اسم دورة جديدة"><button class="sm" type="submit">إضافة دورة</button></form></div>'
+ '<div class="card" style="margin-top:.6rem"><form id="lf"><div class="row"><input id="ltitle" placeholder="عنوان الدرس"><input id="lurl" dir="ltr" placeholder="https://..."></div><button class="sm" style="margin-top:.6rem" type="submit">إضافة درس للدورة المختارة</button></form></div>'
+ '</div>' + SC('app','admin'))
