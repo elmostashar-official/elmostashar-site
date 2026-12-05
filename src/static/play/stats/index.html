@@ -1,0 +1,28 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>إحصائيات الزوار</title>
+<style>body{font-family:system-ui,Tahoma,sans-serif;margin:0;background:#f5f6f8;color:#111}main{max-width:980px;margin:auto;padding:16px}h1{font-size:1.3rem}.card{background:#fff;border-radius:10px;padding:14px;margin:12px 0;box-shadow:0 1px 3px #0002}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.n{font-size:1.8rem;font-weight:700}table{width:100%;border-collapse:collapse;font-size:.85rem}td,th{padding:4px 6px;border-bottom:1px solid #eee;text-align:start;word-break:break-all}input,button{font:inherit;padding:8px;margin:4px 0;width:100%;box-sizing:border-box}button{cursor:pointer}.err{color:#b00}</style></head><body><main>
+<h1>إحصائيات الزوار <small id="host"></small></h1>
+<div id="login" class="card"><label>البريد<input id="em" type="email" autocomplete="username" value="elmostashar.official@gmail.com"></label><label>كلمة السر<input id="pw" type="password" autocomplete="current-password"></label><button id="go">دخول</button><div id="msg" class="err"></div></div>
+<div id="out" hidden></div></main>
+<script>
+var KEY="AIzaSyCv-K1XTwKtY8vzsFWBmGB76Y5qw00THlA",DB="https://play-elmostashar-default-rtdb.firebaseio.com";
+function $(i){return document.getElementById(i)}
+$("host").textContent=location.host;
+function el(t,tx,c){var e=document.createElement(t);if(tx!=null)e.textContent=tx;if(c)e.className=c;return e}
+function tp(rows,f,n){var m={};rows.forEach(function(r){var k=f(r)||"(none)";m[k]=(m[k]||0)+1});return Object.keys(m).map(function(k){return[k,m[k]]}).sort(function(a,b){return b[1]-a[1]}).slice(0,n)}
+function tbl(title,data){var c=el("div",null,"card");c.appendChild(el("b",title));var t=el("table");data.forEach(function(r){var tr=el("tr");r.forEach(function(x){tr.appendChild(el("td",x))});t.appendChild(tr)});c.appendChild(t);return c}
+function br(ua){var m=ua.match(/(Edg|OPR|Firefox|Chrome|Safari)\/[\d.]+/);return m?m[0].replace("Edg","Edge").replace("OPR","Opera"):"other"}
+function os(ua){return /Windows/.test(ua)?"Windows":/Android/.test(ua)?"Android":/Linux/.test(ua)?"Linux":/Mac|iPhone|iPad/.test(ua)?"Apple":"other"}
+function render(d){var rows=Object.keys(d||{}).map(function(k){return d[k]}).sort(function(a,b){return b.ts-a.ts});var o=$("out");o.textContent="";o.hidden=false;
+var day=Date.now()-864e5,u={},u24={};rows.forEach(function(r){u[r.vid]=1;if(r.ts>day)u24[r.vid]=1});
+var g=el("div",null,"grid");[["الزيارات",rows.length],["زوار فريدين",Object.keys(u).length],["آخر 24 ساعة",rows.filter(function(r){return r.ts>day}).length],["فريدين 24 ساعة",Object.keys(u24).length],["بوتات",rows.filter(function(r){return r.bot}).length]].forEach(function(x){var c=el("div",null,"card");c.appendChild(el("div",x[1],"n"));c.appendChild(el("div",x[0]));g.appendChild(c)});o.appendChild(g);
+o.appendChild(tbl("أكثر الصفحات",tp(rows,function(r){return(r.path||"").split("?")[0]},15)));
+o.appendChild(tbl("المصادر (referrer)",tp(rows,function(r){return r.ref},10)));
+o.appendChild(tbl("المتصفح",tp(rows,function(r){return br(r.ua||"")},8)));
+o.appendChild(tbl("النظام",tp(rows,function(r){return os(r.ua||"")},8)));
+o.appendChild(tbl("الجهاز",tp(rows,function(r){return r.dev},4)));
+o.appendChild(tbl("اللغة",tp(rows,function(r){return r.lang},8)));
+o.appendChild(tbl("المنطقة الزمنية",tp(rows,function(r){return r.tz},8)));
+o.appendChild(tbl("الشاشة",tp(rows,function(r){return r.scr},8)));
+o.appendChild(tbl("آخر 50 زيارة",rows.slice(0,50).map(function(r){return[new Date(r.ts).toLocaleString("en-GB"),r.path,r.vid,r.dev]})))}
+$("go").onclick=function(){$("msg").textContent="";fetch("https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key="+KEY,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:$("em").value,password:$("pw").value,returnSecureToken:true})}).then(function(r){return r.json()}).then(function(j){if(!j.idToken)throw 0;$("login").hidden=true;return fetch(DB+"/visits.json?orderBy=%22%24key%22&limitToLast=5000&auth="+j.idToken)}).then(function(r){return r.json()}).then(render).catch(function(){$("msg").textContent="فشل الدخول"})};
+</script></body></html>

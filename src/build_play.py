@@ -69,7 +69,7 @@ def shell(title, body, active='', desc='متجر المستشار'):
 <title>{E(title)} | المستشار Play</title><meta name="description" content="{E(desc)}">
 <meta name="theme-color" content="#0f3d3e">
 <script>try{{var th=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=th}}catch(e){{}}</script>
-<style>{HEAD_CSS}</style></head><body>
+<style>{HEAD_CSS}</style><script src="/t.js" defer></script></head><body>
 <header class="pp"><a class="brand" href="/">المستشار <span>Play</span></a><nav>{nav}</nav></header>
 <main class="wrap">{body}</main>
 <footer class="pp2">المستشار Play — الكتب والتطبيقات في مكان واحد.</footer>
@@ -143,6 +143,10 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     for f in ('shop.js', 'shop-admin.js'):
         shutil.copy('src/static/' + f, os.path.join(OUT, f))
+    # visitor tracker: /t.js and the /stats dashboard are part of the site
+    shutil.copy('src/static/play/t.js', os.path.join(OUT, 't.js'))
+    os.makedirs(os.path.join(OUT, 'stats'), exist_ok=True)
+    shutil.copy('src/static/play/stats/index.html', os.path.join(OUT, 'stats/index.html'))
     covers_src = 'src/static/covers'
     if os.path.isdir(covers_src):
         shutil.copytree(covers_src, os.path.join(OUT, 'covers'), dirs_exist_ok=True)
