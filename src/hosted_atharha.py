@@ -118,7 +118,8 @@ def pages():
     <div class="card"><div class="ph">صورة منتج</div><h3>منتج ٢ <span class="badge">مبدئي</span></h3><p class="lead">وصف قصير - محتاج النص</p></div>
     <div class="card"><div class="ph">صورة منتج</div><h3>منتج ٣ <span class="badge">مبدئي</span></h3><p class="lead">وصف قصير - محتاج النص</p></div>
   </div>
-</section>'''
+</section>
+<section id="live-articles"></section>'''
     products = f'''
 <h1>المنتجات <span class="badge">{E(PH)}</span></h1>
 <p class="lead">المنتجات المنشورة من لوحة التحكم بتظهر هنا تلقائيًا. الكروت اللي تحت مبدئية لحد ما تضيف منتجاتك.</p>
@@ -140,7 +141,8 @@ def pages():
 <p class="lead">بيانات التواصل الحقيقية لسه مش موجودة. لحد ما توصلنا، أي استفسار يروح لصفحة التواصل في المستشار.</p>
 <div class="ph">رقم واتساب / انستجرام / فيسبوك - محتاجينهم</div>
 <p><a class="btn" href="/ar/contact">تواصل مع المستشار</a></p>'''
-    out.append(('atharha/index.html', shell('الرئيسية', home)))
+    _hp = shell('الرئيسية', home).replace('</main>', '<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="/atharha-public.js"></script></main>')
+    out.append(('atharha/index.html', _hp))
     _pp = shell('المنتجات', products)
     _pp = _pp.replace('</main>', '<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="/atharha-public.js"></script></main>')
     out.append(('atharha/products.html', _pp))
