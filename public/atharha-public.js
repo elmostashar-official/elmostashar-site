@@ -61,11 +61,21 @@
     var r = await sb.from('seller_products').select('slug,title,price,currency,qty,image_url').eq('status', 'published').order('created_at', { ascending: false }).limit(24);
     if (!r.data || !r.data.length) return;
     box.innerHTML = '<div class="grid">' + r.data.map(function (p) {
-      return '<a class="card" href="/atharha/p/?s=' + esc(p.slug) + '">' +
+      return '<a class="card" href="/atharha/p/' + encodeURIComponent(p.slug) + '">' +
         (p.image_url ? '<img src="' + esc(p.image_url) + '" alt="" style="width:100%;border-radius:12px">' : '<div class="ph">صورة منتج</div>') +
         '<h3>' + esc(p.title) + '</h3><p class="lead">' + money(p.price, p.currency) + '</p></a>';
     }).join('') + '</div>';
   }
+  async function liveArticles() {
+    var box = document.getElementById('live-articles');
+    if (!box) return;
+    var r = await sb.from('site_articles').select('slug,title,created_at').eq('status', 'published').order('created_at', { ascending: false }).limit(12);
+    if (!r.data || !r.data.length) return;
+    box.innerHTML = '<h2>المقالات</h2><div class="grid">' + r.data.map(function (a) {
+      return '<a class="card" href="/atharha/a/' + encodeURIComponent(a.slug) + '"><h3>' + esc(a.title) + '</h3></a>';
+    }).join('') + '</div>';
+  }
+  if (document.getElementById('live-articles')) { liveArticles(); return; }
   if (document.getElementById('live-products')) { liveList(); return; }
   (kind === 'p' ? product : kind === 'a' ? article : kind === 'u' ? author : function () { miss(); })();
 })();

@@ -1,5 +1,5 @@
 /* المستشار service worker: an app shell that opens without a connection. */
-const CACHE = 'ms-v2';
+const CACHE = 'ms-v3';
 const SHELL = ['/ar/chat', '/ar/chat.html', '/offline.html', '/chat.js', '/icons/icon-192.png', '/icons/icon-512.png', '/manifest.webmanifest'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL).catch(() => {})).then(() => self.skipWaiting()));
@@ -12,7 +12,7 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;
-  if (req.mode === 'navigate' || url.pathname === '/chat.js') {
+  if (req.mode === 'navigate' || url.pathname === '/chat.js' || url.pathname.startsWith('/atharha-')) {
     e.respondWith(fetch(req).then(r => { const cp = r.clone(); caches.open(CACHE).then(c => c.put(req, cp)); return r; })
       .catch(() => caches.match(req).then(m => m || caches.match('/offline.html'))));
     return;
