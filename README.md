@@ -50,6 +50,17 @@ GoatCounter, account https://elmostashar.goatcounter.com/ (brand Gmail login, sa
 vault as "GoatCounter - El Mostashar"). The tag is in the build template, so every page and
 every future build carries it. Credentials are in the user's vault, not in this repo.
 
+**Visitor tracker (added 2026-12-07).** The per-visit beacon lives in the build itself, so every
+deploy carries it: `<script defer src="https://elmostashar-stats.pages.dev/b.js"></script>` at the end
+of `src/build.py` (main template), `src/hosted_atharha.py` (`shell()`), `src/chat.py`, and the two
+static pages `src/static/join/index.html` and `src/static/library-books-ar.html`. Before this it had
+been bolted onto the deployed `ads.js` only, and each Cloudflare Git build (which runs
+`python3 src/build.py` and publishes `public/`) wiped it: deploys of 6 Dec 00:12, 6 Dec 06:06 and
+7 Dec 06:26 all came back without it. Never inject it into a deployment only.
+Dashboard: https://elmostashar-stats.pages.dev/d-4c517587be4fdc1fd78acaac3508f3f0/ (academy:
+https://mmacademy-stats.pages.dev/d-79915d33e46f373cf933adafab197bb1/). Data goes to a Google Sheet
+through Apps Script; the dashboards read `/api/stats?p=<key>`.
+
 ## Store
 
 Static product pages + a client-side cart (`src/static/store.js`) + an order form that POSTs one

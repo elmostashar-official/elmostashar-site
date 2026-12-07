@@ -93,6 +93,7 @@ footer.site{{border-top:1px solid var(--line);background:#fff;padding:22px 0;col
 <footer class="site"><div class="wrap">
   <p>{E(NAME)} - موقع مستضاف على بنية المستشار. <a href="/ar/store/">المتجر</a></p>
 </div></footer>
+<script defer src="https://elmostashar-stats.pages.dev/b.js"></script>
 </body></html>'''
 
 

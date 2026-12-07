@@ -120,6 +120,7 @@ header a,header button{color:#fff;background:rgba(255,255,255,.14);border:0;bord
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="/chat.js"></script>
+<script defer src="https://elmostashar-stats.pages.dev/b.js"></script>
 </body></html>'''
 
 
