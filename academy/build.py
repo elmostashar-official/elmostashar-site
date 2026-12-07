@@ -94,7 +94,7 @@ FOOT = '''</main><footer>
 <p style="margin:.2rem 0"><a href="/academy/lessons/">الدروس</a> · <a href="/academy/exams/">الاختبارات</a> · <a href="/academy/legal/">حقوق الملكية والخصوصية والشروط</a> · <a href="{app}" rel="noopener">دخول الطلبة</a></p>
 <p style="margin:.6rem 0 0"><a class="credit" href="/" dir="ltr">Powered by <b>المستشار</b></a></p>
 <p style="margin:.5rem 0 0;font-size:.82rem">أكاديمية د. مصطفى محمود، منصة علمية وتعليمية لطلبة الحقوق.</p>
-</footer></body></html>'''
+</footer><script defer src="https://mmacademy-stats.pages.dev/b.js"></script></body></html>'''
 
 def page(path, title, desc, body):
     out = HEAD.format(title=title, desc=desc, css=CSS + EXTRA, app=APP)

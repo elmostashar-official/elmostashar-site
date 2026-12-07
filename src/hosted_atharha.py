@@ -83,16 +83,24 @@ h1{{font-size:1.9rem;margin:.2em 0 .5em}}
 .btn{{display:inline-block;background:var(--brand);color:#fff;text-decoration:none;padding:11px 22px;border-radius:999px;font-weight:700}}
 footer.site{{border-top:1px solid var(--line);background:#fff;padding:22px 0;color:var(--muted);font-size:.9rem}}
 .badge{{display:inline-block;background:#f4ece1;color:#7a6a58;border-radius:999px;padding:2px 10px;font-size:.78rem;margin-inline-start:8px}}
+.adslot:empty{{display:none}}
+.adslot{{margin:0 0 26px}}
+.adcard{{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:#fff}}
+.adlabel{{font-size:.72rem;color:var(--muted);border:1px solid currentColor;border-radius:4px;padding:0 6px;margin-inline-end:8px}}
+.adlink{{display:block;text-decoration:none;color:inherit;margin-top:8px}}
+.adlink b{{display:block;margin-bottom:2px}}
+.adlink span{{color:var(--muted);font-size:.9rem;display:block}}
 {ADMIN_CSS}
 </style></head><body>
 <header class="site"><div class="wrap bar">
   <a class="logo" href="{root}index.html"><span class="mark">أثرها</span>{E(NAME)}</a>
   <nav>{nav}</nav>
 </div></header>
-<main><div class="wrap">{body}</div></main>
+<main><div class="wrap">{body}<div class="adslot" data-surface="store" data-slot="inline" data-page="atharha"></div></div></main>
 <footer class="site"><div class="wrap">
   <p>{E(NAME)} - موقع مستضاف على بنية المستشار. <a href="/ar/store/">المتجر</a></p>
 </div></footer>
+<script src="/ads.js" defer></script>
 <script defer src="https://elmostashar-stats.pages.dev/b.js"></script>
 </body></html>'''
 
