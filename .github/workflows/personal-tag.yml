@@ -1,0 +1,43 @@
+name: personal-tag
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  tag:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Mirror the live site
+        run: |
+          wget -q --recursive --level=3 --no-parent --page-requisites -e robots=off -P mirror https://ahmedsamy-official.web.app/
+          python3 - <<'PY'
+          import io, os
+          root = 'mirror/ahmedsamy-official.web.app'
+          adir = os.path.join(root, 'assets')
+          if os.path.isdir(adir):
+              for f in os.listdir(adir):
+                  if '?' in f:
+                      os.rename(os.path.join(adir, f), os.path.join(adir, f.split('?')[0]))
+          TAG = '<script async src="https://www.googletagmanager.com/gtag/js?id=G-F9YPW3XKNW"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-F9YPW3XKNW");</script>'
+          n = 0
+          for r, d, fs in os.walk(root):
+              for f in fs:
+                  if not f.endswith('.html'):
+                      continue
+                  p = os.path.join(r, f)
+                  s = io.open(p, encoding='utf-8').read()
+                  if 'G-F9YPW3XKNW' in s or '</head>' not in s:
+                      continue
+                  io.open(p, 'w', encoding='utf-8').write(s.replace('</head>', TAG + '</head>', 1))
+                  n += 1
+          print('tagged pages:', n)
+          PY
+          echo '{"hosting":{"public":"mirror/ahmedsamy-official.web.app","ignore":["firebase.json","**/.*"]}}' > firebase.personal.json
+      - name: Deploy to Firebase
+        env:
+          FIREBASE_TOKEN: ${{ secrets.FIREBASE_TOKEN }}
+        run: npx --yes firebase-tools@13 deploy --only hosting --project ahmedsamy-official --config firebase.personal.json --non-interactive
+      - name: Verify
+        run: |
+          curl -fsS https://ahmedsamy-official.web.app/ | grep -q G-F9YPW3XKNW && echo "tag OK"
+          curl -fsS -o /dev/null -w "css %{http_code}\n" "https://ahmedsamy-official.web.app/assets/style.css"
