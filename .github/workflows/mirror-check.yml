@@ -1,0 +1,41 @@
+name: mirror-check
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '40 3 * * *'
+permissions:
+  contents: read
+jobs:
+  mirrors:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build
+        run: python3 src/build.py
+      - name: Deploy Netlify
+        env:
+          NETLIFY_TOKEN: ${{ secrets.NETLIFY_TOKEN }}
+        run: npx --yes netlify-cli@17 deploy --prod --dir=public --site c1e00b67-0c8a-4911-8ddd-543e665f0548 --auth "$NETLIFY_TOKEN" --message "mirror refresh"
+      - name: Deploy Surge
+        env:
+          SURGE_LOGIN: ${{ secrets.SURGE_LOGIN }}
+          SURGE_TOKEN: ${{ secrets.SURGE_TOKEN }}
+        run: npx --yes surge ./public elmostashar.surge.sh
+      - name: Verify the GA4 tag on every host
+        run: |
+          missing=""
+          for u in https://elmostashar.pages.dev/ar/ https://elmostashar.web.app/ar https://elmostashar.netlify.app/ar/ https://elmostashar.surge.sh/ar/ https://elmostashar.dpdns.org/ar/; do
+            if curl -fsS -L --max-time 30 "$u" | grep -q G-9N5TE0K51C; then
+              echo "OK   $u"
+            else
+              echo "MISS $u"
+              missing="$missing $u"
+            fi
+          done
+          if [ -n "$missing" ]; then
+            echo "::error::GA4 tag missing on:$missing"
+            exit 1
+          fi
