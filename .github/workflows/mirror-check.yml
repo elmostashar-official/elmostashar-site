@@ -20,11 +20,13 @@ jobs:
           NETLIFY_TOKEN: ${{ secrets.NETLIFY_TOKEN }}
         run: npx --yes netlify-cli@17 deploy --prod --dir=public --site c1e00b67-0c8a-4911-8ddd-543e665f0548 --auth "$NETLIFY_TOKEN" --message "mirror refresh"
       - name: Deploy Surge
+        if: always()
         env:
           SURGE_LOGIN: ${{ secrets.SURGE_LOGIN }}
           SURGE_TOKEN: ${{ secrets.SURGE_TOKEN }}
         run: npx --yes surge ./public elmostashar.surge.sh
       - name: Verify the GA4 tag on every host
+        if: always()
         run: |
           missing=""
           for u in https://elmostashar.pages.dev/ar/ https://elmostashar.web.app/ar https://elmostashar.netlify.app/ar/ https://elmostashar.surge.sh/ar/ https://elmostashar.dpdns.org/ar/; do
