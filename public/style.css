@@ -194,3 +194,7 @@ footer p{max-width:720px;margin:.8rem auto 0;font-size:.88rem;color:var(--mut)}.
 [data-theme="dark"] .sboxwrap input{background:#151a22;border-color:#26303d;color:#e8eef5}
 
 .warnbox{background:#fdf1dc;border:1px solid #e3c48f;border-radius:10px;padding:10px 14px;color:#7a5418}
+.emailbox{margin:1.2rem 0 1.4rem;padding:1rem 1.2rem;border:1px solid var(--edge);border-radius:var(--r);background:var(--glass);box-shadow:var(--shadow)}
+.elabel{font-weight:700;margin-bottom:.35rem}
+.emailaddr{display:inline-block;direction:ltr;unicode-bidi:isolate;font-size:1.15rem;font-weight:800;text-decoration:none;color:var(--link)}
+.emailaddr:hover{text-decoration:underline}

@@ -59,6 +59,9 @@ for _s in SECTIONS.values():
 SOC=[(k,FB(n),u) for k,n,u in SOC]
 RTL=lambda L: LANGS[L][1]=='rtl'
 ARW=lambda L: '←' if RTL(L) else '→'
+# Public contact address (owner decision 2026-12-08). Never print the private Gmail address.
+EMAIL='elmostashar.official@proton.me'
+EMAIL_LBL={'ar':'راسلنا على البريد الإلكتروني','en':'Email us','fr':'Écrivez-nous','it':'Scrivici','de':'Schreib uns','es':'Escríbenos','fa':'به ما ایمیل بزنید','sw':'Tutumie barua pepe','hi':'हमें ईमेल करें','zh':'给我们发邮件','ko':'이메일 보내기','uk':'Напишіть нам','ru':'Напишите нам','ja':'メールでお問い合わせ'}
 BASE='https://elmostashar.pages.dev'
 # Public origin used inside the exported JSON (products catalogue, article index).
 PUB=os.environ.get('SITE_PUBLIC_ORIGIN','https://elmostashar.pages.dev')
@@ -457,7 +460,8 @@ for L in LANGS:
         'en':['Al-Mostashar is a general, simple knowledge platform: everything about knowledge is here. We explain subjects chapter by chapter in plain language, with study notes, courses and audiobooks.','We start with Faculty of Law subjects as the first content. The first subject is Administrative Judiciary for the third year, as video and podcast. More fields follow.','The goal is to make studying simpler and clearer, with everything in one place and free.','By Ahmed Sami.']})[L]
     page(L,'about.html',t['aboutt'],f'<article class="art"><h1>{t["aboutt"]}</h1><p class="lead">{t["name"]} - {t["slogan"]}</p><p>{E(BRAND[L])}</p>'+''.join(f'<p>{E(x)}</p>' for x in ab)+'</article>'); S[L].append(dict(t=t['aboutt'],u=fn('about.html',L),k=t['section'],y=''))
     cl=''.join(f'<a class="ccard" href="{u}" target="_blank" rel="noopener">{svg(k)}<span>{n[L]}</span></a>' for k,n,u in SOC)
-    page(L,'contact.html',t['contactt'],f'<article class="art"><h1>{t["contactt"]}</h1><p>{t["cwords"]}</p><div class="cgrid">{cl}</div></article>'); S[L].append(dict(t=t['contactt'],u=fn('contact.html',L),k=t['section'],y=''))
+    emailbox=f'<div class="emailbox"><div class="elabel">{E(EMAIL_LBL.get(L,"Email us"))}</div><a class="emailaddr" href="mailto:{EMAIL}">{EMAIL}</a></div>'
+    page(L,'contact.html',t['contactt'],f'<article class="art"><h1>{t["contactt"]}</h1><p>{t["cwords"]}</p>{emailbox}<div class="cgrid">{cl}</div></article>'); S[L].append(dict(t=t['contactt'],u=fn('contact.html',L),k=t['section'],y=''))
     # home
     feed=[('v',x) for x in V]+[('e',x) for x in eps]+[('p',x) for x in POSTS]+[('a',x) for x in ARTICLES]
     def fcard(k,x):
