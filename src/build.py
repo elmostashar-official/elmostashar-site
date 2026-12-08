@@ -57,6 +57,7 @@ eps=[FB(e) for e in eps]
 for _s in SECTIONS.values():
     _s['name']=FB(_s['name']); _s['intro']=FB(_s['intro'])
 SOC=[(k,FB(n),u) for k,n,u in SOC]
+CSOC=[(k,FB(n),u) for k,n,u in SOC[:-1]+MORE+SOC[-1:]]
 RTL=lambda L: LANGS[L][1]=='rtl'
 ARW=lambda L: '←' if RTL(L) else '→'
 # Public contact address (owner decision 2026-12-08). Never print the private Gmail address.
@@ -459,7 +460,7 @@ for L in LANGS:
     ab=FB({'ar':['المستشار منصة معرفة عامة ومبسطة: كل ما يتعلق بالمعرفة هتلاقيه هنا. بنشرح المواد باب بباب بلغة سهلة، ومعاها ملازم وكورسات وكتب صوتية.','نبدأ بمواد كلية الحقوق كأول محتوى، وأول مادة هي القضاء الإداري للفرقة التالتة بالفيديو والبودكاست. وبعدها مجالات تانية.','الهدف إن المذاكرة تبقى أبسط وأوضح، وإن كل حاجة تلاقيها في مكان واحد ومجانًا.','إعداد: أحمد سامي.'],
         'en':['Al-Mostashar is a general, simple knowledge platform: everything about knowledge is here. We explain subjects chapter by chapter in plain language, with study notes, courses and audiobooks.','We start with Faculty of Law subjects as the first content. The first subject is Administrative Judiciary for the third year, as video and podcast. More fields follow.','The goal is to make studying simpler and clearer, with everything in one place and free.','By Ahmed Sami.']})[L]
     page(L,'about.html',t['aboutt'],f'<article class="art"><h1>{t["aboutt"]}</h1><p class="lead">{t["name"]} - {t["slogan"]}</p><p>{E(BRAND[L])}</p>'+''.join(f'<p>{E(x)}</p>' for x in ab)+'</article>'); S[L].append(dict(t=t['aboutt'],u=fn('about.html',L),k=t['section'],y=''))
-    cl=''.join(f'<a class="ccard" href="{u}" target="_blank" rel="noopener">{svg(k)}<span>{n[L]}</span></a>' for k,n,u in SOC)
+    cl=''.join(f'<a class="ccard" href="{u}" target="_blank" rel="noopener">{svg(k)}<span>{n[L]}</span></a>' for k,n,u in CSOC)
     emailbox=f'<div class="emailbox"><div class="elabel">{E(EMAIL_LBL.get(L,"Email us"))}</div><a class="emailaddr" href="mailto:{EMAIL}">{EMAIL}</a></div>'
     page(L,'contact.html',t['contactt'],f'<article class="art"><h1>{t["contactt"]}</h1><p>{t["cwords"]}</p>{emailbox}<div class="cgrid">{cl}</div></article>'); S[L].append(dict(t=t['contactt'],u=fn('contact.html',L),k=t['section'],y=''))
     # home
