@@ -1,0 +1,44 @@
+name: analytics-tag
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  tag:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Patch build template
+        run: |
+          python3 - <<'PY'
+          import io
+          GA = '<script async src="https://www.googletagmanager.com/gtag/js?id=G-9N5TE0K51C"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-9N5TE0K51C");</script>'
+          CF = '<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;: &quot;b2244738f22a4df6837c7266316d4ee6&quot;}"></script>'
+          TAG = GA + CF
+          p = 'src/build.py'
+          s = io.open(p, encoding='utf-8').read()
+          if 'G-9N5TE0K51C' not in s:
+              s = 'ANALYTICS_HTML = ' + repr(TAG) + '\n' + s
+              s = s.replace('    return h\n', '    return h.replace("</head>", ANALYTICS_HTML + "</head>")\n', 1)
+              io.open(p, 'w', encoding='utf-8').write(s)
+          PY
+      - name: Commit
+        run: |
+          git config user.name 'El Mostashar'
+          git config user.email 'elmostashar.official@gmail.com'
+          git add -A
+          git diff --cached --quiet || git commit -m 'Add GA4 and Cloudflare analytics tags'
+          git push
+      - name: Build and deploy
+        env:
+          FIREBASE_TOKEN: ${{ secrets.FIREBASE_TOKEN }}
+          NETLIFY_TOKEN: ${{ secrets.NETLIFY_TOKEN }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          SURGE_LOGIN: ${{ secrets.SURGE_LOGIN }}
+          SURGE_TOKEN: ${{ secrets.SURGE_TOKEN }}
+        run: |
+          python3 src/build.py
+          npx --yes firebase-tools@13 deploy --only hosting --project elmostashar --non-interactive || true
+          npx --yes netlify-cli@17 deploy --prod --dir=public --site c1e00b67-0c8a-4911-8ddd-543e665f0548 --auth "$NETLIFY_TOKEN" --message analytics || true
+          npx --yes wrangler@3 pages deploy public --project-name elmostashar --branch main --account-id "$CLOUDFLARE_ACCOUNT_ID" --commit-dirty=true || true
+          npx --yes surge ./public elmostashar.surge.sh || true
