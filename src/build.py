@@ -1,3 +1,4 @@
+ANALYTICS_HTML = '<script async src="https://www.googletagmanager.com/gtag/js?id=G-9N5TE0K51C"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-9N5TE0K51C");</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;: &quot;b2244738f22a4df6837c7266316d4ee6&quot;}"></script>'
 import re
 """Builds the static site into public/. Run: python3 src/build.py"""
 import json,os,html,shutil,urllib.parse as up
@@ -136,7 +137,7 @@ def page_html(L,name,title,body,desc=None,kind='website',ld=None,canon=None):
 <main>{('<div class="sboxwrap" id="store-search"><input type="search" placeholder="ابحث في المتجر" aria-label="بحث في المتجر" autocomplete="off"><div class="sresults" role="listbox" hidden></div></div>' if name.startswith(('storepage','books','apps','extensions','seller-')) else '')}{body}</main>
 <footer><div class="soc">{soc}</div><p class="rights">{t['rights']}</p><p>{E(BRAND[L])}</p><p class="flinks"><a href="{fn('terms.html',L)}">{LEGAL[L][0]}</a> · <a href="{fn('privacy.html',L)}">{LEGAL[L][1]}</a> · <a href="{fn('legal.html',L)}">{LR.IDX['ar'][0] if L=='ar' else LR.IDX['en'][0]}</a> · <a href="/ar/terms-privacy/">الشروط وسياسة الخصوصية (استخدام المحتوى)</a> · <a href="https://mostashar-bots.elmostashar-official.workers.dev/credits" rel="noopener">المصادر والشكر</a></p><p class="credit">{E(CREDIT.get(L,CREDIT["en"]))}</p></footer>
 <script>window.MS={{copied:"{t['copied']}",lang:"{L}"}}</script><script src="{PREFIX}/app.js?v={VER}"></script><script src="{PREFIX}/listen.js?v={VER}"></script><script src="{PREFIX}/laws.js?v={VER}"></script><script src="{PREFIX}/store.js?v={VER}"></script><script src="{PREFIX}/ads.js?v={VER}" defer></script><script src="{PREFIX}/detail.js?v={VER}" defer></script><script src="{PREFIX}/search.js?v={VER}" defer></script><script>window.goatcounter={{path:function(p){{return location.hostname+p}}}}</script><script data-goatcounter="https://elmostashar.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script><script defer src="https://elmostashar-stats.pages.dev/b.js"></script></body></html>'''
-    return h
+    return h.replace("</head>", ANALYTICS_HTML + "</head>")
 
 
 def page(L,name,title,body,desc=None,kind='website',ld=None,canon=None):
