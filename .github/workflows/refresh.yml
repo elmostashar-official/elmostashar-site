@@ -57,6 +57,9 @@ jobs:
 
       - name: Netlify
         if: env.NETLIFY_TOKEN != ''
+        # Netlify is out of credit and returns 403 on every deploy; do not let it
+        # abort the hosts that come after it.
+        continue-on-error: true
         run: npx --yes netlify-cli@17 deploy --prod --dir=public --site c1e00b67-0c8a-4911-8ddd-543e665f0548 --auth "$NETLIFY_TOKEN" --message "auto $(date -u +%F)"
 
       - name: Cloudflare Pages
@@ -66,6 +69,8 @@ jobs:
 
       - name: Surge
         if: env.SURGE_TOKEN != ''
+        # Surge's free plan rejects this build as too large; same treatment.
+        continue-on-error: true
         run: npx --yes surge ./public elmostashar.surge.sh
 
       - name: InfinityFree (FTP)
