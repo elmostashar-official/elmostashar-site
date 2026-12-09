@@ -126,11 +126,12 @@ def route(name):
     if stem.startswith('p-'): return '/store/'+stem[2:]
     return '/'+stem
 NOTICE_PRIV_AR=[('الحسابات والمحادثة','القراءة على الموقع من غير تسجيل. لو عملت حساب واستخدمت المحادثة أو المستشار فورم أو غيرهم، بنحفظ بريدك وبيانات حسابك والرسائل والملفات اللي بتبعتها.'),
-('استخدام البيانات في التدريب','الأصل إن بياناتك بتتستخدم في تحسين المستشار بعد فلترة الحاجات الحساسة زي كلمات السر وأرقام الكروت والحسابات البنكية. الخيار «استخدام بياناتي في تحسين المستشار» مفعّل افتراضيًا في إعدادات المحادثة، وتقدر توقفه في أي وقت بشيل العلامة.'),
+('استخدام البيانات في التدريب','بياناتك مش بتتستخدم في تحسين المستشار إلا لو فعّلت الخيار «استخدام بياناتي في تحسين المستشار» بنفسك. الخيار مقفول افتراضيًا ومقفول حاليًا للجميع، واللي اتجمع قبل كده مش مستخدم في التدريب.'),
 ('الحفظ والمسح','بنحفظ البيانات لحد ٦ شهور وبعدها بتتمسح، وتقدر تطلب مسح بياناتك قبل كده من بوت التواصل أو من صفحة التواصل.'),
 ('النص الكامل','التفاصيل الكاملة والموافقة المطلوبة قبل أول رسالة في صفحة الشروط وسياسة الخصوصية: /ar/terms-privacy/')]
 NOTICE_PRIV_EN=[('Accounts and chat','Reading the site needs no account. If you create an account and use the chat, the forms product or similar features, we store your email and account data and the messages and files you send. Full policy (Arabic): /ar/terms-privacy/'),
-('Training use','By default your data may be used to improve El Mostashar, after filtering sensitive items such as passwords, card numbers and bank accounts. You can turn this off at any time in the chat settings (option: "استخدام بياناتي في تحسين المستشار", on by default). Data is kept for up to 6 months, and you can ask for deletion.')]
+('Training use','Your data is not used to improve El Mostashar unless you switch on the option "استخدام بياناتي في تحسين المستشار" yourself. It is off by default and off for everyone right now, and nothing collected so far has been used for training.'),
+('Retention','Data is kept for up to 6 months, and you can ask for deletion at any time.')]
 NOTICE_TERMS_AR=[('الحسابات والخدمات التفاعلية','استخدام المحادثة والخدمات اللي بتحتاج حساب بيتطلب موافقتك على الشروط وسياسة الخصوصية في /ar/terms-privacy/ قبل أول رسالة.')]
 NOTICE_TERMS_EN=[('Accounts and interactive services','Using the chat and other features that need an account requires you to accept the terms and privacy policy at /ar/terms-privacy/ (Arabic) before your first message.')]
 def fn(name,L): return f'{PREFIX}/{L}{route(name)}'
@@ -501,7 +502,7 @@ for L in LANGS:
         elif key=='terms':
             _rows=_rows+(NOTICE_TERMS_AR if L=='ar' else NOTICE_TERMS_EN)
         items=''.join(f'<h2>{E(h)}</h2><p>{E(p)}</p>' for h,p in _rows)
-        page(L,key+'.html',ti,f'<article class="art"><h1>{E(ti)}</h1>{items}<p class="meta">{E(LEGAL[L][2])}</p></article>',_rows[0][1]); S[L].append(dict(t=ti,u=fn(key+'.html',L),k=t['section'],y=''))
+        page(L,key+'.html',ti,f'<article class="art"><h1>{E(ti)}</h1><p class="meta">{E(LEGAL[L][2])}</p>{items}</article>',_rows[0][1]); S[L].append(dict(t=ti,u=fn(key+'.html',L),k=t['section'],y=''))
     # about
     ab=FB({'ar':['المستشار منصة معرفة عامة ومبسطة: كل ما يتعلق بالمعرفة هتلاقيه هنا. بنشرح المواد باب بباب بلغة سهلة، ومعاها ملازم وكورسات وكتب صوتية.','نبدأ بمواد كلية الحقوق كأول محتوى، وأول مادة هي القضاء الإداري للفرقة التالتة بالفيديو والبودكاست. وبعدها مجالات تانية.','الهدف إن المذاكرة تبقى أبسط وأوضح، وإن كل حاجة تلاقيها في مكان واحد ومجانًا.','إعداد: أحمد سامي.'],
         'en':['Al-Mostashar is a general, simple knowledge platform: everything about knowledge is here. We explain subjects chapter by chapter in plain language, with study notes, courses and audiobooks.','We start with Faculty of Law subjects as the first content. The first subject is Administrative Judiciary for the third year, as video and podcast. More fields follow.','The goal is to make studying simpler and clearer, with everything in one place and free.','By Ahmed Sami.']})[L]
