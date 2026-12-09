@@ -493,10 +493,12 @@ for L in LANGS:
     # legal pages
     for key,ti,idx in (('terms',LEGAL[L][0],3),('privacy',LEGAL[L][1],4)):
         _rows=list(LEGAL[L][idx])
-        if key=='privacy':
+        if key=='privacy' and L not in ('ar','en'):
+            # ar/en carry the full policy themselves; the other languages still hold the
+            # old generic text, so the up-to-date notice goes in front of it.
             _rows=[r for i,r in enumerate(_rows) if i!=0]
-            _rows=(NOTICE_PRIV_AR if L=='ar' else NOTICE_PRIV_EN)+_rows
-        else:
+            _rows=NOTICE_PRIV_EN+_rows
+        elif key=='terms':
             _rows=_rows+(NOTICE_TERMS_AR if L=='ar' else NOTICE_TERMS_EN)
         items=''.join(f'<h2>{E(h)}</h2><p>{E(p)}</p>' for h,p in _rows)
         page(L,key+'.html',ti,f'<article class="art"><h1>{E(ti)}</h1>{items}<p class="meta">{E(LEGAL[L][2])}</p></article>',_rows[0][1]); S[L].append(dict(t=ti,u=fn(key+'.html',L),k=t['section'],y=''))
@@ -681,3 +683,15 @@ if '/preview/' not in _txt:
 import shutil as _shs
 _shs.copytree('src/static/seats', OUT + '/seats', dirs_exist_ok=True)
 print('path: /seats built')
+
+# Root-level policy URLs (/privacy, /privacy.html, /terms, /terms.html).
+# Google's OAuth branding page and the app store listings ask for stable root URLs,
+# so the Arabic policy is also served from the root; the per-language pages stay put.
+for _stem in ('privacy','terms'):
+    _src = OUT + f'/ar/{_stem}.html'
+    if os.path.exists(_src):
+        _html = open(_src, encoding='utf-8').read()
+        open(OUT + f'/{_stem}.html', 'w', encoding='utf-8').write(_html)
+        _os.makedirs(OUT + f'/{_stem}', exist_ok=True)
+        open(OUT + f'/{_stem}/index.html', 'w', encoding='utf-8').write(_html)
+        print(f'root policy: /{_stem} and /{_stem}.html')

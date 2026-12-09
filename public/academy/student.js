@@ -1,6 +1,6 @@
 (function(){var $=function(i){return document.getElementById(i)},cat={},enr={};
-if(!A.user())return A.go('/academy/login/');
-$('out').onclick=function(){A.signOut();A.go('/academy/login/')};
+if(!A.user())return A.go('/login/');
+$('out').onclick=function(){A.signOut();A.go('/login/')};
 async function tryEmailPaths(){var ids=Object.keys(cat);for(var i=0;i<ids.length;i++){try{await A.db('PUT','/enrolled/'+A.user().uid+'/'+ids[i],{via:'email',at:Date.now()});}catch(e){}}}
 async function load(){
  try{cat=await A.db('GET','/catalogue',undefined,true)||{};
@@ -8,7 +8,7 @@ async function load(){
   enr=await A.db('GET','/enrolled/'+A.user().uid)||{};
   if(!Object.keys(enr).length&&inf.emailVerified){await tryEmailPaths();enr=await A.db('GET','/enrolled/'+A.user().uid)||{}}
   $('verify').style.display=inf.emailVerified?'none':'';
-  render()}catch(e){if(e.message==='signin'){A.signOut();A.go('/academy/login/')}else A.say('msg','تعذر تحميل البيانات.')}}
+  render()}catch(e){if(e.message==='signin'){A.signOut();A.go('/login/')}else A.say('msg','تعذر تحميل البيانات.')}}
 function render(){var box=$('courses');box.textContent='';var ids=Object.keys(cat).sort(function(a,b){return(cat[a].order||0)-(cat[b].order||0)});
  var any=false;ids.forEach(function(id){var c=cat[id],ok=!!enr[id];if(ok)any=true;
   var card=A.el('div',{class:'card'},[A.el('h3',{text:c.title||id,style:'margin:0 0 .3rem'})]);

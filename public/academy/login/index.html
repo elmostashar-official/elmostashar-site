@@ -1,8 +1,11 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>دخول الطلبة | أكاديمية د. مصطفى محمود</title><meta name="description" content="تسجيل الدخول أو إنشاء حساب لطلبة الأكاديمية.">
-<meta property="og:title" content="دخول الطلبة | أكاديمية د. مصطفى محمود"><meta property="og:description" content="تسجيل الدخول أو إنشاء حساب لطلبة الأكاديمية."><meta property="og:type" content="website"><meta property="og:locale" content="ar_AR">
+<title>تسجيل الطلاب | أكاديمية د. مصطفى محمود</title><meta name="description" content="تسجيل حساب جديد لطلبة الأكاديمية أو الدخول بحساب موجود.">
+<meta property="og:title" content="تسجيل الطلاب | أكاديمية د. مصطفى محمود"><meta property="og:description" content="تسجيل حساب جديد لطلبة الأكاديمية أو الدخول بحساب موجود."><meta property="og:type" content="website"><meta property="og:locale" content="ar_AR">
 <meta name="robots" content="noindex"><meta name="theme-color" content="#0b1020">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script>try{var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>
 :root{--bg:#f4f6fb;--ink:#0b1020;--mut:#5a6480;--navy:#0b1020;--gold:#c9a227;--link:#1a4f8a;--card:#fff;--line:rgba(11,16,32,.12);--shadow:0 10px 30px rgba(11,16,32,.10)}
@@ -61,11 +64,11 @@ button.main:disabled{opacity:.6}
 .row{display:flex;gap:.5rem;flex-wrap:wrap}.row>*{flex:1 1 160px;width:auto}.row button{flex:0 0 auto}
 </style></head><body>
 <header><div class="bar">
-<a class="logo" href="/academy/"><span class="mark">م</span><span>أكاديمية د. مصطفى محمود</span></a>
-<nav><a href="/academy/lessons/">الدروس</a><a href="/academy/exams/">الاختبارات</a><a href="/academy/legal/">القانونية</a><a href="/academy/login/" rel="noopener">دخول الطلبة</a><button class="thm" type="button" onclick="var d=document.documentElement,t=d.dataset.theme==='dark'?'light':'dark';d.dataset.theme=t;try{localStorage.setItem('theme',t)}catch(e){}">🌙</button></nav>
+<a class="logo" href="/"><span class="mark">م</span><span>أكاديمية د. مصطفى محمود</span></a>
+<nav><a href="/lessons/">الدروس</a><a href="/exams/">الاختبارات</a><a href="/legal/">القانونية</a><a href="/login/" rel="noopener">دخول الطلبة</a><button class="thm" type="button" onclick="var d=document.documentElement,t=d.dataset.theme==='dark'?'light':'dark';d.dataset.theme=t;try{localStorage.setItem('theme',t)}catch(e){}">🌙</button></nav>
 </div></header>
-<main class="wrap"><div class="card narrow"><h1 style="margin:0 0 .5rem;font-size:1.4rem">دخول الطلبة</h1><div class="tabs"><button class="tab on" id="t-in" type="button">دخول</button><button class="tab" id="t-up" type="button">حساب جديد</button></div><form id="f" autocomplete="on"><div id="name-row" style="display:none"><label for="name">الاسم</label><input id="name" autocomplete="name"></div><label for="email">البريد الإلكتروني</label><input id="email" type="email" dir="ltr" autocomplete="email" required><div id="pw-row"><label for="pw">كلمة المرور</label><input id="pw" type="password" dir="ltr" autocomplete="current-password" required minlength="6"></div><button class="main" id="go" type="submit">دخول</button></form><p id="msg" class="note"></p><button class="linkbtn" id="forgot" type="button">نسيت كلمة المرور؟</button><p class="mut" style="font-size:.88rem;margin:.4rem 0 0">الاشتراك يتم بعد الدفع خارج الموقع، ثم يصلك كود تفعيل من الأكاديمية. للاستفسار: <a href="https://wa.me/201146681064" rel="noopener">واتساب</a>.</p></div><script src="/academy/app.js" defer></script><script src="/academy/login.js" defer></script></main><footer>
-<p style="margin:.2rem 0"><a href="/academy/lessons/">الدروس</a> · <a href="/academy/exams/">الاختبارات</a> · <a href="/academy/legal/">حقوق الملكية والخصوصية والشروط</a> · <a href="/academy/login/" rel="noopener">دخول الطلبة</a></p>
+<main class="wrap"><div class="card narrow"><h1 style="margin:0 0 .5rem;font-size:1.4rem">تسجيل الطلاب</h1><div class="tabs"><button class="tab on" id="t-in" type="button">دخول</button><button class="tab" id="t-up" type="button">حساب جديد</button></div><form id="f" autocomplete="on"><div id="name-row" style="display:none"><label for="name">الاسم</label><input id="name" autocomplete="name"></div><label for="email">البريد الإلكتروني</label><input id="email" type="email" dir="ltr" autocomplete="email" required><div id="pw-row"><label for="pw">كلمة المرور</label><input id="pw" type="password" dir="ltr" autocomplete="current-password" required minlength="6"></div><button class="main" id="go" type="submit">دخول</button></form><p id="msg" class="note"></p><button class="linkbtn" id="forgot" type="button">نسيت كلمة المرور؟</button><p class="mut" style="font-size:.88rem;margin:.4rem 0 0">الاشتراك يتم بعد الدفع خارج الموقع، ثم يصلك كود تفعيل من الأكاديمية. للاستفسار: <a href="https://wa.me/201146681064" rel="noopener">واتساب</a>.</p></div><script src="/app.js" defer></script><script src="/login.js" defer></script></main><footer>
+<p style="margin:.2rem 0"><a href="/lessons/">الدروس</a> · <a href="/exams/">الاختبارات</a> · <a href="/legal/">حقوق الملكية والخصوصية والشروط</a> · <a href="/login/" rel="noopener">دخول الطلبة</a></p>
 <p style="margin:.6rem 0 0"><a class="credit" href="/" dir="ltr">Powered by <b>المستشار</b></a></p>
 <p style="margin:.5rem 0 0;font-size:.82rem">أكاديمية د. مصطفى محمود، منصة علمية وتعليمية لطلبة الحقوق.</p>
 </footer><script defer src="https://mmacademy-stats.pages.dev/b.js"></script></body></html>

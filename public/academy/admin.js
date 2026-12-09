@@ -1,6 +1,6 @@
 (function(){var $=function(i){return document.getElementById(i)},T=function(t,txt,cls){return A.el(t,{text:txt,class:cls||''})};
-if(!A.user())return A.go('/academy/login/');
-$('out').onclick=function(){A.signOut();A.go('/academy/login/')};
+if(!A.user())return A.go('/admin/login/');
+$('out').onclick=function(){A.signOut();A.go('/admin/login/')};
 var cat={},stu={},enr={},codes={},red={},paid={};
 function fmt(ts){return ts?new Date(ts).toLocaleDateString('ar-EG'):''}
 function say(t,ok){A.say('msg',t,ok)}
@@ -41,4 +41,4 @@ $('lf').onsubmit=async function(ev){ev.preventDefault();var c=$('course').value,
  var id='l'+Date.now().toString(36),n=Object.keys(((cat[c].sections||{}).main||{}).lessons||{}).length+1;
  await A.db('PUT','/content/'+c+'/'+id,{videoUrl:v});await A.db('PUT','/catalogue/'+c+'/sections/main/lessons/'+id,{title:t,order:n});
  $('ltitle').value='';$('lurl').value='';say('تمت إضافة الدرس. الرابط محفوظ للمشتركين فقط.',1);load()};
-load().catch(function(e){if(e.message==='signin'){A.signOut();A.go('/academy/login/')}else say('تعذر التحميل.')})})();
+load().catch(function(e){if(e.message==='signin'){A.signOut();A.go('/admin/login/')}else say('تعذر التحميل.')})})();
