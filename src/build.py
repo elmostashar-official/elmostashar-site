@@ -63,6 +63,15 @@ TG_NEW={'ar':'ملف جديد على تليجرام','en':'New file on Telegram'
 # Newest item the live pulls actually carry, for the footer's "last updated" line.
 _dates=[v.get('published','') for v in YTV]+[p.get('date','') for p in TGP]
 UPD=max([d for d in _dates if d] or [''])[:10] or __import__('datetime').date.today().isoformat()
+# Fingerprint of the live content. The refresh workflow deploys only when this
+# changes, so a quiet two-hourly run costs nothing.
+try:
+    json.dump({'yt': (YTV[0]['id'] if YTV else ''), 'tg': (TGP[0].get('id') if TGP else 0),
+               'videos': len(YTV), 'posts': len(TGP)},
+              open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'content_version.json'), 'w', encoding='utf-8'),
+              ensure_ascii=False)
+except Exception as _exc:
+    print('FEED-FALLBACK content_version:', _exc)
 POSTS=[FB(p) for p in POSTS]
 eps=[FB(e) for e in eps]
 for _s in SECTIONS.values():
