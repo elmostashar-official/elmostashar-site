@@ -1,0 +1,111 @@
+name: Refresh videos and deploy
+
+# Keeps the site current without anyone remembering to run it. The build pulls
+# the YouTube channel feed, the podcast RSS and the Telegram channel's public
+# posts, so a new upload or a new file on Telegram turns into a card by itself.
+#
+# Two schedules:
+#   7 */2 * * *  every two hours: build, and deploy only when the live content
+#                actually changed (compared through src/content_version.json).
+#   17 3 * * *   once a day: the same, plus the slow FTP mirror, always.
+#
+# A failed pull never publishes an empty section: the build keeps the last good
+# copy from src/*_cache.json, and the last step fails the run so it is noticed.
+on:
+  schedule:
+    - cron: '7 */2 * * *'
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: refresh
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    env:
+      FIREBASE_TOKEN: ${{ secrets.FIREBASE_TOKEN }}
+      NETLIFY_TOKEN: ${{ secrets.NETLIFY_TOKEN }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      SURGE_LOGIN: ${{ secrets.SURGE_LOGIN }}
+      SURGE_TOKEN: ${{ secrets.SURGE_TOKEN }}
+      INFINITYFREE_FTP_PW: ${{ secrets.INFINITYFREE_FTP_PW }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Build (pulls the live feeds)
+        run: |
+          set -o pipefail
+          python3 src/build.py 2>&1 | tee build.log
+
+      - name: Did the live content change?
+        id: changed
+        run: |
+          if git diff --quiet -- src/content_version.json; then
+            echo "new=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "new=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Commit the refreshed caches
+        if: steps.changed.outputs.new == 'true'
+        run: |
+          git config user.name 'El Mostashar'
+          git config user.email 'elmostashar.official@gmail.com'
+          git add src/content_version.json src/videos_cache.json src/podcasts_cache.json src/telegram_cache.json src/telegram_state.json
+          git diff --cached --quiet || git commit -m "Auto refresh $(date -u +%F-%H:%M)"
+          git push
+
+      - name: Firebase
+        if: env.FIREBASE_TOKEN != '' && (steps.changed.outputs.new == 'true' || github.event_name == 'workflow_dispatch')
+        continue-on-error: true
+        run: npx --yes firebase-tools@13 deploy --only hosting --project elmostashar --non-interactive
+
+      - name: Netlify
+        if: env.NETLIFY_TOKEN != '' && (steps.changed.outputs.new == 'true' || github.event_name == 'workflow_dispatch')
+        # Out of credit: every deploy returns 403. It must not abort the hosts after it.
+        continue-on-error: true
+        run: npx --yes netlify-cli@17 deploy --prod --dir=public --site c1e00b67-0c8a-4911-8ddd-543e665f0548 --auth "$NETLIFY_TOKEN" --message "auto $(date -u +%F)"
+
+      - name: Cloudflare Pages
+        if: env.CLOUDFLARE_API_TOKEN != '' && (steps.changed.outputs.new == 'true' || github.event_name == 'workflow_dispatch')
+        continue-on-error: true
+        run: npx --yes wrangler@3 pages deploy public --project-name elmostashar --branch main --account-id "$CLOUDFLARE_ACCOUNT_ID" --commit-dirty=true
+
+      - name: Surge
+        if: env.SURGE_TOKEN != '' && (steps.changed.outputs.new == 'true' || github.event_name == 'workflow_dispatch')
+        # The free plan rejects this build as too large; same treatment as Netlify.
+        continue-on-error: true
+        run: npx --yes surge ./public elmostashar.surge.sh
+
+      - name: GitHub Pages
+        if: steps.changed.outputs.new == 'true' || github.event_name == 'workflow_dispatch'
+        continue-on-error: true
+        run: |
+          curl -sS -o /dev/null -X POST \
+            -H "Authorization: token ${{ secrets.GITHUB_TOKEN }}" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/actions/workflows/pages.yml/dispatches" \
+            -d '{"ref":"main"}'
+
+      - name: InfinityFree (FTP)
+        if: env.INFINITYFREE_FTP_PW != '' && (github.event.schedule == '17 3 * * *' || github.event_name == 'workflow_dispatch')
+        continue-on-error: true
+        run: python3 deploy-infinityfree.py
+
+      - name: Say so when a live pull fell back to the last good copy
+        if: always()
+        run: |
+          if grep -q 'FEED-FALLBACK' build.log 2>/dev/null; then
+            echo "::error::A live pull failed, so the site kept its last good copy. Look for FEED-FALLBACK in the build log."
+            exit 1
+          fi
