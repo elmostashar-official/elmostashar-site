@@ -50,8 +50,19 @@ ART_LABEL={'ar':'مقالات','en':'Articles (in Arabic)'}
 LATEST_LABEL={'ar':'آخر المحتوى','en':'Latest content'}
 # Live feeds (YouTube channel + podcast RSS), fetched at build time with an on-disk cache fallback.
 from feeds import youtube_videos, podcast_episodes
+import telegram
 YTV=youtube_videos()
 PODS=podcast_episodes()
+TGP=telegram.posts()
+# Labels for the live-content furniture. Any language not listed falls back to English.
+UPD_LBL={'ar':'آخر تحديث','en':'Last updated','fr':'Dernière mise à jour','it':'Ultimo aggiornamento','de':'Zuletzt aktualisiert','es':'Última actualización','fa':'آخرین به‌روزرسانی','sw':'Ilisasishwa mwisho','hi':'अंतिम अद्यतन','zh':'最后更新','ko':'최근 업데이트','uk':'Оновлено','ru':'Обновлено','ja':'最終更新'}
+VTAG={'ar':'شورت','en':'Short','fa':'شورت','hi':'शॉर्ट','zh':'短视频','ko':'숏폼','uk':'Шортс','ru':'Шортс','ja':'ショート'}
+VLINK={'ar':'شاهده على يوتيوب','en':'Watch on YouTube','fr':'Voir sur YouTube','it':'Guarda su YouTube','de':'Auf YouTube ansehen','es':'Ver en YouTube','fa':'در یوتیوب ببینید','sw':'Tazama kwenye YouTube','hi':'YouTube पर देखें','zh':'在 YouTube 观看','ko':'YouTube에서 보기','uk':'Дивитися на YouTube','ru':'Смотреть на YouTube','ja':'YouTube で見る'}
+TG_FILES={'ar':'أحدث الملفات على تليجرام','en':'Latest files on Telegram','fr':'Derniers fichiers sur Telegram','it':'Ultimi file su Telegram','de':'Neueste Dateien auf Telegram','es':'Últimos archivos en Telegram','fa':'آخرین فایل‌ها در تلگرام','sw':'Faili za hivi karibuni kwenye Telegram','hi':'Telegram पर नई फ़ाइलें','zh':'Telegram 上的最新文件','ko':'Telegram 최신 파일','uk':'Нові файли в Telegram','ru':'Новые файлы в Telegram','ja':'Telegram の最新ファイル'}
+TG_NEW={'ar':'ملف جديد على تليجرام','en':'New file on Telegram'}
+# Newest item the live pulls actually carry, for the footer's "last updated" line.
+_dates=[v.get('published','') for v in YTV]+[p.get('date','') for p in TGP]
+UPD=max([d for d in _dates if d] or [''])[:10] or __import__('datetime').date.today().isoformat()
 POSTS=[FB(p) for p in POSTS]
 eps=[FB(e) for e in eps]
 for _s in SECTIONS.values():
@@ -139,7 +150,7 @@ def page_html(L,name,title,body,desc=None,kind='website',ld=None,canon=None):
 <header class="top"><div class="bar"><a class="logo" href="{fn('index.html',L)}"><span class="mark">{'م' if L in ('ar','fa') else 'M'}</span><span>{t['name']}</span></a>
 <form class="sbox" action="{fn('search.html',L)}" method="get"><input type="search" name="q" placeholder="{t['ph']}" aria-label="{t['search']}"><button>{t['search']}</button></form><div class="ctrl">{sw}</div></div><nav class="main">{nav}</nav></header>
 <main>{('<div class="sboxwrap" id="store-search"><input type="search" placeholder="ابحث في المتجر" aria-label="بحث في المتجر" autocomplete="off"><div class="sresults" role="listbox" hidden></div></div>' if name.startswith(('storepage','books','apps','extensions','seller-')) else '')}{body}</main>
-<footer><div class="soc">{soc}</div><p class="rights">{t['rights']}</p><p>{E(BRAND[L])}</p><p class="flinks"><a href="{fn('terms.html',L)}">{LEGAL[L][0]}</a> · <a href="{fn('privacy.html',L)}">{LEGAL[L][1]}</a> · <a href="{fn('legal.html',L)}">{LR.IDX['ar'][0] if L=='ar' else LR.IDX['en'][0]}</a> · <a href="/ar/terms-privacy/">الشروط وسياسة الخصوصية (استخدام المحتوى)</a> · <a href="https://mostashar-bots.elmostashar-official.workers.dev/credits" rel="noopener">المصادر والشكر</a></p><p class="credit">{E(CREDIT.get(L,CREDIT["en"]))}</p></footer>
+<footer><div class="soc">{soc}</div><p class="rights">{t['rights']}</p><p class="updated">{E(UPD_LBL.get(L,'Last updated'))}: <time datetime="{UPD}">{UPD}</time></p><p>{E(BRAND[L])}</p><p class="flinks"><a href="{fn('terms.html',L)}">{LEGAL[L][0]}</a> · <a href="{fn('privacy.html',L)}">{LEGAL[L][1]}</a> · <a href="{fn('legal.html',L)}">{LR.IDX['ar'][0] if L=='ar' else LR.IDX['en'][0]}</a> · <a href="/ar/terms-privacy/">الشروط وسياسة الخصوصية (استخدام المحتوى)</a> · <a href="https://mostashar-bots.elmostashar-official.workers.dev/credits" rel="noopener">المصادر والشكر</a></p><p class="credit">{E(CREDIT.get(L,CREDIT["en"]))}</p></footer>
 <script>window.MS={{copied:"{t['copied']}",lang:"{L}"}}</script><script src="{PREFIX}/app.js?v={VER}"></script><script src="{PREFIX}/listen.js?v={VER}"></script><script src="{PREFIX}/laws.js?v={VER}"></script><script src="{PREFIX}/store.js?v={VER}"></script><script src="{PREFIX}/ads.js?v={VER}" defer></script><script src="{PREFIX}/detail.js?v={VER}" defer></script><script src="{PREFIX}/search.js?v={VER}" defer></script><script>window.goatcounter={{path:function(p){{return location.hostname+p}}}}</script><script data-goatcounter="https://elmostashar.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script><script defer src="https://elmostashar-stats.pages.dev/b.js"></script></body></html>'''
     return h.replace("</head>", ANALYTICS_HTML + "</head>")
 
@@ -188,6 +199,21 @@ for _l in ('storepage','apps','extensions','cart','account'):
 _rl += ['/ar/storepage /ar/store/ 301','/ar/apps /ar/store/apps 301','/ar/extensions /ar/store/extensions 301']
 # _redirects written at the end of the build, after every route has registered its redirects
 
+def _tg_card(L,p):
+    text=(p.get('text') or '').strip()
+    lines=[x.strip() for x in text.splitlines() if x.strip()]
+    title=lines[0] if lines else TG_NEW.get(L,'New file on Telegram')
+    desc=' '.join(lines[1:])[:150] if len(lines)>1 else ''
+    return (f'<a class="card tgcard" href="{p.get("url","")}" target="_blank" rel="noopener">'
+            f'<h3>{E(title[:140])}</h3>'+(f'<p>{E(desc)}</p>' if desc else '')
+            +f'<p class="tgmeta"><time datetime="{p.get("date","")}">{p.get("date","")}</time> · Telegram</p></a>')
+
+def _tg_files(L):
+    if not TGP:
+        return ''
+    return (f'<section id="tgfiles"><h2>{E(TG_FILES.get(L,"Latest files on Telegram"))}</h2>'
+            f'<div class="grid tgfiles">'+''.join(_tg_card(L,p) for p in TGP)+'</div></section>')
+
 S={c:[] for c in LANGS}
 for L in LANGS:
     t=T[L]; i18=0 if L=='ar' else 1
@@ -209,7 +235,16 @@ for L in LANGS:
         body+='<div class="adslot" data-surface="podcast" data-slot="inline" data-page="'+name+'"></div>'
         page(L,name,ti,body,f'{ti} - {t["name"]}'); S[L].append(dict(t=ti,u=fn(name,L),k=t['podcast'],y=t['yrs'][3]))
     # videos page: every video embedded in place, every episode playable in place
-    vcards=''.join(f'<div class="vcard"><div class="vid play" data-id="{v["id"]}" role="button" tabindex="0" aria-label="{E(v["title"])}"><img src="https://i.ytimg.com/vi/{v["id"]}/hqdefault.jpg" alt="{E(v["title"])}" loading="lazy"><span class="pbtn" aria-hidden="true">&#9654;</span></div><h3>{E(v["title"])}</h3><time datetime="{v["published"]}">{v["published"]}</time></div>' for v in YTV)
+    def _vcard(v):
+        d=v.get('desc') or ''
+        link=('https://www.youtube.com/shorts/' if v.get('short') else 'https://www.youtube.com/watch?v=')+v['id']
+        badge=f'<span class="tag">{E(VTAG.get(L,"Short"))}</span> ' if v.get('short') else ''
+        return (f'<div class="vcard"><div class="vid play" data-id="{v["id"]}" role="button" tabindex="0" aria-label="{E(v["title"])}">'
+                f'<img src="https://i.ytimg.com/vi/{v["id"]}/hqdefault.jpg" alt="{E(v["title"])}" loading="lazy"><span class="pbtn" aria-hidden="true">&#9654;</span></div>'
+                f'<h3>{E(v["title"])}</h3>'+(f'<p class="vdesc">{E(d)}</p>' if d else '')
+                +f'<p class="vmeta">{badge}<time datetime="{v["published"]}">{v["published"]}</time> · '
+                f'<a href="{link}" target="_blank" rel="noopener">{E(VLINK.get(L,"Watch on YouTube"))}</a></p></div>')
+    vcards=''.join(_vcard(v) for v in YTV)
     pcards=''.join(f'<li><h3>{E(p["title"])}</h3><audio controls preload="none" src="{E(p["url"])}"></audio><p class="meta">{t["dur"]} {E(p["dur"])} · <a href="{E(p["url"])}" download>{t["dl"]}</a></p></li>' for p in PODS)
     vbody=(f'<h1>{t["videos"]}</h1><p class="lede">{t["vidintro"]}</p>'
            f'<section id="yt"><h2>{t["vsec"]}</h2>'+(f'<div class="vgrid">{vcards}</div>' if YTV else f'<p class="empty">{t["vsoon"]}</p>')+'</section>'
@@ -232,7 +267,7 @@ for L in LANGS:
         want={'apps':('app',),'extensions':('ext',)}.get(s,())
         prods=[x for x in ST.PRODUCTS if (x.get('kind') or '') in want] if want else ST.PRODUCTS
         _idx = ST.apps_body(L,fn,prods) if s=='apps' else ST.store_index_body(L,fn,prods)
-        sbody=f'<h1>{n}</h1><p>{d}</p>'+_idx+f'<p class="note"><a href="{fn("cart.html",L)}">{ST.t(L,"cart")}</a></p>'
+        sbody=('<h1>'+n+'</h1><p>'+d+'</p>'+(_tg_files(L) if s=='library' else '')+_idx+f'<p class="note"><a href="{fn("cart.html",L)}">{ST.t(L,"cart")}</a></p>')
         page(L,f'{s}.html',n,sbody); S[L].append(dict(t=n,u=fn(f'{s}.html',L),k=t['section'],y=''))
     for _p in ST.PRODUCTS:
         page(L,f'p-{_p["id"]}.html',ST.pick(_p['title'],L),ST.product_body(L,_p,fn),desc=ST.pick(_p['desc'],L),kind='product')

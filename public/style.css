@@ -198,3 +198,12 @@ footer p{max-width:720px;margin:.8rem auto 0;font-size:.88rem;color:var(--mut)}.
 .elabel{font-weight:700;margin-bottom:.35rem}
 .emailaddr{display:inline-block;direction:ltr;unicode-bidi:isolate;font-size:1.15rem;font-weight:800;text-decoration:none;color:var(--link)}
 .emailaddr:hover{text-decoration:underline}
+
+/* live content: last updated line, video one-liners, Telegram files */
+.updated{font-size:.85rem;color:var(--mut);margin:.2rem 0 .6rem}
+.vcard .vdesc{margin:.1rem .2rem .3rem;color:var(--mut);font-size:.85rem;line-height:1.6}
+.vcard .vmeta{margin:0 .2rem .4rem;color:var(--mut);font-size:.8rem}
+.vcard .vmeta a{color:var(--link)}
+.tgcard{padding:.9rem 1rem}
+.tgcard h3{margin:.1rem 0 .3rem}
+.tgcard .tgmeta{margin:0;color:var(--mut);font-size:.78rem}

@@ -6,6 +6,7 @@ last good copy on disk so a feed outage never breaks a deploy.
 """
 import json
 import os
+import time
 import xml.etree.ElementTree as ET
 import urllib.request
 
@@ -14,6 +15,7 @@ YT_URL = 'https://www.youtube.com/feeds/videos.xml?channel_id=UCd4skujrzsLDjp8Pb
 POD_URL = 'https://anchor.fm/s/11aeb5738/podcast/rss'
 UA = {'User-Agent': 'Mozilla/5.0 (compatible; ElMostasharBuild/1.0)'}
 NS = {'a': 'http://www.w3.org/2005/Atom',
+      'media': 'http://search.yahoo.com/mrss/',
       'yt': 'http://www.youtube.com/xml/schemas/2015',
       'itunes': 'http://www.itunes.com/dtds/podcast-1.0.dtd'}
 
@@ -43,6 +45,29 @@ def _load(name):
         return []
 
 
+def _clean_desc(text):
+    """The channel ends every description with the same boilerplate; keep the first real line."""
+    for line in (text or '').splitlines():
+        s = line.strip()
+        if not s or 'http' in s:
+            continue
+        if s.startswith('تابع') or s.startswith('إعداد'):
+            continue
+        return s[:160]
+    return ''
+
+
+def _probe_short(vid):
+    """True for a Short: /shorts/<id> redirects to /watch for a regular upload.
+    None means the probe did not answer (rate limit, network) and should be retried."""
+    try:
+        req = urllib.request.Request('https://www.youtube.com/shorts/' + vid, headers=UA)
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            return '/shorts/' in resp.geturl()
+    except Exception:
+        return None
+
+
 def youtube_videos(limit=40):
     """Newest videos on the channel, straight from YouTube's feed."""
     try:
@@ -56,8 +81,21 @@ def youtube_videos(limit=40):
                 'id': vid,
                 'title': (entry.findtext('a:title', namespaces=NS) or '').strip(),
                 'published': (entry.findtext('a:published', namespaces=NS) or '')[:10],
+                'desc': _clean_desc(entry.findtext('media:group/media:description', namespaces=NS) or ''),
             })
         if out:
+            prev = {e.get('id'): e for e in _load('videos_cache.json') if isinstance(e, dict)}
+            probes = 0
+            for e in out:
+                old = prev.get(e['id']) or {}
+                if 'short' in old:
+                    e['short'] = old['short']
+                elif probes < 12:
+                    probes += 1
+                    time.sleep(0.3)
+                    flag = _probe_short(e['id'])
+                    if flag is not None:
+                        e['short'] = flag
             _save('videos_cache.json', out)
             return out[:limit]
     except Exception as exc:
