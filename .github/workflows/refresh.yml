@@ -5,15 +5,17 @@ name: Refresh videos and deploy
 # posts, so a new upload or a new file on Telegram turns into a card by itself.
 #
 # Two schedules:
-#   7 */2 * * *  every two hours: build, and deploy only when the live content
+#   7 * * * *    every hour: build, and deploy only when the live content
 #                actually changed (compared through src/content_version.json).
+#                Hourly because the engine posts three times a day and a
+#                two-hour wait left the site behind on busy days.
 #   17 3 * * *   once a day: the same, plus the slow FTP mirror, always.
 #
 # A failed pull never publishes an empty section: the build keeps the last good
 # copy from src/*_cache.json, and the last step fails the run so it is noticed.
 on:
   schedule:
-    - cron: '7 */2 * * *'
+    - cron: '7 * * * *'
     - cron: '17 3 * * *'
   workflow_dispatch:
 
@@ -23,6 +25,7 @@ concurrency:
 
 permissions:
   contents: write
+  actions: write
 
 jobs:
   refresh:
@@ -91,7 +94,7 @@ jobs:
         if: steps.changed.outputs.new == 'true' || github.event_name == 'workflow_dispatch'
         continue-on-error: true
         run: |
-          curl -sS -o /dev/null -X POST \
+          curl -fsS -o /dev/null -X POST \
             -H "Authorization: token ${{ secrets.GITHUB_TOKEN }}" \
             -H "Accept: application/vnd.github+json" \
             "https://api.github.com/repos/${{ github.repository }}/actions/workflows/pages.yml/dispatches" \
