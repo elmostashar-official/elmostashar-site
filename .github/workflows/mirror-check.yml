@@ -45,6 +45,7 @@ jobs:
       - name: Check every host
         if: always()
         run: |
+          set +e
           fail=0
           check() {
             url="$1"; required="$2"; note="$3"
