@@ -66,7 +66,19 @@ jobs:
           git config user.email 'elmostashar.official@gmail.com'
           git add src/content_version.json src/videos_cache.json src/podcasts_cache.json src/telegram_cache.json src/telegram_state.json
           git diff --cached --quiet || git commit -m "Auto refresh $(date -u +%F-%H:%M)"
-          git push
+          # main can move while this run builds: another push, or an earlier run
+          # committing the same caches. Rebase and retry rather than failing the
+          # whole refresh on a rejected push.
+          pushed=0
+          for i in 1 2 3 4 5; do
+            if git push; then pushed=1; break; fi
+            git pull --rebase --autostash origin main || true
+            sleep 5
+          done
+          if [ "$pushed" != "1" ]; then
+            echo "::error::Could not push the refreshed caches after five tries."
+            exit 1
+          fi
 
       - name: Firebase
         if: env.FIREBASE_TOKEN != '' && (steps.changed.outputs.new == 'true' || github.event_name == 'workflow_dispatch')
