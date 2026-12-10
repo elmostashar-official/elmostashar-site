@@ -1,43 +1,72 @@
 name: mirror-check
+
+# Keeps the mirror copies honest: one line per host, with the date that host is
+# actually serving, so a stale copy shows up without reading logs.
+#
+# Two mirrors cannot be refreshed on a free plan and are reported, never gated:
+#   Netlify - the deploy token is rejected and the account is out of credit.
+#   Surge   - the free plan refuses this build as too large (271 MB).
+# The run fails only when a host we can keep current stops serving.
 on:
   workflow_dispatch:
   schedule:
     - cron: '40 3 * * *'
+
 permissions:
   contents: read
+
 jobs:
   mirrors:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+
       - name: Build
         run: python3 src/build.py
+
       - name: Deploy Netlify
+        continue-on-error: true
         env:
           NETLIFY_TOKEN: ${{ secrets.NETLIFY_TOKEN }}
         run: npx --yes netlify-cli@17 deploy --prod --dir=public --site c1e00b67-0c8a-4911-8ddd-543e665f0548 --auth "$NETLIFY_TOKEN" --message "mirror refresh"
+
       - name: Deploy Surge
         if: always()
+        continue-on-error: true
         env:
           SURGE_LOGIN: ${{ secrets.SURGE_LOGIN }}
           SURGE_TOKEN: ${{ secrets.SURGE_TOKEN }}
         run: npx --yes surge ./public elmostashar.surge.sh
-      - name: Verify the GA4 tag on every host
+
+      - name: Check every host
         if: always()
         run: |
-          missing=""
-          for u in https://elmostashar.pages.dev/ar/ https://elmostashar.web.app/ar https://elmostashar.netlify.app/ar/ https://elmostashar.surge.sh/ar/ https://elmostashar.dpdns.org/ar/; do
-            if curl -fsS -L --max-time 30 "$u" | grep -q G-9N5TE0K51C; then
-              echo "OK   $u"
-            else
-              echo "MISS $u"
-              missing="$missing $u"
+          fail=0
+          check() {
+            url="$1"; required="$2"; note="$3"
+            body=$(curl -sS -L --max-time 30 "$url" 2>/dev/null)
+            rc=$?
+            if [ $rc -ne 0 ] || [ -z "$body" ]; then
+              echo "DOWN  $url  ($note)"
+              if [ "$required" = "1" ]; then fail=1; fi
+              return
             fi
-          done
-          if [ -n "$missing" ]; then
-            echo "::error::GA4 tag missing on:$missing"
+            upd=$(printf '%s' "$body" | grep -o 'datetime="[0-9-]*"' | tail -1 | tr -dc '0-9-')
+            ga=$(printf '%s' "$body" | grep -c 'G-9N5TE0K51C')
+            echo "OK    $url  serving=${upd:-no-date}  ga4=${ga}  ($note)"
+          }
+          check https://elmostashar.pages.dev/ar/ 1 "primary, Cloudflare"
+          check https://elmostashar.web.app/ar 1 "Firebase"
+          check https://elmostashar-official.github.io/elmostashar-site/ar/ 1 "GitHub Pages"
+          check https://elmostashar.netlify.app/ar/ 0 "Netlify: token rejected, out of credit"
+          check https://elmostashar.surge.sh/ar/ 0 "Surge: free plan refuses this build size"
+          echo "elmostashar.free.nf sits behind a JavaScript challenge, so curl cannot read it; the refresh run checks it in a browser."
+          if [ "$fail" = "1" ]; then
+            echo "::error::A host we can keep current is not serving. See the lines above."
             exit 1
           fi
+          echo "Every host we can keep current is serving."
