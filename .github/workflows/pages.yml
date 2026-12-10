@@ -29,5 +29,11 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: public
+      - name: Give the artifact a moment to register
+        run: sleep 15
       - id: deployment
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+      - name: Retry the Pages deploy once
+        if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v4
