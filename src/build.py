@@ -667,8 +667,8 @@ _path_rl = [
     '/desktop/download/console ' + _W + 'MostasharDesktop-0.4-console.exe 302',
     # Android App Links: the app hands these shapes to the site when it is not
     # installed, so they must answer with the lessons page instead of a 404.
-    '/lesson/:course/:number /academy/lessons/ 200',
-    '/course/:course /academy/lessons/ 200',
+    '/lesson/* /app/index.html 200',
+    '/course/* /app/index.html 200',
 ]
 with open(OUT + '/_redirects', 'a', encoding='utf-8') as _f:
     _f.write('\n'.join(_path_rl) + '\n')
@@ -676,6 +676,12 @@ with open(OUT + '/_redirects', 'a', encoding='utf-8') as _f:
 # Android App Links verification file, served at /.well-known/assetlinks.json
 _os.makedirs(OUT + '/.well-known', exist_ok=True)
 _sh2.copy('src/static/well-known/assetlinks.json', OUT + '/.well-known/assetlinks.json')
+
+# The app's static build, served at /app/. Its index.html carries <base href="/app/">,
+# so the same page works for /lesson/... and /course/... through the proxies below.
+if os.path.isdir('src/static/app'):
+    _sh2.copytree('src/static/app', OUT + '/app', dirs_exist_ok=True)
+    print('path: /app published')
 print('paths: /.well-known/assetlinks.json written')
 print('paths: /desktop and /academy built')
 
