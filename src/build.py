@@ -44,7 +44,10 @@ while True:
     except ModuleNotFoundError: break
     _n+=1
 # interleave for variety: newest-added first is decided by sequence number
-for _n,_a in enumerate(ARTICLES): _a['seq']=_n; _a['aid']=_n+1; _a['date']='2026-12-03'
+for _n,_a in enumerate(ARTICLES):
+    _a['seq']=_n; _a['aid']=_n+1
+    # most articles are normalised to the archive date; a new one can keep its own
+    _a['date']=_a.pop('date_override','2026-12-03')
 CATS={'law':('القانون','شروحات وملخصات من مواد كلية الحقوق'),'study':('المذاكرة والتعلم','طرق مذاكرة وخطط مراجعة'),'nvda':('NVDA','قارئ الشاشة على ويندوز'),'jieshuo':('جي شو','قارئ الشاشة على أندرويد'),'android':('أندرويد','إعدادات ونصايح للموبايل'),'windows':('ويندوز','اختصارات وصيانة ونصايح'),'books':('الكتب','ملخصات ومراجعات'),'devices':('الأجهزة','مميزات وعيوب واختيار'),}
 ART_LABEL={'ar':'مقالات','en':'Articles (in Arabic)'}
 LATEST_LABEL={'ar':'آخر المحتوى','en':'Latest content'}
@@ -400,9 +403,10 @@ for L in LANGS:
         name=a['id']+'.html'; rel=[x for x in ARTICLES if x['cat']==a['cat'] and x is not a][:3]
         ld={"@context":"https://schema.org","@type":"Article","headline":a['t'],"description":a['d'],"datePublished":a['date'],"inLanguage":"ar","author":{"@type":"Person","name":"أحمد سامي"},"publisher":{"@type":"Organization","name":"المستشار"},"image":BASE+"/og.png","mainEntityOfPage":BASE+fn(name,'ar')+'?id='+str(a['aid'])}
         vid=vembed(a['vid'],a['t']) if a.get('vid') else ''
+        tgl=('<p class="note">تابع القناة على تيليجرام: <a href="'+a['tg']+'" rel="noopener" target="_blank">t.me/amostashar</a></p>') if a.get('tg') else ''
         relh=('<section class="related"><h2>'+('اقرأ كمان' if True else '')+'</h2><div class="grid">'+''.join(acard(L,x) for x in rel)+'</div></section>') if rel else ''
         body=f'''<article class="art" lang="ar" dir="rtl"><nav class="crumb"><a href="{home}">{t['home']}</a> / <a href="{fn('blog.html',L)}">{t['blog']}</a> / <a href="{fn('blog.html',L)}#{a['cat']}">{CATS[a['cat']][0]}</a></nav><h1>{E(a['t'])}</h1><p class="meta"><time datetime="{a['date']}">{a['date']}</time> · {CATS[a['cat']][0]} · {t['by']} <a href="{fn(AUTHOR_ID+'.html',L)}">{t['author']}</a></p><p class="listenrow"><button type="button" class="btn ghost" id="art-listen" data-key="{a['id']}">{t['listen']}</button></p>
-{render(a['b'])}<div class="adslot" data-surface="blog" data-slot="inline" data-page="{a['id']}"></div>{vid}{share(L,name,a['t'])}{relh}</article>'''
+{render(a['b'])}{tgl}<div class="adslot" data-surface="blog" data-slot="inline" data-page="{a['id']}"></div>{vid}{share(L,name,a['t'])}{relh}</article>'''
         page(L,name,a['t'],body,a['d'],'article',ld,fn(name,'ar')+f"?id={a['aid']}"); S[L].append(dict(t=a['t'],u=fn(name,L),k=CATS[a['cat']][0],y=''))
     chips=f'<a href="#all">الكل</a>'+''.join(f'<a href="#{k}">{v[0]}</a>' for k,v in CATS.items())
     lat=sorted(ARTICLES,key=lambda x:-x['seq'])
