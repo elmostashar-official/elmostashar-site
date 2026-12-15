@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "com.mostashar",
+    "sha256_cert_fingerprints": ["8A:64:8C:19:32:B5:6C:84:9E:B0:59:4E:59:31:8A:9C:C9:ED:31:0B:63:AB:A5:08:1C:C9:C3:E4:7B:74:26:58"]
+  }
+}]

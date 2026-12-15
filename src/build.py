@@ -665,9 +665,18 @@ _path_rl = [
     '/desktop/download/windows ' + _W + 'MostasharDesktop-0.4.exe 302',
     '/desktop/download/linux ' + _W + 'MostasharDesktop-0.4-linux 302',
     '/desktop/download/console ' + _W + 'MostasharDesktop-0.4-console.exe 302',
+    # Android App Links: the app hands these shapes to the site when it is not
+    # installed, so they must answer with the lessons page instead of a 404.
+    '/lesson/:course/:number /academy/lessons/index.html 200',
+    '/course/:course /academy/lessons/index.html 200',
 ]
 with open(OUT + '/_redirects', 'a', encoding='utf-8') as _f:
     _f.write('\n'.join(_path_rl) + '\n')
+
+# Android App Links verification file, served at /.well-known/assetlinks.json
+_os.makedirs(OUT + '/.well-known', exist_ok=True)
+_sh2.copy('src/static/well-known/assetlinks.json', OUT + '/.well-known/assetlinks.json')
+print('paths: /.well-known/assetlinks.json written')
 print('paths: /desktop and /academy built')
 
 # Atharha team join page

@@ -6,7 +6,8 @@ import json, io, os
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, 'public')
 DATA = json.load(io.open(os.path.join(ROOT, 'content', 'questions.json'), encoding='utf-8'))
-APP = '/academy/login/'
+APP = '/login/'
+ADMIN_LOGIN = '/admin/login/'
 WA = 'https://wa.me/201146681064'
 MAIN = ''
 
@@ -82,23 +83,26 @@ HEAD = '''<!doctype html>
 <title>{title}</title><meta name="description" content="{desc}">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:type" content="website"><meta property="og:locale" content="ar_AR">
 <meta name="theme-color" content="#0b1020">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script>try{{var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t}}catch(e){{}}</script>
 <style>{css}</style></head><body>
 <header><div class="bar">
-<a class="logo" href="/academy/"><span class="mark">م</span><span>أكاديمية د. مصطفى محمود</span></a>
-<nav><a href="/academy/lessons/">الدروس</a><a href="/academy/exams/">الاختبارات</a><a href="/academy/legal/">القانونية</a><a href="{app}" rel="noopener">دخول الطلبة</a><button class="thm" type="button" onclick="var d=document.documentElement,t=d.dataset.theme==='dark'?'light':'dark';d.dataset.theme=t;try{{localStorage.setItem('theme',t)}}catch(e){{}}">🌙</button></nav>
+<a class="logo" href="/"><span class="mark">م</span><span>أكاديمية د. مصطفى محمود</span></a>
+<nav><a href="/lessons/">الدروس</a><a href="/exams/">الاختبارات</a><a href="/legal/">القانونية</a><a href="{app}" rel="noopener">دخول الطلبة</a><button class="thm" type="button" onclick="var d=document.documentElement,t=d.dataset.theme==='dark'?'light':'dark';d.dataset.theme=t;try{{localStorage.setItem('theme',t)}}catch(e){{}}">🌙</button></nav>
 </div></header>
 <main class="wrap">'''
 
 FOOT = '''</main><footer>
-<p style="margin:.2rem 0"><a href="/academy/lessons/">الدروس</a> · <a href="/academy/exams/">الاختبارات</a> · <a href="/academy/legal/">حقوق الملكية والخصوصية والشروط</a> · <a href="{app}" rel="noopener">دخول الطلبة</a></p>
+<p style="margin:.2rem 0"><a href="/lessons/">الدروس</a> · <a href="/exams/">الاختبارات</a> · <a href="/legal/">حقوق الملكية والخصوصية والشروط</a> · <a href="{app}" rel="noopener">دخول الطلبة</a></p>
 <p style="margin:.6rem 0 0"><a class="credit" href="/" dir="ltr">Powered by <b>المستشار</b></a></p>
 <p style="margin:.5rem 0 0;font-size:.82rem">أكاديمية د. مصطفى محمود، منصة علمية وتعليمية لطلبة الحقوق.</p>
 </footer><script defer src="https://mmacademy-stats.pages.dev/b.js"></script></body></html>'''
 
 def page(path, title, desc, body):
     out = HEAD.format(title=title, desc=desc, css=CSS + EXTRA, app=APP)
-    if path.split('/')[0] in ('login', 'student', 'admin'):
+    if path.split('/')[0] in ('login', 'student', 'admin') or path == '404.html':
         out = out.replace('<meta name="theme-color"', '<meta name="robots" content="noindex"><meta name="theme-color"', 1)
     out += body + FOOT.format(app=APP, main=MAIN)
     dest = os.path.join(OUT, path)
@@ -117,8 +121,8 @@ home = ['<section class="hero">',
         '<h1>أكاديمية د. مصطفى محمود</h1>',
         '<p>منصة علمية وتعليمية لطلبة الحقوق: دروس المعادلة الفرنسية، وبنوك أسئلة، وامتحانات الشهور، واختبارات تفاعلية بتصحيح فوري.</p>',
         '<div class="cta"><a class="btn primary" href="%s" rel="noopener">دخول الطلبة</a>'
-        '<a class="btn ghost" href="/academy/lessons/">الدروس</a>'
-        '<a class="btn ghost" href="/academy/exams/">الاختبارات</a></div>' % APP,
+        '<a class="btn ghost" href="/lessons/">الدروس</a>'
+        '<a class="btn ghost" href="/exams/">الاختبارات</a></div>' % APP,
         '</section>',
         '<div class="stats">',
         '<div class="stat"><b>%d</b><span>درس</span></div>' % len(LESSONS),
@@ -129,7 +133,7 @@ home = ['<section class="hero">',
         '<h2>الدروس</h2><div class="grid">']
 for i, l in enumerate(LESSONS, 1):
     home.append(lesson_card(i, l))
-home.append('</div><p style="margin:.8rem 0"><a href="/academy/lessons/">كل الدروس</a></p>')
+home.append('</div><p style="margin:.8rem 0"><a href="/lessons/">كل الدروس</a></p>')
 
 home.append('<h2>الاختبارات</h2><div class="card"><ol class="plain">')
 for k in MONTHS:
@@ -137,7 +141,7 @@ for k in MONTHS:
 home.append('<li>بنك صح وغلط (%d سؤال)</li>' % len(BANKS.get('صح وغلط', [])))
 home.append('<li>بنك الاختيار من متعدد (%d سؤال)</li>' % len(BANKS.get('اختياري', [])))
 home.append('<li>الامتحانات التكميلية بالجامعات المصرية</li></ol>'
-            '<p style="margin:.6rem 0 0"><a href="/academy/exams/">تفاصيل الاختبارات</a></p></div>')
+            '<p style="margin:.6rem 0 0"><a href="/exams/">تفاصيل الاختبارات</a></p></div>')
 
 home.append('<h2>تواصل</h2><div class="card"><p style="margin:0">للاستفسار عن الاشتراك أو كود الدخول: '
             '<a href="%s" rel="noopener">واتساب الأكاديمية</a>.</p></div>' % WA)
@@ -193,18 +197,36 @@ lg = ['<section class="hero"><h1>حقوق الملكية والخصوصية وا
 page('legal/index.html', 'حقوق الملكية والخصوصية والشروط | أكاديمية د. مصطفى محمود',
      'حقوق الملكية وسياسة الخصوصية وشروط الخدمة في أكاديمية د. مصطفى محمود.', '\n'.join(lg))
 
-io.open(os.path.join(OUT, 'robots.txt'), 'w', encoding='utf-8').write('User-agent: *\nAllow: /\n')
+io.open(os.path.join(OUT, 'robots.txt'), 'w', encoding='utf-8').write('User-agent: *\nAllow: /\nDisallow: /admin/\nSitemap: https://mostafa-mahmoud-academy.web.app/sitemap.xml\n')
 print('total questions:', TOTAL_Q, 'lessons:', len(LESSONS))
 
+
+# ---- 404 page (Arabic) and sitemap ----
+nf = ['<section class="hero"><h1>الصفحة غير موجودة</h1>',
+      '<p>اللينك اللي فتحته مش موجود أو اتغيّر. ارجع للرئيسية أو اختار من اللي تحت.</p></section>',
+      '<div class="cta"><a class="btn primary" href="/">الرئيسية</a>'
+      '<a class="btn ghost" href="/lessons/">الدروس</a>'
+      '<a class="btn ghost" href="/exams/">الاختبارات</a>'
+      '<a class="btn ghost" href="/login/">تسجيل الطلاب</a></div>']
+page('404.html', 'الصفحة غير موجودة | أكاديمية د. مصطفى محمود',
+     'الصفحة المطلوبة غير موجودة.', '\n'.join(nf))
+
+SITE = 'https://mostafa-mahmoud-academy.web.app'
+urls = ['/', '/lessons/', '/exams/', '/legal/']
+sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+for u in urls:
+    sm.append('  <url><loc>%s%s</loc></url>' % (SITE, u))
+sm.append('</urlset>')
+io.open(os.path.join(OUT, 'sitemap.xml'), 'w', encoding='utf-8').write('\n'.join(sm) + '\n')
 
 # ---- accounts, student area, admin panel (client side, Firebase REST) ----
 import shutil
 STATIC = os.path.join(ROOT, 'static')
 for f in os.listdir(STATIC):
     shutil.copy(os.path.join(STATIC, f), os.path.join(OUT, f))
-SC = lambda *n: ''.join('<script src="/academy/%s.js" defer></script>' % x for x in n)
-page('login/index.html', 'دخول الطلبة | أكاديمية د. مصطفى محمود', 'تسجيل الدخول أو إنشاء حساب لطلبة الأكاديمية.',
- '<div class="card narrow"><h1 style="margin:0 0 .5rem;font-size:1.4rem">دخول الطلبة</h1>'
+SC = lambda *n: ''.join('<script src="/%s.js" defer></script>' % x for x in n)
+page('login/index.html', 'تسجيل الطلاب | أكاديمية د. مصطفى محمود', 'تسجيل حساب جديد لطلبة الأكاديمية أو الدخول بحساب موجود.',
+ '<div class="card narrow"><h1 style="margin:0 0 .5rem;font-size:1.4rem">تسجيل الطلاب</h1>'
  '<div class="tabs"><button class="tab on" id="t-in" type="button">دخول</button><button class="tab" id="t-up" type="button">حساب جديد</button></div>'
  '<form id="f" autocomplete="on"><div id="name-row" style="display:none"><label for="name">الاسم</label><input id="name" autocomplete="name"></div>'
  '<label for="email">البريد الإلكتروني</label><input id="email" type="email" dir="ltr" autocomplete="email" required>'
@@ -229,3 +251,9 @@ page('admin/index.html', 'لوحة الإدارة | أكاديمية د. مصط�
  '<h2>المحتوى</h2><div class="card"><form id="cf" class="row"><input id="ctitle" placeholder="اسم دورة جديدة"><button class="sm" type="submit">إضافة دورة</button></form></div>'
  '<div class="card" style="margin-top:.6rem"><form id="lf"><div class="row"><input id="ltitle" placeholder="عنوان الدرس"><input id="lurl" dir="ltr" placeholder="https://..."></div><button class="sm" style="margin-top:.6rem" type="submit">إضافة درس للدورة المختارة</button></form></div>'
  '</div>' + SC('app','admin'))
+
+
+# ---- admin login: separate route, separate design, standalone shell, no links to or from the student screens ----
+ADMIN_SRC = os.path.join(ROOT, 'pages', 'admin-login.html')
+os.makedirs(os.path.join(OUT, 'admin', 'login'), exist_ok=True)
+shutil.copy(ADMIN_SRC, os.path.join(OUT, 'admin', 'login', 'index.html'))

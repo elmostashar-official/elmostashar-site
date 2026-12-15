@@ -1204,3 +1204,5 @@
 /desktop/download/windows https://mostashar-bots.elmostashar-official.workers.dev/dl/MostasharDesktop-0.4.exe 302
 /desktop/download/linux https://mostashar-bots.elmostashar-official.workers.dev/dl/MostasharDesktop-0.4-linux 302
 /desktop/download/console https://mostashar-bots.elmostashar-official.workers.dev/dl/MostasharDesktop-0.4-console.exe 302
+/lesson/:course/:number /academy/lessons/index.html 200
+/course/:course /academy/lessons/index.html 200
