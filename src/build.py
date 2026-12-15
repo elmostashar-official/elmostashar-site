@@ -667,8 +667,8 @@ _path_rl = [
     '/desktop/download/console ' + _W + 'MostasharDesktop-0.4-console.exe 302',
     # Android App Links: the app hands these shapes to the site when it is not
     # installed, so they must answer with the lessons page instead of a 404.
-    '/lesson/:course/:number /academy/lessons/index.html 200',
-    '/course/:course /academy/lessons/index.html 200',
+    '/lesson/:course/:number /academy/lessons/ 200',
+    '/course/:course /academy/lessons/ 200',
 ]
 with open(OUT + '/_redirects', 'a', encoding='utf-8') as _f:
     _f.write('\n'.join(_path_rl) + '\n')
