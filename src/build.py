@@ -138,6 +138,11 @@ NOTICE_PRIV_EN=[('Accounts and chat','Reading the site needs no account. If you 
 NOTICE_TERMS_AR=[('الحسابات والخدمات التفاعلية','استخدام المحادثة والخدمات اللي بتحتاج حساب بيتطلب موافقتك على الشروط وسياسة الخصوصية في /ar/terms-privacy/ قبل أول رسالة.')]
 NOTICE_TERMS_EN=[('Accounts and interactive services','Using the chat and other features that need an account requires you to accept the terms and privacy policy at /ar/terms-privacy/ (Arabic) before your first message.')]
 def fn(name,L): return f'{PREFIX}/{L}{route(name)}'
+def url_of(name,L):
+    """Public URL for a page. The language home is a directory, so it keeps its slash:
+    /ar answers 308 to /ar/, and a canonical that redirects gets dropped by search engines."""
+    u=fn(name,L)
+    return u+'/' if name=='index.html' and not u.endswith('/') else u
 def write_at(L, path, content):
     """Write a page at an explicit path under /<L>/, e.g. /store/books/details/<slug>/."""
     p=OUT+f'/{L}'+path+('index.html' if path.endswith('/') else '')
@@ -153,11 +158,11 @@ def page_html(L,name,title,body,desc=None,kind='website',ld=None,canon=None):
     sw='<details class="langs"><summary aria-label="Language">🌐 '+LANGS[L][0]+'</summary><div>'+''.join(f'<a href="{fn(name,c)}" hreflang="{c}" lang="{c}">{v[0]}</a>' for c,v in LANGS.items())+'</div></details><button type="button" class="theme" id="theme" aria-label="Light / Dark">◐</button>'
     soc=''.join(f'<a href="{u}" rel="noopener" target="_blank" aria-label="{n[L]}" title="{n[L]}">{svg(k)}</a>' for k,n,u in SOC)
     dr=LANGS[L][1]
-    alts=''.join(f'<link rel="alternate" hreflang="{c}" href="{BASE}{fn(name,c)}">' for c in LANGS)
+    alts=''.join(f'<link rel="alternate" hreflang="{c}" href="{BASE}{url_of(name,c)}">' for c in LANGS)
     h=f'''<!doctype html>
 <html lang="{L}" dir="{dr}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{E(title)} | {t['name']}</title><meta name="description" content="{E(d)}">
-<meta property="og:title" content="{E(title)} | {t['name']}"><meta property="og:description" content="{E(d)}"><meta property="og:locale" content="{LANGS[L][2]}"><meta property="og:type" content="{kind}"><meta property="og:url" content="{BASE}{fn(name,L)}"><meta property="og:site_name" content="{t['name']}"><meta property="og:image" content="{BASE}/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{E(title)} | {t['name']}"><meta name="twitter:description" content="{E(d)}"><meta name="twitter:image" content="{BASE}/og.png"><link rel="canonical" href="{BASE}{canon or fn(name,L)}"><link rel="alternate" hreflang="x-default" href="{BASE}{fn(name,'ar')}"><meta name="theme-color" content="#0f3d3e"><script type="application/ld+json">{json.dumps(ld or {"@context":"https://schema.org","@type":"WebSite","name":t['name'],"url":BASE+"/ar","inLanguage":L},ensure_ascii=False)}</script>
+<meta property="og:title" content="{E(title)} | {t['name']}"><meta property="og:description" content="{E(d)}"><meta property="og:locale" content="{LANGS[L][2]}"><meta property="og:type" content="{kind}"><meta property="og:url" content="{BASE}{url_of(name,L)}"><meta property="og:site_name" content="{t['name']}"><meta property="og:image" content="{BASE}/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{E(title)} | {t['name']}"><meta name="twitter:description" content="{E(d)}"><meta name="twitter:image" content="{BASE}/og.png"><link rel="canonical" href="{BASE}{canon or url_of(name,L)}"><link rel="alternate" hreflang="x-default" href="{BASE}{url_of(name,'ar')}"><meta name="theme-color" content="#0f3d3e"><script type="application/ld+json">{json.dumps(ld or {"@context":"https://schema.org","@type":"WebSite","name":t['name'],"url":BASE+"/ar/","inLanguage":L},ensure_ascii=False)}</script>
 {alts}
 <script>try{{var th=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=th}}catch(e){{}}</script><link rel="icon" href="{PREFIX}/icon.svg"><link rel="stylesheet" href="{PREFIX}/style.css?v={VER}"></head><body>
 <header class="top"><div class="bar"><a class="logo" href="{fn('index.html',L)}"><span class="mark">{'م' if L in ('ar','fa') else 'M'}</span><span>{t['name']}</span></a>
@@ -176,7 +181,7 @@ def page_at(L,path,title,body,desc=None,kind='website',ld=None,canon=None):
     """Write a page at an explicit path; language alternates are rewritten to that path."""
     h=page_html(L,'index.html',title,body,desc,kind,ld,canon)
     for c in LANGS:
-        h=h.replace(BASE+fn('index.html',c), BASE+f'{PREFIX}/{c}{path}')
+        h=h.replace(BASE+url_of('index.html',c), BASE+f'{PREFIX}/{c}{path}')
     return write_at(L,path,h)
 def share(L,name,title):
     t=T[L]; u=BASE+fn(name,L); tt=up.quote(title+' - '+t['name']); l=up.quote(u)
@@ -556,9 +561,10 @@ open(OUT+'/icon.svg','w').write('<svg xmlns="http://www.w3.org/2000/svg" viewBox
 open(OUT+'/404.html','w',encoding='utf-8').write('<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><title>الصفحة مش موجودة | Page not found</title><body style="font-family:sans-serif;text-align:center;padding:4rem"><h1>الصفحة مش موجودة</h1><p>Page not found</p><a href="/ar">الرئيسية</a> · <a href="/en">Home</a>')
 open(OUT+'/robots.txt','w').write('User-agent: *\nAllow: /\nSitemap: '+BASE+'/sitemap.xml\n')
 urls=[s['u'] for L in S for s in S[L]]+['/ar','/en']
+urls=[(u+'/') if (len(u)==3 and u.startswith('/')) else u for u in urls]
 open(OUT+'/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{BASE}{u}</loc><lastmod>2026-12-03</lastmod></url>' for u in dict.fromkeys(urls))+'</urlset>')
 
-open(OUT+'/index.html','w',encoding='utf-8').write('<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta http-equiv="refresh" content="0;url='+PREFIX+'/ar/"><title>المستشار | El Mostashar</title><body><a href="'+PREFIX+'/ar/">المستشار</a>')
+# no root index.html: / is a 301 to /ar/ in _redirects (see above)
 
 
 # /ar/store/books must be the books store: drop any stray page file that shadows the directory index.
@@ -570,7 +576,8 @@ for _L in LANGS:
 
 # redirect map last, so it contains every route registered above
 _rl += ATH.redirects()
-open(OUT+'/_redirects','w',encoding='utf-8').write('\n'.join(dict.fromkeys(_rl))+'\n')
+# the bare root is not a page of its own: send it straight to the Arabic home
+open(OUT+'/_redirects','w',encoding='utf-8').write('/  /ar/  301\n'+'\n'.join(dict.fromkeys(_rl))+'\n')
 
 
 # the atharha seller page on the store shows the same live products as the hosted site
