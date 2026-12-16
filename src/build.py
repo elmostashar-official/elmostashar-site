@@ -700,6 +700,14 @@ if os.path.isdir('src/static/app'):
         print('warning: app base script not recognised, base tag inserted instead')
     os.makedirs(OUT + '/app/deep', exist_ok=True)
     open(OUT + '/app/deep/index.html', 'w', encoding='utf-8').write(_deep)
+    # The app is indexed on its own host: web.app owns it (owner decision 16 Dec 2026).
+    # The copies served from this domain point their canonical there; the marketing
+    # pages here keep their own canonicals.
+    _app_canon = '<link rel="canonical" href="https://elmostashar.web.app/">'
+    for _f in (OUT + '/app/index.html', OUT + '/app/deep/index.html'):
+        _h = open(_f, encoding='utf-8').read()
+        if 'rel="canonical"' not in _h:
+            open(_f, 'w', encoding='utf-8').write(_h.replace('</head>', _app_canon + '</head>', 1))
     print('path: /app published (deep-link copy at /app/deep/)')
 print('paths: /.well-known/assetlinks.json written')
 print('paths: /desktop and /academy built')
