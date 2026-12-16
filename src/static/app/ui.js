@@ -187,12 +187,38 @@
       "</div></div>" +
 
       '<div class="sec"><div class="card" style="padding:14px">' +
+      '<b style="font-size:13.5px">الصفحات القانونية</b>' +
+      '<div class="row" style="gap:8px;flex-wrap:wrap;margin-top:10px">' +
+      '<a class="tab" href="#/legal/terms">بنود الخدمة</a>' +
+      '<a class="tab" href="#/legal/privacy">سياسة الخصوصية</a>' +
+      '<a class="tab" href="#/legal/agreement">اتفاقية المستخدم</a>' +
+      '<a class="tab" href="#/legal/license">رخصة الاستخدام</a>' +
+      "</div></div></div>" +
+
+      '<div class="sec"><div class="card" style="padding:14px">' +
       '<b style="font-size:13.5px">حسابك</b>' +
       '<p class="tiny muted" style="margin:2px 0 10px">' + (M.user() ? esc(M.user().username || M.user().email || M.user().phone) : "مش مسجل دخول") + "</p>" +
       '<button class="btn ghost" data-action="logout">تسجيل خروج</button></div></div></div>';
   }
 
   /* ---------- حول التطبيق ---------- */
+  function viewLegal(key) {
+    var L = window.MST_LEGAL || {};
+    var titles = { license: "رخصة استخدام المحتوى", terms: "بنود الخدمة", privacy: "سياسة الخصوصية", agreement: "اتفاقية المستخدم" };
+    var body = L[key] || "";
+    var html = '<div class="sec" style="margin-top:10px"><div class="sec-head">' +
+      '<a class="more" href="#/settings">رجوع</a><h2>' + (titles[key] || "صفحة") + "</h2></div>" +
+      '<p class="tiny muted" style="margin:0 0 12px">آخر تحديث: 16 ديسمبر 2026</p>';
+    body.split("\n\n").forEach(function (block) {
+      var b = block.trim();
+      if (!b) return;
+      if (b.indexOf("## ") === 0) html += '<h3 style="font-size:13.5px;margin:14px 0 4px">' + esc(b.slice(3)) + "</h3>";
+      else html += '<p style="font-size:12.5px;line-height:1.9;color:var(--mut);margin:0 0 6px">' + esc(b) + "</p>";
+    });
+    html += '<p class="tiny" style="margin-top:16px;color:var(--acc)">لو عندك سؤال: elmostashar.official@proton.me</p></div>';
+    return html;
+  }
+
   function viewAbout() {
     return '<div class="sec" style="margin-top:10px"><div class="sec-head">' +
       '<a class="more" href="#/home">رجوع</a><h2>حول التطبيق</h2></div>' +
@@ -755,6 +781,7 @@
     else if (r.name === "notifications") html = viewNotifications();
     else if (r.name === "settings") html = viewSettings();
     else if (r.name === "about") html = viewAbout();
+    else if (r.name === "legal") html = viewLegal(r.parts[0]);
     else if (window.MST_UI2 && window.MST_UI2.route) html = window.MST_UI2.route(r);
     else html = viewHome();
 
