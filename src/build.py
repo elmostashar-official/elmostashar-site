@@ -667,8 +667,8 @@ _path_rl = [
     '/desktop/download/console ' + _W + 'MostasharDesktop-0.4-console.exe 302',
     # Android App Links: the app hands these shapes to the site when it is not
     # installed, so they must answer with the lessons page instead of a 404.
-    '/lesson/* /app/ 200',
-    '/course/* /app/ 200',
+    '/lesson/* /app/deep/ 200',
+    '/course/* /app/deep/ 200',
 ]
 with open(OUT + '/_redirects', 'a', encoding='utf-8') as _f:
     _f.write('\n'.join(_path_rl) + '\n')
@@ -681,7 +681,19 @@ _sh2.copy('src/static/well-known/assetlinks.json', OUT + '/.well-known/assetlink
 # so the same page works for /lesson/... and /course/... through the proxies below.
 if os.path.isdir('src/static/app'):
     _sh2.copytree('src/static/app', OUT + '/app', dirs_exist_ok=True)
-    print('path: /app published')
+    # The app's index.html picks its <base> from the URL: /app/... keeps /app/, anything
+    # else falls back to the site root, which is right on the Firebase domain where the
+    # app sits at the root. On this domain the app lives under /app/, so the deep links
+    # get their own copy with the base pinned to /app/ and the URL left untouched.
+    _idx = open(OUT + '/app/index.html', encoding='utf-8').read()
+    _deep, _n = re.subn(r'<script>\(function\(\)\{var p=location\.pathname;.*?</script>',
+                        '<base href="/app/">', _idx, flags=re.S)
+    if _n != 1:
+        _deep = _idx.replace('<meta charset="utf-8">', '<meta charset="utf-8"><base href="/app/">', 1)
+        print('warning: app base script not recognised, base tag inserted instead')
+    os.makedirs(OUT + '/app/deep', exist_ok=True)
+    open(OUT + '/app/deep/index.html', 'w', encoding='utf-8').write(_deep)
+    print('path: /app published (deep-link copy at /app/deep/)')
 print('paths: /.well-known/assetlinks.json written')
 print('paths: /desktop and /academy built')
 
