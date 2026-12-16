@@ -187,6 +187,19 @@
       "</div></div>" +
 
       '<div class="sec"><div class="card" style="padding:14px">' +
+      '<b style="font-size:13.5px">المنصة</b>' +
+      '<div class="row" style="gap:8px;flex-wrap:wrap;margin-top:10px">' +
+      '<a class="tab" href="#/info/about">من نحن</a>' +
+      '<a class="tab" href="#/info/contact">اتصل بنا</a>' +
+      '<a class="tab" href="#/info/faq">الأسئلة الشائعة</a>' +
+      '<a class="tab" href="#/info/partners">شركاء المستشار</a>' +
+      '<a class="tab" href="#/info/refund">سياسة الاسترداد</a>' +
+      '<a class="tab" href="#/info/report">الإبلاغ عن مشكلة</a>' +
+      '<a class="tab" href="#/info/advertise">الإعلان معنا</a>' +
+      '<a class="tab" href="#/info/jobs">وظائف</a>' +
+      "</div></div></div>" +
+
+      '<div class="sec"><div class="card" style="padding:14px">' +
       '<b style="font-size:13.5px">الصفحات القانونية</b>' +
       '<div class="row" style="gap:8px;flex-wrap:wrap;margin-top:10px">' +
       '<a class="tab" href="#/legal/terms">بنود الخدمة</a>' +
@@ -202,6 +215,40 @@
   }
 
   /* ---------- حول التطبيق ---------- */
+  function viewInfo(key) {
+    var I = window.MST_INFO || {};
+    var titles = { about: "من نحن", faq: "الأسئلة الشائعة", refund: "سياسة الاسترداد", report: "الإبلاغ عن مشكلة",
+                   advertise: "الإعلان معنا", jobs: "وظائف", partners: "شركاء المستشار", contact: "اتصل بنا" };
+    if (key === "contact") {
+      var rows = [["الإيميل", "elmostashar.official@proton.me", "mailto:elmostashar.official@proton.me"],
+                  ["بوت التواصل", "t.me/ElMostasharContact_bot", "https://t.me/ElMostasharContact_bot"],
+                  ["قناة تليجرام", "t.me/amostashar", "https://t.me/amostashar"],
+                  ["يوتيوب", "youtube.com/@amostashar", "https://www.youtube.com/@amostashar"],
+                  ["الموقع", "elmostashar.pages.dev", "https://elmostashar.pages.dev"]];
+      var h = '<div class="sec" style="margin-top:10px"><div class="sec-head"><a class="more" href="#/settings">رجوع</a><h2>اتصل بنا</h2></div>';
+      rows.forEach(function (r) {
+        h += '<div class="card" style="padding:14px;margin-bottom:8px"><div class="row"><div class="grow"><b style="font-size:13px">' + r[0] +
+             '</b><p class="tiny muted" style="margin:2px 0 0">' + r[1] + '</p></div>' +
+             '<a class="tab" href="' + r[2] + '" target="_blank" rel="noopener">افتح</a></div></div>';
+      });
+      return h + "</div>";
+    }
+    var body = I[key] || "";
+    var html = '<div class="sec" style="margin-top:10px"><div class="sec-head">' +
+      '<a class="more" href="#/settings">رجوع</a><h2>' + (titles[key] || "صفحة") + "</h2></div>";
+    body.split("\n\n").forEach(function (block) {
+      var b = block.trim();
+      if (!b) return;
+      if (b.indexOf("## ") === 0) html += '<h3 style="font-size:13.5px;margin:14px 0 4px">' + esc(b.slice(3)) + "</h3>";
+      else if (b.indexOf("> ") === 0) html += '<p style="font-size:12px;color:var(--acc);font-weight:700;margin:8px 0">' + esc(b.slice(2)) + "</p>";
+      else html += '<p style="font-size:12.5px;line-height:1.9;color:var(--mut);margin:0 0 6px">' + esc(b) + "</p>";
+    });
+    if (key === "report" || key === "advertise" || key === "jobs") {
+      html += '<a class="btn" style="display:block;text-align:center;margin-top:14px" href="mailto:elmostashar.official@proton.me">كلّمنا على الإيميل</a>';
+    }
+    return html + "</div>";
+  }
+
   function viewLegal(key) {
     var L = window.MST_LEGAL || {};
     var titles = { license: "رخصة استخدام المحتوى", terms: "بنود الخدمة", privacy: "سياسة الخصوصية", agreement: "اتفاقية المستخدم" };
@@ -782,6 +829,7 @@
     else if (r.name === "settings") html = viewSettings();
     else if (r.name === "about") html = viewAbout();
     else if (r.name === "legal") html = viewLegal(r.parts[0]);
+    else if (r.name === "info") html = viewInfo(r.parts[0]);
     else if (window.MST_UI2 && window.MST_UI2.route) html = window.MST_UI2.route(r);
     else html = viewHome();
 
