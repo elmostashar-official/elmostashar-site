@@ -1205,5 +1205,7 @@
 /desktop/download/windows https://mostashar-bots.elmostashar-official.workers.dev/dl/MostasharDesktop-0.4.exe 302
 /desktop/download/linux https://mostashar-bots.elmostashar-official.workers.dev/dl/MostasharDesktop-0.4-linux 302
 /desktop/download/console https://mostashar-bots.elmostashar-official.workers.dev/dl/MostasharDesktop-0.4-console.exe 302
-/lesson/* /app/deep/ 200
-/course/* /app/deep/ 200
+/lesson/* https://elmostashar.web.app/lesson/:splat 301
+/course/* https://elmostashar.web.app/course/:splat 301
+/app https://elmostashar.web.app/ 301
+/app/* https://elmostashar.web.app/ 301
