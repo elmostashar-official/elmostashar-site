@@ -220,7 +220,7 @@
     var titles = { about: "من نحن", faq: "الأسئلة الشائعة", refund: "سياسة الاسترداد", report: "الإبلاغ عن مشكلة",
                    advertise: "الإعلان معنا", jobs: "وظائف", partners: "شركاء المستشار", contact: "اتصل بنا" };
     if (key === "contact") {
-      var rows = [["الإيميل", "elmostashar.official@proton.me", "mailto:elmostashar.official@proton.me"],
+      var rows = [["الإيميل", "support.elmostashar@gmail.com", "mailto:support.elmostashar@gmail.com"],
                   ["بوت التواصل", "t.me/ElMostasharContact_bot", "https://t.me/ElMostasharContact_bot"],
                   ["قناة تليجرام", "t.me/amostashar", "https://t.me/amostashar"],
                   ["يوتيوب", "youtube.com/@amostashar", "https://www.youtube.com/@amostashar"],
@@ -244,7 +244,7 @@
       else html += '<p style="font-size:12.5px;line-height:1.9;color:var(--mut);margin:0 0 6px">' + esc(b) + "</p>";
     });
     if (key === "report" || key === "advertise" || key === "jobs") {
-      html += '<a class="btn" style="display:block;text-align:center;margin-top:14px" href="mailto:elmostashar.official@proton.me">كلّمنا على الإيميل</a>';
+      html += '<a class="btn" style="display:block;text-align:center;margin-top:14px" href="mailto:support.elmostashar@gmail.com">كلّمنا على الإيميل</a>';
     }
     return html + "</div>";
   }
@@ -262,7 +262,7 @@
       if (b.indexOf("## ") === 0) html += '<h3 style="font-size:13.5px;margin:14px 0 4px">' + esc(b.slice(3)) + "</h3>";
       else html += '<p style="font-size:12.5px;line-height:1.9;color:var(--mut);margin:0 0 6px">' + esc(b) + "</p>";
     });
-    html += '<p class="tiny" style="margin-top:16px;color:var(--acc)">لو عندك سؤال: elmostashar.official@proton.me</p></div>';
+    html += '<p class="tiny" style="margin-top:16px;color:var(--acc)">لو عندك سؤال: support.elmostashar@gmail.com</p></div>';
     return html;
   }
 
