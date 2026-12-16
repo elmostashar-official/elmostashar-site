@@ -31,14 +31,26 @@ Individual deploys (used when a host is skipped):
 
 | host | state |
 | --- | --- |
-| elmostashar.web.app | primary, always deployed |
-| elmostashar.pages.dev | Cloudflare Pages, deployed by wrangler |
+| elmostashar.pages.dev | **canonical site**, Cloudflare Pages, deployed by the git build and by wrangler |
+| elmostashar.web.app | **the app only, not this site**: the Android/web app owns the root here (owner decision, 16 Dec 2026) |
 | elmostashar.surge.sh | surge |
 | elmostashar-official.github.io/elmostashar-site | GitHub Pages, needs workflow dispatch |
 | elmostashar-official.codeberg.page | Codeberg Pages, `pages` branch + `_redirects` |
 | elmostashar.free.nf | InfinityFree, FTP only (static mirror; its firewall breaks wp-admin and AJAX) |
 | elmostashar.netlify.app | **dead**: Netlify account credit exhausted, deploys rejected |
 | elmostashar.onrender.com | manual deploy from the Render dashboard only |
+
+### Why the Firebase deploy is switched off (do not re-enable by accident)
+
+A Firebase Hosting deploy is a whole-site release: the content served by a channel is packaged
+into a version and the release points at it, so a deploy replaces everything that was there.
+On 16 December 2026 the owner decided that elmostashar.web.app belongs to the app (its
+`index.html` sits at the root). Deploying this site there deletes the app's root file, and
+the app's own deploy deletes this site's pages (that is why /ar/ on web.app returns 404).
+So the Firebase step in `.github/workflows/refresh.yml` is commented out on purpose, and
+`firebase.json` is kept only for the app's deployment. pages.dev is the site; web.app is
+the app. Re-enabling it needs a decision that both are published as one release.
+
 
 WordPress staging site: https://elmostashar.atwebpages.com/ (AwardSpace free). No outbound HTTP,
 so no plugin installs. Its theme `functions.php` carries the footer social row (EMS_SOCIAL_V1)
