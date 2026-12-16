@@ -80,10 +80,14 @@ jobs:
             exit 1
           fi
 
-      - name: Firebase
-        if: env.FIREBASE_TOKEN != '' && (steps.changed.outputs.new == 'true' || github.event_name == 'workflow_dispatch')
-        continue-on-error: true
-        run: npx --yes firebase-tools@13 deploy --only hosting --project elmostashar --non-interactive
+      # Paused 2026-12-16: on elmostashar.web.app the app owns the root index.html, and
+      # a Firebase Hosting deploy is a whole-site release, so deploying the marketing
+      # site here deletes the app's root file. Do not re-enable until the two are
+      # published as one release or this step is dropped for good.
+      # - name: Firebase
+      #   if: env.FIREBASE_TOKEN != '' && (steps.changed.outputs.new == 'true' || github.event_name == 'workflow_dispatch')
+      #   continue-on-error: true
+      #   run: npx --yes firebase-tools@13 deploy --only hosting --project elmostashar --non-interactive
 
       - name: Netlify
         if: env.NETLIFY_TOKEN != '' && (steps.changed.outputs.new == 'true' || github.event_name == 'workflow_dispatch')
