@@ -104,7 +104,7 @@ for _f in __import__('glob').glob('src/downloads/*.pdf'):
 _os.makedirs(OUT+'/covers',exist_ok=True)
 for _f in __import__('glob').glob('src/covers/*.jpg'):
     shutil.copy(_f,OUT+'/covers')
-for _f in ('detail.js','search.js','atharha-admin.js','atharha-public.js'):
+for _f in ('detail.js','search.js','atharha-admin.js','atharha-public.js','boot.js','consent.js','consent.css','_headers'):
     shutil.copy('src/static/'+_f,OUT)
 for _L in LANGS:
     try: _os.remove(OUT+f'/{_L}/store/books.html')
@@ -168,12 +168,12 @@ def page_html(L,name,title,body,desc=None,kind='website',ld=None,canon=None,alt_
 <title>{E(title)} | {t['name']}</title><meta name="description" content="{E(d)}">
 <meta property="og:title" content="{E(title)} | {t['name']}"><meta property="og:description" content="{E(d)}"><meta property="og:locale" content="{LANGS[L][2]}"><meta property="og:type" content="{kind}"><meta property="og:url" content="{BASE}{url_of(name,L)}"><meta property="og:site_name" content="{t['name']}"><meta property="og:image" content="{BASE}/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{E(title)} | {t['name']}"><meta name="twitter:description" content="{E(d)}"><meta name="twitter:image" content="{BASE}/og.png"><link rel="canonical" href="{BASE}{canon or url_of(name,L)}"><link rel="alternate" hreflang="x-default" href="{BASE}{url_of(name,'ar')}"><meta name="theme-color" content="#0f3d3e"><script type="application/ld+json">{json.dumps(ld or {"@context":"https://schema.org","@type":"WebSite","name":t['name'],"url":BASE+"/ar/","inLanguage":L},ensure_ascii=False)}</script>
 {alts}
-<script>try{{var th=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=th;document.cookie='ms_theme='+th+';path=/;max-age=31536000;SameSite=Lax';document.cookie='ms_lang={L};path=/;max-age=31536000;SameSite=Lax'}}catch(e){{}}</script><link rel="icon" href="{PREFIX}/icon.svg"><link rel="stylesheet" href="{PREFIX}/style.css?v={VER}"><link rel="stylesheet" href="{PREFIX}/consent.css?v={VER}"></head><body>
+<script src="{PREFIX}/boot.js?v={VER}"></script><link rel="icon" href="{PREFIX}/icon.svg"><link rel="stylesheet" href="{PREFIX}/style.css?v={VER}"><link rel="stylesheet" href="{PREFIX}/consent.css?v={VER}"></head><body data-copied="{E(t['copied'])}" data-lang="{L}">
 <header class="top"><div class="bar"><a class="logo" href="{fn('index.html',L)}"><span class="mark">{'م' if L in ('ar','fa') else 'M'}</span><span>{t['name']}</span></a>
 <form class="sbox" action="{fn('search.html',L)}" method="get"><input type="search" name="q" placeholder="{t['ph']}" aria-label="{t['search']}"><button>{t['search']}</button></form><div class="ctrl">{sw}</div></div><nav class="main">{nav}</nav></header>
 <main>{('<div class="sboxwrap" id="store-search"><input type="search" placeholder="ابحث في المتجر" aria-label="بحث في المتجر" autocomplete="off"><div class="sresults" role="listbox" hidden></div></div>' if name.startswith(('storepage','books','apps','extensions','seller-')) else '')}{body}</main>
 <footer><div class="soc">{soc}</div><p class="rights">{t['rights']}</p><p class="updated">{E(UPD_LBL.get(L,'Last updated'))}: <time datetime="{UPD}">{UPD}</time></p><p>{E(BRAND[L])}</p><p class="flinks"><a href="{fn('terms.html',L)}">{LEGAL[L][0]}</a> · <a href="{fn('privacy.html',L)}">{LEGAL[L][1]}</a> · <a href="{ck}">{cklbl}</a> · <a href="{fn('legal.html',L)}">{LR.IDX['ar'][0] if L=='ar' else LR.IDX['en'][0]}</a> · <a href="/ar/terms-privacy/">الشروط وسياسة الخصوصية (استخدام المحتوى)</a> · <a href="https://mostashar-bots.elmostashar-official.workers.dev/credits" rel="noopener">المصادر والشكر</a></p><p class="credit">{E(CREDIT.get(L,CREDIT["en"]))}</p></footer>
-<script>window.MS={{copied:"{t['copied']}",lang:"{L}"}}</script><script src="{PREFIX}/app.js?v={VER}"></script><script src="{PREFIX}/listen.js?v={VER}"></script><script src="{PREFIX}/laws.js?v={VER}"></script><script src="{PREFIX}/store.js?v={VER}"></script><script src="{PREFIX}/ads.js?v={VER}" defer></script><script src="{PREFIX}/detail.js?v={VER}" defer></script><script src="{PREFIX}/search.js?v={VER}" defer></script><script src="{PREFIX}/consent.js?v={VER}"></script></body></html>'''
+<script src="{PREFIX}/app.js?v={VER}"></script><script src="{PREFIX}/listen.js?v={VER}"></script><script src="{PREFIX}/laws.js?v={VER}"></script><script src="{PREFIX}/store.js?v={VER}"></script><script src="{PREFIX}/ads.js?v={VER}" defer></script><script src="{PREFIX}/detail.js?v={VER}" defer></script><script src="{PREFIX}/search.js?v={VER}" defer></script><script src="{PREFIX}/consent.js?v={VER}"></script></body></html>'''
     return h
 
 
@@ -336,8 +336,8 @@ for L in LANGS:
             href_of=lambda y: f'{PREFIX}/{L}/store/apps/details?id={y["id"]}',
             dev_href=f'{PREFIX}/{L}/store/apps/dev?id={x.get("seller") or "mostashar"}') for x in _apps}
     page_at(L,'/store/apps/details/',ST.t(L,'apps'),
-            '<div id="detail-host"></div><script>window.MS_DETAILS='+json.dumps(_amap,ensure_ascii=False)+
-            ';window.MS_LISTTITLE='+json.dumps(ST.t(L,'apps'),ensure_ascii=False)+'</script>',
+            '<div id="detail-host"></div><script type="application/json" id="ms-details">'+json.dumps(_amap,ensure_ascii=False)+
+            '</script><script type="application/json" id="ms-listtitle">'+json.dumps(ST.t(L,'apps'),ensure_ascii=False)+'</script>',
             canon=f'{PREFIX}/{L}/store/apps/details')
     _dmap={}
     _pmap={}
@@ -353,10 +353,10 @@ for L in LANGS:
             _pmap[_sel['id']]=(f'<h1>{E(_nm)}</h1><p class="meta"><span class="tag">{E(SL.ROLE["publisher"]["ar"] if L=="ar" else SL.ROLE["publisher"]["en"])}</span></p>'
                                f'<p>{E(_bio)}</p>'+(ST.store_index_body(L,fn,_mine_books) if _mine_books else f'<p class="note">{SL.tx(L,"none")}</p>'))
     page_at(L,'/store/apps/dev/',ST.t(L,'apps'),
-            '<div id="detail-host"></div><script>window.MS_DETAILS='+json.dumps(_dmap,ensure_ascii=False)+'</script>',
+            '<div id="detail-host"></div><script type="application/json" id="ms-details">'+json.dumps(_dmap,ensure_ascii=False)+'</script>',
             canon=f'{PREFIX}/{L}/store/apps/dev')
     page_at(L,'/store/books/publisher/',ST.t(L,'books'),
-            '<div id="detail-host"></div><script>window.MS_DETAILS='+json.dumps(_pmap,ensure_ascii=False)+'</script>',
+            '<div id="detail-host"></div><script type="application/json" id="ms-details">'+json.dumps(_pmap,ensure_ascii=False)+'</script>',
             canon=f'{PREFIX}/{L}/store/books/publisher')
     # store search index (one file, all three stores + seller pages)
     _si=[]

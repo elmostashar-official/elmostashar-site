@@ -1,5 +1,5 @@
 
-document.addEventListener("click",function(e){var b=e.target.closest("[data-copy]");if(b){navigator.clipboard.writeText(b.dataset.copy).then(function(){b.textContent=(window.MS&&MS.copied)||"OK"});}
+document.addEventListener("click",function(e){var b=e.target.closest("[data-copy]");if(b){navigator.clipboard.writeText(b.dataset.copy).then(function(){b.textContent=(document.body.dataset.copied)||"OK"});}
 var l=e.target.closest("[data-like]");if(l){var k="like:"+l.dataset.like,on=localStorage.getItem(k)==="1";localStorage.setItem(k,on?"0":"1");paint(l);}});
 function paint(l){var on=localStorage.getItem("like:"+l.dataset.like)==="1";l.classList.toggle("on",on);l.innerHTML=(on?"♥ ":"♡ ")+"<b>"+l.dataset.liketxt+"</b>";}
 document.querySelectorAll("[data-like]").forEach(paint);

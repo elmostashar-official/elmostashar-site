@@ -21,7 +21,7 @@
     } catch (e) { return null; }
   }
   function write(v) {
-    try { document.cookie = 'ms_consent=' + encodeURIComponent(v) + ';path=/;max-age=' + MAXAGE + ';SameSite=Lax'; } catch (e) {}
+    try { document.cookie = 'ms_consent=' + encodeURIComponent(v) + ';path=/;max-age=' + MAXAGE + ';SameSite=Lax;Secure'; } catch (e) {}
     try { localStorage.setItem(KEY, v); } catch (e) {}
   }
 
@@ -96,7 +96,7 @@
 
   var reset = document.getElementById('ms-consent-reset');
   if (reset) reset.addEventListener('click', function () {
-    try { document.cookie = 'ms_consent=;path=/;max-age=0;SameSite=Lax'; } catch (e) {}
+    try { document.cookie = 'ms_consent=;path=/;max-age=0;SameSite=Lax;Secure'; } catch (e) {}
     try { localStorage.removeItem(KEY); } catch (e) {}
     location.reload();
   });
