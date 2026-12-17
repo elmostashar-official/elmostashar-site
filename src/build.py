@@ -164,7 +164,7 @@ def page_html(L,name,title,body,desc=None,kind='website',ld=None,canon=None,alt_
     dr=LANGS[L][1]
     alts=''.join(f'<link rel="alternate" hreflang="{c}" href="{BASE}{url_of(name,c)}">' for c in (alt_langs or LANGS))
     h=f'''<!doctype html>
-<html lang="{L}" dir="{dr}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="{L}" dir="{dr}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{E(title)} | {t['name']}</title><meta name="description" content="{E(d)}">
 <meta property="og:title" content="{E(title)} | {t['name']}"><meta property="og:description" content="{E(d)}"><meta property="og:locale" content="{LANGS[L][2]}"><meta property="og:type" content="{kind}"><meta property="og:url" content="{BASE}{url_of(name,L)}"><meta property="og:site_name" content="{t['name']}"><meta property="og:image" content="{BASE}/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{E(title)} | {t['name']}"><meta name="twitter:description" content="{E(d)}"><meta name="twitter:image" content="{BASE}/og.png"><link rel="canonical" href="{BASE}{canon or url_of(name,L)}"><link rel="alternate" hreflang="x-default" href="{BASE}{url_of(name,'ar')}"><meta name="theme-color" content="#0f3d3e"><script type="application/ld+json">{json.dumps(ld or {"@context":"https://schema.org","@type":"WebSite","name":t['name'],"url":BASE+"/ar/","inLanguage":L},ensure_ascii=False)}</script>
 {alts}
