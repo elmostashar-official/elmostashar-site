@@ -159,3 +159,52 @@ LEGAL={
 ('ソーシャルリンク','ソーシャルのアイコンは、それぞれ独自のポリシーを持つ他のサイトを開きます。'),
 ('お問い合わせ','連絡ページのアカウントからご連絡ください。')]),
 }
+
+# Cookie policy: Arabic and English. First-party cookies only, and nothing from another
+# domain loads before the visitor accepts (src/static/consent.js is the gate).
+COOKIES={
+'ar':{
+ 'title':'ملفات تعريف الارتباط',
+ 'updated':'آخر تحديث: 17 ديسمبر 2026',
+ 'desc':'ملفات تعريف الارتباط اللي الموقع بيحطها، وظيفة كل واحدة، ومدة حفظها، وإزاي تسحب موافقتك.',
+ 'rows':[
+  ('الفكرة باختصار','<p>الموقع بيحط كوكيز خاصة بيه بس: حفظ اللغة والوضع، واختيارك في الكوكيز لو انت في منطقة القانون بيطلب فيها موافقة. برة المنطقة دي مفيش رسالة موافقة ومفيش كوكيز من شركة تانية غير كوكيز إعلانات جوجل لما الإعلانات تتشغّل. جوه المنطقة دي مفيش أي حاجة من شركة تانية بتتحمّل قبل ما توافق.</p>'),
+  ('الكوكيز اللي بنحطها','<ul>'
+   '<li><b>ms_consent</b> — اختيارك في رسالة الموافقة اللي بتظهر في أوروبا وبريطانيا وسويسرا (موافقة أو رفض). مدتها 12 شهر.</li>'
+   '<li><b>ms_theme</b> — اختيارك الوضع الفاتح أو الغامق. مدتها 12 شهر.</li>'
+   '<li><b>ms_lang</b> — اللغة اللي بتقرا بيها. مدتها 12 شهر.</li>'
+   '</ul><p>كلها من نفس الموقع (first-party)، وكلها على المسار /، ومش بتتبعت لأي حد تاني. كوكي <b>ms_consent</b> بيتحط بس لو ظهرلك شريط الموافقة (يعني لو انت في أوروبا أو بريطانيا أو سويسرا).</p>'),
+  ('جلسة الدخول','<p>لو عملت حساب ودخلت، جلسة الدخول بتتخزن في مساحة التخزين الخاصة بالمتصفح على جهازك عن طريق مزود الحسابات (سوبابيز)، وبتنتهي لما تسجل خروج أو لما تنتهي صلاحيتها. مش بنحط كوكيز إعلانات ولا تتبّع من عندنا.</p>'),
+  ('القياس','<p>أدوات القياس اللي بنستخدمها: جوجل أناليتكس (كوكيز <b>_ga</b> و <b>_ga_G-9N5TE0K51C</b>، مدة تصل إلى سنتين)، وكلاودفلير للتحليلات، وجوت كاونتر، وعدّاد إحصائيات خاص بينا. أدوات كلاودفلير وجوت كاونتر والعدّاد الخاص بينا مش بتحط كوكيز.</p><p>في مصر وباقي الدول اللي مش بتطلب موافقة، الأدوات دي بتشتغل من غير رسالة. في أوروبا وبريطانيا وسويسرا مفيش أي أداة قياس بتتحمّل قبل ما توافق، ولو رفضت الموقع شغال بالكامل.</p>'),
+  ('الإعلانات','<p>مفيش إعلانات على الموقع دلوقتي. لو اتشغلت إعلانات جوجل (أدسنس) بعدين: في أوروبا وبريطانيا وسويسرا رسالة الموافقة بتاعة جوجل هتظهر الأول، ومش هيتحمّل أي حاجة من جوجل قبل ما توافق. في مصر وباقي الدول مش مطلوب شرعًا سؤال، فكوكيز إعلانات جوجل ممكن تتحط من غير رسالة. ساعتها هيتحدّث الجدول اللي فوق ويظهر فيه كوكيز الإعلانات بأسمائها ومدتها.</p>'),
+  ('فيديوهات يوتيوب','<p>الفيديوهات بتتحمّل من نطاق youtube-nocookie على الصفحات اللي فيها فيديو بس، ومش بتشغّل أي كوكيز من جوجل قبل ما تشغّل الفيديو بنفسك.</p>'),
+  ('إيه اللي مش بنعمله','<p>مبنبيعش بياناتك ومبنشاركش الكوكيز مع جهات تسويق، ومفيش كوكيز لتتبّعك في مواقع تانية.</p>'),
+ ],
+ 'withdraw_h':'إزاي تسحب موافقتك',
+ 'withdraw_p':'دوس الزرار ده وهيرجعك لاختيار من الأول، والشريط هيظهر تاني:',
+ 'withdraw_btn':'تغيير اختياري في الكوكيز',
+ 'contact':'كمان تقدر تمسح الكوكيز من إعدادات المتصفح في أي وقت، والموقع هيفضل شغال. لأي سؤال: elmostashar.official@proton.me أو صفحة التواصل.',
+},
+'en':{
+ 'title':'Cookie Policy',
+ 'updated':'Last updated: 17 December 2026',
+ 'desc':'The cookies this site sets, what each one is for, how long it lasts, and how to withdraw your consent.',
+ 'rows':[
+  ('In short','<p>The site sets its own cookies only: your language and theme, plus your consent choice where the law requires one. Outside those regions there is no consent prompt and no third-party cookie except Google ad cookies once ads are live. Inside them, nothing from another company loads until you agree.</p>'),
+  ('The cookies we set','<ul>'
+   '<li><b>ms_consent</b> - your choice in the consent prompt, shown in the EEA, the UK and Switzerland (accept or reject). Lasts 12 months.</li>'
+   '<li><b>ms_theme</b> - your light or dark choice. Lasts 12 months.</li>'
+   '<li><b>ms_lang</b> - the language you are reading in. Lasts 12 months.</li>'
+   '</ul><p>All of them are first-party, set on the / path, and never sent anywhere else. <b>ms_consent</b> is set only when the consent prompt is shown to you, which happens in the EEA, the UK and Switzerland.</p>'),
+  ('Your sign-in session','<p>If you create an account and sign in, the session is kept in your browser storage on your device by our account provider (Supabase), and it ends when you sign out or when it expires. We set no advertising or tracking cookies of our own.</p>'),
+  ('Measurement','<p>The measurement we use: Google Analytics (cookies <b>_ga</b> and <b>_ga_G-9N5TE0K51C</b>, up to two years), Cloudflare analytics, GoatCounter and our own page counter. Cloudflare, GoatCounter and our own counter set no cookies.</p><p>In Egypt and other countries that do not require consent, these run without any prompt. In the EEA, the UK and Switzerland no measurement script loads before you agree, and if you reject the whole site still works.</p>'),
+  ('Advertising','<p>There are no ads on the site today. If Google ads (AdSense) are switched on later: in the EEA, the UK and Switzerland Google\'s consent message appears first and nothing from Google loads until you agree to it. In Egypt and other countries no prompt is required, so Google\'s advertising cookies may be set without one. The table above will then list the advertising cookies by name and duration.</p>'),
+  ('YouTube videos','<p>Videos load from the youtube-nocookie domain, only on pages that contain one, and they set no Google cookies until you start a video yourself.</p>'),
+  ('What we do not do','<p>We do not sell your data, we do not share these cookies with marketers, and we set no cookies that track you across other sites.</p>'),
+ ],
+ 'withdraw_h':'How to withdraw your consent',
+ 'withdraw_p':'Press this button and you will be asked again from the start; the banner comes back:',
+ 'withdraw_btn':'Change my cookie choice',
+ 'contact':'You can also clear cookies in your browser settings at any time, and the site keeps working. Questions: elmostashar.official@proton.me or the contact page.',
+},
+}

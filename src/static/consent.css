@@ -1,0 +1,11 @@
+/* Cookie notice: bottom bar, two equal choices, no pre-selected option. */
+.ms-cookie-bar{position:fixed;inset-inline:0;bottom:0;z-index:9999;display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center;justify-content:space-between;
+ padding:.7rem clamp(.8rem,3vw,1.6rem);background:var(--card,#fff);color:var(--fg,#111);border-top:1px solid var(--line,#d8d8d8);
+ box-shadow:0 -2px 10px rgba(0,0,0,.08);font-size:.9rem;line-height:1.5}
+.ms-cookie-bar .ms-ck-text{margin:0;flex:1 1 18rem}
+.ms-cookie-bar .ms-ck-text a{color:inherit;text-decoration:underline}
+.ms-cookie-bar .ms-ck-actions{display:flex;gap:.5rem;flex:0 0 auto}
+.ms-cookie-bar button{font:inherit;cursor:pointer;padding:.45rem 1.1rem;border-radius:.5rem;min-width:6.5rem}
+.ms-cookie-bar .ms-ck-yes{background:var(--accent,#0f3d3e);color:#fff;border:1px solid var(--accent,#0f3d3e)}
+.ms-cookie-bar .ms-ck-no{background:transparent;color:inherit;border:1px solid currentColor}
+@media (max-width:30rem){.ms-cookie-bar .ms-ck-actions{width:100%}.ms-cookie-bar button{flex:1 1 0}}

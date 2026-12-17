@@ -13,7 +13,7 @@ var esc=function(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")};
 r.innerHTML=(q?"<p>"+r.dataset.res+" «"+esc(q)+"»: "+res.length+"</p>":"<p>"+r.dataset.empty+"</p>")+"<div class=grid>"+res.map(function(i){return "<a class=card href=\""+i.u+"\"><h3>"+esc(i.t)+"</h3><p>"+esc(i.k)+(i.y?" · "+esc(i.y):"")+"</p></a>"}).join("")+"</div>";});}
 
 var tb=document.getElementById("theme");
-if(tb){tb.addEventListener("click",function(){var n=document.documentElement.dataset.theme==="dark"?"light":"dark";document.documentElement.dataset.theme=n;try{localStorage.setItem("theme",n)}catch(e){}});}
+if(tb){tb.addEventListener("click",function(){var n=document.documentElement.dataset.theme==="dark"?"light":"dark";document.documentElement.dataset.theme=n;try{localStorage.setItem("theme",n)}catch(e){}try{document.cookie="ms_theme="+n+";path=/;max-age=31536000;SameSite=Lax"}catch(e){}});}
 document.addEventListener("click",function(e){var d=document.querySelector("details.langs");if(d&&d.open&&!d.contains(e.target))d.open=false;});
 
 /* videos page: click a poster to play the video in place */

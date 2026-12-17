@@ -1,4 +1,5 @@
-ANALYTICS_HTML = '<script async src="https://www.googletagmanager.com/gtag/js?id=G-9N5TE0K51C"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-9N5TE0K51C");</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;: &quot;b2244738f22a4df6837c7266316d4ee6&quot;}"></script>'
+# Analytics is not in the page head any more: src/static/consent.js loads it only after the visitor accepts.
+ANALYTICS_HTML = ''
 import re
 """Builds the static site into public/. Run: python3 src/build.py"""
 import json,os,html,shutil,urllib.parse as up
@@ -16,7 +17,8 @@ import chat as CH
 import account as AC
 import ai as AI
 from lang import LANGS
-from legal import LEGAL
+from legal import LEGAL, COOKIES
+COOKIE_LBL={'ar':'ملفات تعريف الارتباط','en':'Cookies'}
 from articles1 import A1
 from articles2 import A2
 from articles3 import A3
@@ -152,29 +154,31 @@ def write_at(L, path, content):
 def write(L,name,content):
     p=OUT+f'/{L}'+(route(name) or '/index')+'.html'
     os.makedirs(os.path.dirname(p),exist_ok=True); open(p,'w',encoding='utf-8').write(content)
-def page_html(L,name,title,body,desc=None,kind='website',ld=None,canon=None):
+def page_html(L,name,title,body,desc=None,kind='website',ld=None,canon=None,alt_langs=None):
     t=T[L]; d=desc or BRAND[L]
+    ck=fn('cookies.html',L) if L in ('ar','en') else '/en/cookies/'
+    cklbl=COOKIE_LBL.get(L,'Cookies')
     nav=''.join(f'<a href="{fn(h,L)}">{x}</a>' for h,x in [('index.html',t['home']),('blog.html',t['blog']),('about.html',t['about']),('contact.html',t['contact']),('year-3.html',t['years']),('sections.html',t['sectionslabel']),('apps.html',t['apps']),('extensions.html',t['ext']),('books.html',ST.t(L,'books')),('library.html',t['lib']),('videos.html',t['videos']),('laws.html','القوانين' if L=='ar' else 'Laws'),('ai.html','AI')])+('<a href="/seats/">أرقام الجلوس</a>' if L=='ar' else '')
     sw='<details class="langs"><summary aria-label="Language">🌐 '+LANGS[L][0]+'</summary><div>'+''.join(f'<a href="{fn(name,c)}" hreflang="{c}" lang="{c}">{v[0]}</a>' for c,v in LANGS.items())+'</div></details><button type="button" class="theme" id="theme" aria-label="Light / Dark">◐</button>'
     soc=''.join(f'<a href="{u}" rel="noopener" target="_blank" aria-label="{n[L]}" title="{n[L]}">{svg(k)}</a>' for k,n,u in SOC)
     dr=LANGS[L][1]
-    alts=''.join(f'<link rel="alternate" hreflang="{c}" href="{BASE}{url_of(name,c)}">' for c in LANGS)
+    alts=''.join(f'<link rel="alternate" hreflang="{c}" href="{BASE}{url_of(name,c)}">' for c in (alt_langs or LANGS))
     h=f'''<!doctype html>
 <html lang="{L}" dir="{dr}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{E(title)} | {t['name']}</title><meta name="description" content="{E(d)}">
 <meta property="og:title" content="{E(title)} | {t['name']}"><meta property="og:description" content="{E(d)}"><meta property="og:locale" content="{LANGS[L][2]}"><meta property="og:type" content="{kind}"><meta property="og:url" content="{BASE}{url_of(name,L)}"><meta property="og:site_name" content="{t['name']}"><meta property="og:image" content="{BASE}/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{E(title)} | {t['name']}"><meta name="twitter:description" content="{E(d)}"><meta name="twitter:image" content="{BASE}/og.png"><link rel="canonical" href="{BASE}{canon or url_of(name,L)}"><link rel="alternate" hreflang="x-default" href="{BASE}{url_of(name,'ar')}"><meta name="theme-color" content="#0f3d3e"><script type="application/ld+json">{json.dumps(ld or {"@context":"https://schema.org","@type":"WebSite","name":t['name'],"url":BASE+"/ar/","inLanguage":L},ensure_ascii=False)}</script>
 {alts}
-<script>try{{var th=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=th}}catch(e){{}}</script><link rel="icon" href="{PREFIX}/icon.svg"><link rel="stylesheet" href="{PREFIX}/style.css?v={VER}"></head><body>
+<script>try{{var th=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=th;document.cookie='ms_theme='+th+';path=/;max-age=31536000;SameSite=Lax';document.cookie='ms_lang={L};path=/;max-age=31536000;SameSite=Lax'}}catch(e){{}}</script><link rel="icon" href="{PREFIX}/icon.svg"><link rel="stylesheet" href="{PREFIX}/style.css?v={VER}"><link rel="stylesheet" href="{PREFIX}/consent.css?v={VER}"></head><body>
 <header class="top"><div class="bar"><a class="logo" href="{fn('index.html',L)}"><span class="mark">{'م' if L in ('ar','fa') else 'M'}</span><span>{t['name']}</span></a>
 <form class="sbox" action="{fn('search.html',L)}" method="get"><input type="search" name="q" placeholder="{t['ph']}" aria-label="{t['search']}"><button>{t['search']}</button></form><div class="ctrl">{sw}</div></div><nav class="main">{nav}</nav></header>
 <main>{('<div class="sboxwrap" id="store-search"><input type="search" placeholder="ابحث في المتجر" aria-label="بحث في المتجر" autocomplete="off"><div class="sresults" role="listbox" hidden></div></div>' if name.startswith(('storepage','books','apps','extensions','seller-')) else '')}{body}</main>
-<footer><div class="soc">{soc}</div><p class="rights">{t['rights']}</p><p class="updated">{E(UPD_LBL.get(L,'Last updated'))}: <time datetime="{UPD}">{UPD}</time></p><p>{E(BRAND[L])}</p><p class="flinks"><a href="{fn('terms.html',L)}">{LEGAL[L][0]}</a> · <a href="{fn('privacy.html',L)}">{LEGAL[L][1]}</a> · <a href="{fn('legal.html',L)}">{LR.IDX['ar'][0] if L=='ar' else LR.IDX['en'][0]}</a> · <a href="/ar/terms-privacy/">الشروط وسياسة الخصوصية (استخدام المحتوى)</a> · <a href="https://mostashar-bots.elmostashar-official.workers.dev/credits" rel="noopener">المصادر والشكر</a></p><p class="credit">{E(CREDIT.get(L,CREDIT["en"]))}</p></footer>
-<script>window.MS={{copied:"{t['copied']}",lang:"{L}"}}</script><script src="{PREFIX}/app.js?v={VER}"></script><script src="{PREFIX}/listen.js?v={VER}"></script><script src="{PREFIX}/laws.js?v={VER}"></script><script src="{PREFIX}/store.js?v={VER}"></script><script src="{PREFIX}/ads.js?v={VER}" defer></script><script src="{PREFIX}/detail.js?v={VER}" defer></script><script src="{PREFIX}/search.js?v={VER}" defer></script><script>window.goatcounter={{path:function(p){{return location.hostname+p}}}}</script><script data-goatcounter="https://elmostashar.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script><script defer src="https://elmostashar-stats.pages.dev/b.js"></script></body></html>'''
-    return h.replace("</head>", ANALYTICS_HTML + "</head>")
+<footer><div class="soc">{soc}</div><p class="rights">{t['rights']}</p><p class="updated">{E(UPD_LBL.get(L,'Last updated'))}: <time datetime="{UPD}">{UPD}</time></p><p>{E(BRAND[L])}</p><p class="flinks"><a href="{fn('terms.html',L)}">{LEGAL[L][0]}</a> · <a href="{fn('privacy.html',L)}">{LEGAL[L][1]}</a> · <a href="{ck}">{cklbl}</a> · <a href="{fn('legal.html',L)}">{LR.IDX['ar'][0] if L=='ar' else LR.IDX['en'][0]}</a> · <a href="/ar/terms-privacy/">الشروط وسياسة الخصوصية (استخدام المحتوى)</a> · <a href="https://mostashar-bots.elmostashar-official.workers.dev/credits" rel="noopener">المصادر والشكر</a></p><p class="credit">{E(CREDIT.get(L,CREDIT["en"]))}</p></footer>
+<script>window.MS={{copied:"{t['copied']}",lang:"{L}"}}</script><script src="{PREFIX}/app.js?v={VER}"></script><script src="{PREFIX}/listen.js?v={VER}"></script><script src="{PREFIX}/laws.js?v={VER}"></script><script src="{PREFIX}/store.js?v={VER}"></script><script src="{PREFIX}/ads.js?v={VER}" defer></script><script src="{PREFIX}/detail.js?v={VER}" defer></script><script src="{PREFIX}/search.js?v={VER}" defer></script><script src="{PREFIX}/consent.js?v={VER}"></script></body></html>'''
+    return h
 
 
-def page(L,name,title,body,desc=None,kind='website',ld=None,canon=None):
-    write(L,name,page_html(L,name,title,body,desc,kind,ld,canon))
+def page(L,name,title,body,desc=None,kind='website',ld=None,canon=None,alt_langs=None):
+    write(L,name,page_html(L,name,title,body,desc,kind,ld,canon,alt_langs))
 
 
 def page_at(L,path,title,body,desc=None,kind='website',ld=None,canon=None):
@@ -512,6 +516,16 @@ for L in LANGS:
             _rows=_rows+(NOTICE_TERMS_AR if L=='ar' else NOTICE_TERMS_EN)
         items=''.join(f'<h2>{E(h)}</h2><p>{E(p)}</p>' for h,p in _rows)
         page(L,key+'.html',ti,f'<article class="art"><h1>{E(ti)}</h1><p class="meta">{E(LEGAL[L][2])}</p>{items}</article>',_rows[0][1]); S[L].append(dict(t=ti,u=fn(key+'.html',L),k=t['section'],y=''))
+    # cookie policy: Arabic and English only, linked from every footer
+    if L in COOKIES:
+        _ck = COOKIES[L]
+        _items=''.join(f'<h2>{E(h)}</h2>{p}' for h,p in _ck['rows'])
+        _body=(f'<article class="art"><h1>{E(_ck["title"])}</h1><p class="meta">{E(_ck["updated"])}</p>{_items}'
+               f'<h2>{E(_ck["withdraw_h"])}</h2><p>{E(_ck["withdraw_p"])}</p>'
+               f'<p><button type="button" class="btn" id="ms-consent-reset">{E(_ck["withdraw_btn"])}</button></p>'
+               f'<p class="note">{E(_ck["contact"])}</p></article>')
+        page(L,'cookies.html',_ck['title'],_body,_ck['desc'],alt_langs=('ar','en'))
+        S[L].append(dict(t=_ck['title'],u=fn('cookies.html',L),k=t['section'],y=''))
     # about
     ab=FB({'ar':['المستشار منصة معرفة عامة ومبسطة: كل ما يتعلق بالمعرفة هتلاقيه هنا. بنشرح المواد باب بباب بلغة سهلة، ومعاها ملازم وكورسات وكتب صوتية.','نبدأ بمواد كلية الحقوق كأول محتوى، وأول مادة هي القضاء الإداري للفرقة التالتة بالفيديو والبودكاست. وبعدها مجالات تانية.','الهدف إن المذاكرة تبقى أبسط وأوضح، وإن كل حاجة تلاقيها في مكان واحد ومجانًا.','إعداد: أحمد سامي.'],
         'en':['Al-Mostashar is a general, simple knowledge platform: everything about knowledge is here. We explain subjects chapter by chapter in plain language, with study notes, courses and audiobooks.','We start with Faculty of Law subjects as the first content. The first subject is Administrative Judiciary for the third year, as video and podcast. More fields follow.','The goal is to make studying simpler and clearer, with everything in one place and free.','By Ahmed Sami.']})[L]
@@ -714,7 +728,7 @@ print('path: /seats built')
 # Root-level policy URLs (/privacy, /privacy.html, /terms, /terms.html).
 # Google's OAuth branding page and the app store listings ask for stable root URLs,
 # so the Arabic policy is also served from the root; the per-language pages stay put.
-for _stem in ('privacy','terms'):
+for _stem in ('privacy','terms','cookies'):
     _src = OUT + f'/ar/{_stem}.html'
     if os.path.exists(_src):
         _html = open(_src, encoding='utf-8').read()
