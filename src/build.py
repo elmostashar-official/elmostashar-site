@@ -158,7 +158,7 @@ def page_html(L,name,title,body,desc=None,kind='website',ld=None,canon=None,alt_
     t=T[L]; d=desc or BRAND[L]
     ck=fn('cookies.html',L) if L in ('ar','en') else '/en/cookies/'
     cklbl=COOKIE_LBL.get(L,'Cookies')
-    nav=''.join(f'<a href="{fn(h,L)}">{x}</a>' for h,x in [('index.html',t['home']),('blog.html',t['blog']),('about.html',t['about']),('contact.html',t['contact']),('year-3.html',t['years']),('sections.html',t['sectionslabel']),('apps.html',t['apps']),('extensions.html',t['ext']),('books.html',ST.t(L,'books')),('library.html',t['lib']),('videos.html',t['videos']),('laws.html','القوانين' if L=='ar' else 'Laws'),('ai.html','AI')])+('<a href="/seats/">أرقام الجلوس</a>' if L=='ar' else '')
+    nav=''.join(f'<a href="{fn(h,L)}">{x}</a>' for h,x in [('index.html',t['home']),('blog.html',t['blog']),('about.html',t['about']),('contact.html',t['contact']),('year-3.html',t['years']),('sections.html',t['sectionslabel']),('apps.html',t['apps']),('extensions.html',t['ext']),('books.html',ST.t(L,'books')),('library.html',t['lib']),('videos.html',t['videos']),('laws.html','القوانين' if L=='ar' else 'Laws'),('ai.html','AI')])+('<a href="/quiz/labor-union-law">الاختبارات</a>' if L=='ar' else '')+('<a href="/seats/">أرقام الجلوس</a>' if L=='ar' else '')
     sw='<details class="langs"><summary aria-label="Language">🌐 '+LANGS[L][0]+'</summary><div>'+''.join(f'<a href="{fn(name,c)}" hreflang="{c}" lang="{c}">{v[0]}</a>' for c,v in LANGS.items())+'</div></details><button type="button" class="theme" id="theme" aria-label="Light / Dark">◐</button>'
     soc=''.join(f'<a href="{u}" rel="noopener" target="_blank" aria-label="{n[L]}" title="{n[L]}">{svg(k)}</a>' for k,n,u in SOC)
     dr=LANGS[L][1]
@@ -574,7 +574,7 @@ open(OUT+'/articles.index.json','w',encoding='utf-8').write(_aj)
 open(OUT+'/icon.svg','w').write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0f3d3e"/><text x="32" y="45" font-size="38" text-anchor="middle" fill="#e8c26a" font-family="serif">م</text></svg>')
 open(OUT+'/404.html','w',encoding='utf-8').write('<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><title>الصفحة مش موجودة | Page not found</title><body style="font-family:sans-serif;text-align:center;padding:4rem"><h1>الصفحة مش موجودة</h1><p>Page not found</p><a href="/ar">الرئيسية</a> · <a href="/en">Home</a>')
 open(OUT+'/robots.txt','w').write('User-agent: *\nAllow: /\nSitemap: '+BASE+'/sitemap.xml\n')
-urls=[s['u'] for L in S for s in S[L]]+['/'+c for c in LANGS]
+urls=[s['u'] for L in S for s in S[L]]+['/quiz/labor-union-law']+['/'+c for c in LANGS]
 urls=[(u+'/') if (len(u)==3 and u.startswith('/')) else u for u in urls]
 open(OUT+'/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{BASE}{u}</loc><lastmod>2026-12-03</lastmod></url>' for u in dict.fromkeys(urls))+'</urlset>')
 
@@ -614,6 +614,9 @@ open(OUT + '/manifest.webmanifest', 'w', encoding='utf-8').write(CH.manifest())
 open(OUT + '/sw.js', 'w', encoding='utf-8').write(CH.sw())
 _NV = open('src/notice_version.txt').read().strip()
 open(OUT + '/chat.js', 'w', encoding='utf-8').write(open('src/static/chat.js', encoding='utf-8').read().replace('__NOTICE_VERSION__', _NV))
+os.makedirs(OUT + '/quiz/labor-union-law', exist_ok=True)
+open(OUT + '/quiz/labor-union-law/index.html', 'w', encoding='utf-8').write(open('src/static/quiz.html', encoding='utf-8').read())
+shutil.copy('src/static/quiz.js', OUT + '/quiz.js')
 open(OUT + '/notice-version.json', 'w').write('{"version":"' + _NV + '","url":"/ar/terms-privacy/"}')
 os.makedirs(OUT + '/icons', exist_ok=True)
 for _f in __import__('glob').glob('src/static/icons/*.png'):
