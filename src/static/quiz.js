@@ -169,7 +169,7 @@ const LS_KEY = "mostashar_labor_exam_v1";
 // رابط Worker التصحيح بالـAI. سيبه فاضي وهو بيشتغل بالتصحيح الحتمي.
 // التصحيح بالـAI: بيحاول الأول على نفس الموقع (/api/grade)، ولو مش موجود بيرجع للـendpoint الاحتياطي.
 const AI_ENDPOINT = "";
-const AI_FALLBACK = "https://mostashar-quiz.pages.dev/grade";
+const AI_FALLBACK = "https://mostashar-grader.elmostashar-official.workers.dev/grade";
 const load = ()=>{ if(window.__demoResults) return {results:window.__demoResults}; try{ return JSON.parse(localStorage.getItem(LS_KEY)) || {results:[]}; }catch(e){ return {results:[]}; } };
 const save = d=>{ try{ localStorage.setItem(LS_KEY, JSON.stringify(d)); }catch(e){} };
 
