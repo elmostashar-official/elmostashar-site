@@ -167,7 +167,9 @@ function gradeExam(state){
    ============================================================ */
 const LS_KEY = "mostashar_labor_exam_v1";
 // رابط Worker التصحيح بالـAI. سيبه فاضي وهو بيشتغل بالتصحيح الحتمي.
-const AI_ENDPOINT = "https://mostashar-quiz.pages.dev/grade";
+// التصحيح بالـAI: بيحاول الأول على نفس الموقع (/api/grade)، ولو مش موجود بيرجع للـendpoint الاحتياطي.
+const AI_ENDPOINT = "";
+const AI_FALLBACK = "https://mostashar-quiz.pages.dev/grade";
 const load = ()=>{ if(window.__demoResults) return {results:window.__demoResults}; try{ return JSON.parse(localStorage.getItem(LS_KEY)) || {results:[]}; }catch(e){ return {results:[]}; } };
 const save = d=>{ try{ localStorage.setItem(LS_KEY, JSON.stringify(d)); }catch(e){} };
 
@@ -379,16 +381,20 @@ function qCard(q, label, kind){
 
 /* ---------- طبقة الـAI (اختيارية) ---------- */
 async function aiGrade(q, answer){
-  if(!AI_ENDPOINT || !answer.trim()) return null;
-  try{
-    const r = await fetch(AI_ENDPOINT, {method:"POST", headers:{"content-type":"application/json"},
-      body: JSON.stringify({prompt:q.prompt, elements:q.elements.map(e=>e.t), modelAnswer:q.modelAnswer, answer})});
-    const d = await r.json();
-    if(!d || !d.grade) return null;
-    const g = d.grade;
-    if(typeof g.score === "number" && g.score <= 1) g.score = Math.round(g.score*100);
-    return g;
-  }catch(e){ return null; }
+  if(!answer.trim()) return null;
+  const targets = [location.origin + "/api/grade"]; if(AI_FALLBACK) targets.push(AI_FALLBACK); if(AI_ENDPOINT) targets.unshift(AI_ENDPOINT);
+  for(const url of targets){
+    try{
+      const r = await fetch(url, {method:"POST", headers:{"content-type":"application/json"},
+        body: JSON.stringify({prompt:q.prompt, elements:q.elements.map(e=>e.t), modelAnswer:q.modelAnswer, answer})});
+      const d = await r.json();
+      if(!d || !d.grade) continue;
+      const g = d.grade;
+      if(typeof g.score === "number" && g.score <= 1) g.score = Math.round(g.score*100);
+      return g;
+    }catch(e){ continue; }
+  }
+  return null;
 }
 
 /* ---------- التسليم والتصحيح ---------- */
@@ -401,7 +407,7 @@ async function submitExam(forced){
   stopTimer();
   const res = gradeExam(S);
   const ai = {};
-  if(AI_ENDPOINT){
+  if(AI_ENDPOINT || AI_FALLBACK){
     await Promise.all(res.per.map(async p=>{ ai[p.id] = await aiGrade(p.q, S.answers[p.id]||""); }));
   }
   const record = {
