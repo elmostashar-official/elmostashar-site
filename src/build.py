@@ -114,7 +114,7 @@ import glob as _g, os as _os
 _os.makedirs(OUT+'/laws',exist_ok=True)
 for _f in _g.glob('src/laws/*.pdf'): shutil.copy(_f, OUT+'/laws/'+_os.path.basename(_f))
 import hashlib
-VER=hashlib.md5(b''.join(open('src/static/'+_n,'rb').read() for _n in ('style.css','app.js','consent.css','consent.js','boot.js'))).hexdigest()[:8]
+VER=hashlib.md5(b''.join(open('src/static/'+_n,'rb').read() for _n in ('style.css','app.js','consent.css','consent.js','boot.js','quiz.js'))).hexdigest()[:8]
 PREFIX=os.environ.get('SITE_PREFIX','')
 CREDIT={"ar":"تم التطوير بواسطة المستشار","en":"Developed by El Mostashar","fr":"Développé par El Mostashar","it":"Sviluppato da El Mostashar","de":"Entwickelt von El Mostashar","es":"Desarrollado por El Mostashar","fa":"توسعه‌یافته توسط المستشار","sw":"Imetengenezwa na El Mostashar","hi":"El Mostashar द्वारा विकसित","zh":"由 El Mostashar 开发","ko":"El Mostashar 개발","uk":"Розроблено El Mostashar","ru":"Разработано El Mostashar","ja":"開発:El Mostashar"}
 
