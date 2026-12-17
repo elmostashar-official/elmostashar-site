@@ -5,6 +5,8 @@
    كل سؤال: نص، فكرة، عناصر أساسية (بكلمات مفتاحية للتصحيح)،
    ونموذج الإجابة. العناصر هي أساس الدرجة.
    ============================================================ */
+const EXPECT_PDF = "/dl/exam-expectations-labor-union-law.pdf";
+
 const BANK = {
   meta: {
     title: "قانون العمل والقانون النقابي",
@@ -252,6 +254,7 @@ function renderSetup(){
     <button class="btn primary" id="start">ابدأ الاختبار (${BANK.meta.durationMin} دقيقة)</button>
     <button class="btn ghost" id="go-training">تدريب سريع بتصحيح فوري</button>
     <button class="btn ghost" id="go-archive">سجل نتائجي</button>
+    <a class="btn gold" href="${EXPECT_PDF}" download>حمّل التوقعات (PDF)</a>
   </div>
   <p class="note" style="margin-top:14px">التصحيح بيتم على عناصر الإجابة، مش على طول الكلام. والمؤقت بيتوقف لو قفلت الصفحة وترجع تكمل.</p>
   <div class="footer">إعداد أحمد سامي — المستشار</div>`;
@@ -470,6 +473,7 @@ function renderReview(){
   <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
     <button class="btn primary" id="again">اختبر نفسك تاني</button>
     <button class="btn ghost" id="to-archive">سجل نتائجي</button>
+    <a class="btn gold" href="${EXPECT_PDF}" download>حمّل التوقعات (PDF)</a>
   </div>
   <p class="note" style="margin-top:14px">التصحيح الآلي بيقيس تغطية عناصر الإجابة. لو حسّيت إن عنصر اتظلم، ده بيقولنا نوسّع كلماته المفتاحية.</p>`;
   document.getElementById("again").addEventListener("click", ()=>{ S.view="setup"; render(); });
