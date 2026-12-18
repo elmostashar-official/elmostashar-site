@@ -7,6 +7,24 @@
    ============================================================ */
 const EXPECT_PDF = "/dl/exam-expectations-labor-union-law.pdf";
 
+/* ---------- تحليلات: أحداث الاختبار (بتتبعت بعد موافقة الزائر بس) ---------- */
+const MS_PENDING = [];
+let msFlushTimer = null, msFlushDeadline = 0;
+function msBucket(pct){ return pct < 25 ? "0-25" : pct < 50 ? "25-50" : pct < 75 ? "50-75" : "75-100"; }
+function msFlush(){
+  if(typeof window.gtag !== "function"){
+    if(msFlushTimer && Date.now() > msFlushDeadline){ clearInterval(msFlushTimer); msFlushTimer = null; }
+    return;
+  }
+  while(MS_PENDING.length){ const e = MS_PENDING.shift(); window.gtag("event", e[0], e[1]); }
+  if(msFlushTimer){ clearInterval(msFlushTimer); msFlushTimer = null; }
+}
+function msEvent(name, params){
+  MS_PENDING.push([name, params || {}]);
+  if(typeof window.gtag === "function"){ msFlush(); return; }
+  if(!msFlushTimer){ msFlushDeadline = Date.now() + 120000; msFlushTimer = setInterval(msFlush, 2000); }
+}
+
 const BANK = {
   meta: {
     title: "قانون العمل والقانون النقابي",
@@ -293,6 +311,7 @@ function startExam(){
   const m = BANK.models.find(x=>x.id===S.model);
   S.answers={}; S.picked={labor:m.labor.from[0], union:m.union.from.slice(0,m.union.pick)};
   S.remaining = BANK.meta.durationMin*60; S.running=true; S.view="exam";
+  msEvent("quiz_start", {model: S.model, questions: chosenIds(S).length});
   render(); startTimer();
 }
 
@@ -420,6 +439,12 @@ async function submitExam(forced){
     ai
   };
   const data = load(); data.results.unshift(record); data.results = data.results.slice(0,40); save(data);
+  msEvent("quiz_complete", {
+    model: S.model,
+    questions: res.per.length,
+    answered: res.per.filter(p=>(S.answers[p.id]||"").trim()).length,
+    score_bucket: msBucket(res.pct)
+  });
   S.lastResult = record; S.view="review"; render();
 }
 
