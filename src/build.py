@@ -576,7 +576,15 @@ open(OUT+'/404.html','w',encoding='utf-8').write('<!doctype html><html lang="ar"
 open(OUT+'/robots.txt','w').write('User-agent: *\nAllow: /\nSitemap: '+BASE+'/sitemap.xml\n')
 urls=[s['u'] for L in S for s in S[L]]+['/quiz/labor-union-law']+['/'+c for c in LANGS]
 urls=[(u+'/') if (len(u)==3 and u.startswith('/')) else u for u in urls]
-open(OUT+'/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{BASE}{u}</loc><lastmod>2026-12-03</lastmod></url>' for u in dict.fromkeys(urls))+'</urlset>')
+# sitemap index with child files under 10,000 URLs each: faster and less likely to time out.
+import datetime as _dt
+_uniq=list(dict.fromkeys(urls))
+_CH=10000
+_chunks=[_uniq[i:i+_CH] for i in range(0,len(_uniq),_CH)]
+_today=_dt.date.today().isoformat()
+for _i,_c in enumerate(_chunks,1):
+    open(OUT+f'/sitemap-{_i}.xml','w').write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{BASE}{u}</loc><lastmod>2026-12-03</lastmod></url>' for u in _c)+'</urlset>')
+open(OUT+'/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?><sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<sitemap><loc>{BASE}/sitemap-{_i}.xml</loc><lastmod>{_today}</lastmod></sitemap>' for _i in range(1,len(_chunks)+1))+'</sitemapindex>')
 
 # no root index.html: / is a 301 to /ar/ in _redirects (see above)
 
