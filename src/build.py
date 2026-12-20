@@ -503,6 +503,10 @@ for L in LANGS:
 {vers}{blocks}{offh}{share(L,key+'.html',sec['name'][L])}</article>'''
         page(L,key+'.html',sec['name'][L],body,sec['intro'][L]); S[L].append(dict(t=sec['name'][L],u=fn(key+'.html',L),k=t['tech'],y=''))
     hub=''.join(card(L,k+'.html',v['name'][L],v['intro'][L]) for k,v in SECTIONS.items())
+    if L=='ar':
+        hub+=('<div class="card"><h3>الاختبارات</h3><p>أسئلة اختيار من متعدد بتصحيح فوري وشرح بعد كل سؤال.</p>'
+              '<p><a href="/quiz/labor-union-law">اختبار قانون العمل والقانون النقابي</a><br>'
+              '<a href="/quiz/criminal-law">اختبار القانون الجنائي</a></p></div>')
     page(L,'sections.html',t['sectionslabel'],f'<h1>{t["sectionslabel"]}</h1><div class="grid">{hub}</div>'); S[L].append(dict(t=t['sectionslabel'],u=fn('sections.html',L),k=t['section'],y=''))
     # legal pages
     for key,ti,idx in (('terms',LEGAL[L][0],3),('privacy',LEGAL[L][1],4)):
@@ -574,7 +578,7 @@ open(OUT+'/articles.index.json','w',encoding='utf-8').write(_aj)
 open(OUT+'/icon.svg','w').write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0f3d3e"/><text x="32" y="45" font-size="38" text-anchor="middle" fill="#e8c26a" font-family="serif">م</text></svg>')
 open(OUT+'/404.html','w',encoding='utf-8').write('<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><title>الصفحة مش موجودة | Page not found</title><body style="font-family:sans-serif;text-align:center;padding:4rem"><h1>الصفحة مش موجودة</h1><p>Page not found</p><a href="/ar">الرئيسية</a> · <a href="/en">Home</a>')
 open(OUT+'/robots.txt','w').write('User-agent: *\nAllow: /\nSitemap: '+BASE+'/sitemap.xml\n')
-urls=[s['u'] for L in S for s in S[L]]+['/quiz/labor-union-law']+['/'+c for c in LANGS]
+urls=[s['u'] for L in S for s in S[L]]+['/quiz/labor-union-law','/quiz/criminal-law']+['/'+c for c in LANGS]
 urls=[(u+'/') if (len(u)==3 and u.startswith('/')) else u for u in urls]
 # sitemap index with child files under 10,000 URLs each: faster and less likely to time out.
 import datetime as _dt
@@ -625,6 +629,13 @@ open(OUT + '/chat.js', 'w', encoding='utf-8').write(open('src/static/chat.js', e
 os.makedirs(OUT + '/quiz/labor-union-law', exist_ok=True)
 open(OUT + '/quiz/labor-union-law/index.html', 'w', encoding='utf-8').write(open('src/static/quiz.html', encoding='utf-8').read().replace('/quiz.js', '/quiz.js?v='+VER))
 shutil.copy('src/static/quiz.js', OUT + '/quiz.js')
+# Criminal-law quiz: the page reads its whole bank from one JSON file, so growing the
+# bank means editing src/quiz/criminal-law.json and nothing else.
+os.makedirs(OUT + '/quiz/criminal-law', exist_ok=True)
+_CJ = hashlib.md5(open('src/static/quiz-criminal.js', 'rb').read()).hexdigest()[:8]
+open(OUT + '/quiz/criminal-law/index.html', 'w', encoding='utf-8').write(open('src/static/quiz-criminal.html', encoding='utf-8').read().replace('/quiz-criminal.js', '/quiz-criminal.js?v='+_CJ))
+shutil.copy('src/static/quiz-criminal.js', OUT + '/quiz-criminal.js')
+shutil.copy('src/quiz/criminal-law.json', OUT + '/quiz/criminal-law.json')
 open(OUT + '/notice-version.json', 'w').write('{"version":"' + _NV + '","url":"/ar/terms-privacy/"}')
 os.makedirs(OUT + '/icons', exist_ok=True)
 for _f in __import__('glob').glob('src/static/icons/*.png'):
