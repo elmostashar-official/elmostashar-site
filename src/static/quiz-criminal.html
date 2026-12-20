@@ -122,6 +122,9 @@ button.chip{cursor:pointer;font-family:inherit}
 button.chip[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
 .chip b{color:var(--burgundy)}
 button.chip[aria-pressed="true"] b{color:var(--gold-soft)}
+/* answer options stay readable after they are locked */
+button.pick{color:var(--ink)}
+button.pick:disabled{opacity:1;color:var(--ink)}
 </style>
 </head>
 <body>
