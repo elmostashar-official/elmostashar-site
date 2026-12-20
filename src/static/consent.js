@@ -1,15 +1,13 @@
-/* Consent gate, scoped to the regions that require it (EEA, UK, Switzerland).
-   Outside those regions no banner is shown and measurement loads normally.
-   Inside them, nothing from another domain loads until the visitor chooses.
-   Region comes from Cloudflare's own first-party endpoint /cdn-cgi/trace, so no
-   third-party request is needed to decide. */
+/* Analytics runs on every visit, for every visitor, without waiting for a choice.
+   Google Analytics (G-9N5TE0K51C), Cloudflare's beacon, GoatCounter and our own
+   counter load straight away. The bar below is a notice, not a gate: it says what
+   runs and how to turn it off, and it stays away once it has been seen. */
 (function () {
   var KEY = 'ms_consent', MAXAGE = 31536000;
   var L = (document.documentElement.lang || 'en').slice(0, 2);
-  var CONSENT_REGIONS = ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'];
   var T = {
-    ar: { label: 'الكوكيز', text: 'في بلدك القانون بيطلب موافقة قبل أدوات القياس. بنستخدم كوكيز خاصة بينا بس لحفظ اللغة والوضع، وأدوات القياس مش بتتحمّل غير لما توافق.', yes: 'موافق', no: 'رفض', more: 'التفاصيل' },
-    en: { label: 'Cookies', text: 'The law in your country requires consent before measurement tools. We use our own cookies only, to remember your language and theme; measurement tools load only if you accept.', yes: 'Accept', no: 'Reject', more: 'Details' }
+    ar: { label: 'الكوكيز', text: 'الموقع بيستخدم تحليلات جوجل تلقائيًا في كل زيارة عشان نعرف أنهي صفحات بتنفع. لو مش عايز، امنع الكوكيز من إعدادات المتصفح والموقع هيفضل شغال.', yes: 'تمام', more: 'التفاصيل' },
+    en: { label: 'Cookies', text: 'This site uses Google Analytics on every visit so we can tell which pages help. If you would rather not, block cookies in your browser settings; the site keeps working.', yes: 'Got it', more: 'Details' }
   };
   var t = T[L] || T.en;
 
@@ -59,40 +57,13 @@
     d.setAttribute('role', 'region'); d.setAttribute('aria-label', t.label);
     var href = L === 'ar' ? '/ar/cookies/' : '/en/cookies/';
     d.innerHTML = '<p class="ms-ck-text">' + t.text + ' <a href="' + href + '">' + t.more + '</a></p>' +
-      '<div class="ms-ck-actions"><button type="button" class="ms-ck-yes">' + t.yes + '</button>' +
-      '<button type="button" class="ms-ck-no">' + t.no + '</button></div>';
+      '<div class="ms-ck-actions"><button type="button" class="ms-ck-yes">' + t.yes + '</button></div>';
     document.body.appendChild(d);
-    d.querySelector('.ms-ck-yes').addEventListener('click', function () { write('granted'); load(); hide(); });
-    d.querySelector('.ms-ck-no').addEventListener('click', function () { write('denied'); hide(); });
+    d.querySelector('.ms-ck-yes').addEventListener('click', function () { write('noted'); hide(); });
   }
 
-  function inConsentRegion(cc) {
-    if (cc) return CONSENT_REGIONS.indexOf(cc) !== -1;
-    // No country available: fall back to the device time zone, and treat European
-    // zones as consent regions so nobody in them gets measured without a choice.
-    try {
-      var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
-      return /^Europe\//.test(tz);
-    } catch (e) { return false; }
-  }
-
-  function decide(cc) {
-    var v = read();
-    if (inConsentRegion(cc)) {
-      if (v === 'granted') load();
-      else if (v !== 'denied') show();
-      return;
-    }
-    load(); // outside the consent regions: no prompt, measurement runs
-  }
-
-  fetch('/cdn-cgi/trace', { credentials: 'omit' })
-    .then(function (r) { return r.text(); })
-    .then(function (txt) {
-      var m = /(?:^|\n)loc=([A-Z]{2})/.exec(txt || '');
-      decide(m ? m[1] : null);
-    })
-    .catch(function () { decide(null); });
+  load();
+  if (!read()) show();
 
   var reset = document.getElementById('ms-consent-reset');
   if (reset) reset.addEventListener('click', function () {

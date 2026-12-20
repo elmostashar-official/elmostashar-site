@@ -1,4 +1,4 @@
-# Analytics is not in the page head any more: src/static/consent.js loads it only after the visitor accepts.
+# Analytics is not in the page head: src/static/consent.js loads it on every visit, no consent gate.
 ANALYTICS_HTML = ''
 import re
 """Builds the static site into public/. Run: python3 src/build.py"""
