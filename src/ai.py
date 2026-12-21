@@ -104,7 +104,7 @@ def ai_body(L):
 </section>
 <section><h2>{g('what')}</h2><div class="grid">{feats}</div></section>
 <section><h2>{g('ex')}</h2><p class="note">{g('exd')}</p><div class="chips">{chips}</div></section>
-<section><h2>{g('tiers')}</h2><p class="note">{g('tiersd')}</p><div class="grid">{tiers}</div><p><a class="btn ghost" href="/{L}/store/account">{g('account')}</a></p></section>
+<section><h2>{g('tiers')}</h2><p class="note">{g('tiersd')}</p><div class="grid">{tiers}</div><p><a class="btn ghost" href="/{L}/account">{g('account')}</a></p></section>
 <section class="cta"><a class="btn big" href="{BOT}" target="_blank" rel="noopener">{g('cta')}</a><p class="note">{g('ctanote')}</p></section>
 </section>
 <script src="/ai.js"></script>'''

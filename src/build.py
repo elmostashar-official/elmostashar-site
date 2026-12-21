@@ -11,6 +11,8 @@ import store as ST
 import laws as LW
 import legal_roles as LR
 import sellers as SL
+
+STORE_ON = False  # the store is retired; flip to True to bring every store page back
 import detail as DT
 import hosted_atharha as ATH
 import chat as CH
@@ -126,7 +128,8 @@ def route(name):
     if stem.startswith('ep') and stem[2:].isdigit(): return '/podcast/'+stem
     if stem.startswith('post-'): return '/blog/'+stem[5:]
     if stem.startswith('author-'): return '/author/'+stem[7:]
-    if stem in ('apps','extensions','books','cart','account'): return '/store/'+stem
+    if stem=='books': return '/library/books'
+    if stem in ('apps','extensions','cart'): return '/store/'+stem
     if stem=='ai': return '/ai'
     if stem.startswith('p-'): return '/store/'+stem[2:]
     return '/'+stem
@@ -158,7 +161,7 @@ def page_html(L,name,title,body,desc=None,kind='website',ld=None,canon=None,alt_
     t=T[L]; d=desc or BRAND[L]
     ck=fn('cookies.html',L) if L in ('ar','en') else '/en/cookies/'
     cklbl=COOKIE_LBL.get(L,'Cookies')
-    nav=''.join(f'<a href="{fn(h,L)}">{x}</a>' for h,x in [('index.html',t['home']),('blog.html',t['blog']),('about.html',t['about']),('contact.html',t['contact']),('year-3.html',t['years']),('sections.html',t['sectionslabel']),('apps.html',t['apps']),('extensions.html',t['ext']),('books.html',ST.t(L,'books')),('library.html',t['lib']),('videos.html',t['videos']),('laws.html','القوانين' if L=='ar' else 'Laws'),('ai.html','AI')])+('<a href="/quiz/labor-union-law">الاختبارات</a>' if L=='ar' else '')+('<a href="/seats/">أرقام الجلوس</a>' if L=='ar' else '')
+    nav=''.join(f'<a href="{fn(h,L)}">{x}</a>' for h,x in [('index.html',t['home']),('blog.html',t['blog']),('about.html',t['about']),('contact.html',t['contact']),('year-3.html',t['years']),('sections.html',t['sectionslabel']),('library.html',t['lib']),('videos.html',t['videos']),('laws.html','القوانين' if L=='ar' else 'Laws'),('ai.html','AI')])+('<a href="/quiz/labor-union-law">الاختبارات</a>' if L=='ar' else '')+('<a href="/seats/">أرقام الجلوس</a>' if L=='ar' else '')
     sw='<details class="langs"><summary aria-label="Language">🌐 '+LANGS[L][0]+'</summary><div>'+''.join(f'<a href="{fn(name,c)}" hreflang="{c}" lang="{c}">{v[0]}</a>' for c,v in LANGS.items())+'</div></details><button type="button" class="theme" id="theme" aria-label="Light / Dark">◐</button>'
     soc=''.join(f'<a href="{u}" rel="noopener" target="_blank" aria-label="{n[L]}" title="{n[L]}">{svg(k)}</a>' for k,n,u in SOC)
     dr=LANGS[L][1]
@@ -216,9 +219,18 @@ for _a in ARTICLES:
     _slug=_a['id'][5:] if _a['id'].startswith('post-') else _a['id']
     _new=f'/ar/blog/{_slug}?id={_a["aid"]}'
     _rl.append(f'/ar/post-{_slug} {_new} 301')
-for _l in ('storepage','apps','extensions','cart','account'):
-    pass
-_rl += ['/ar/storepage /ar/store/ 301','/ar/apps /ar/store/apps 301','/ar/extensions /ar/store/extensions 301']
+# The store is gone: old store URLs point at the home page instead of 404ing.
+for _L0 in LANGS:
+    _rl.append(f'/{_L0}/store/* /{_L0}/ 301')
+    _rl.append(f'/{_L0}/storepage /{_L0}/ 301')
+    _rl.append(f'/{_L0}/apps /{_L0}/ 301')
+    _rl.append(f'/{_L0}/extensions /{_L0}/ 301')
+    _rl.append(f'/{_L0}/cart /{_L0}/ 301')
+_rl.append('/store /ar/ 301')
+_rl.append('/ar/store/account /ar/account 301')
+for _L0 in LANGS:
+    _rl.append(f'/{_L0}/account/ /{_L0}/account 301')
+    _rl.append(f'/{_L0}/library/ /{_L0}/library 301')
 # _redirects written at the end of the build, after every route has registered its redirects
 
 def _tg_card(L,p):
@@ -283,119 +295,130 @@ for L in LANGS:
         body=f'<h1>{yn}</h1><div class="tabs">{tabs}</div>'+sec('videos',v,t['vsoon'])+sec('notes','',t['nsoon'])+sec('pods',p,t['psoon'])
         if y==3: body+=f'<p class="note">{t["first"]}<a href="https://www.youtube.com/@amostashar" target="_blank" rel="noopener">{t["fulllist"]}</a></p>'
         page(L,f'year-{y}.html',yn,body); S[L].append(dict(t=yn,u=fn(f'year-{y}.html',L),k=t['section'],y=''))
-    for s,(n,d) in t['stores'].items():
-        if s=='books':
-            continue
-        want={'apps':('app',),'extensions':('ext',)}.get(s,())
-        prods=[x for x in ST.PRODUCTS if (x.get('kind') or '') in want] if want else ST.PRODUCTS
-        _idx = ST.apps_body(L,fn,prods) if s=='apps' else ST.store_index_body(L,fn,prods)
-        sbody=('<h1>'+n+'</h1><p>'+d+'</p>'+(_tg_files(L) if s=='library' else '')+_idx+f'<p class="note"><a href="{fn("cart.html",L)}">{ST.t(L,"cart")}</a></p>')
-        page(L,f'{s}.html',n,sbody); S[L].append(dict(t=n,u=fn(f'{s}.html',L),k=t['section'],y=''))
-    for _p in ST.PRODUCTS:
-        page(L,f'p-{_p["id"]}.html',ST.pick(_p['title'],L),ST.product_body(L,_p,fn),desc=ST.pick(_p['desc'],L),kind='product')
-        S[L].append(dict(t=ST.pick(_p['title'],L),u=fn(f'p-{_p["id"]}.html',L),k=t['section'],y=''))
-    _books=[x for x in ST.PRODUCTS if ST.store_of(x)=='books']
-    _bbody=(f'<h1>{ST.t(L,"books")}</h1><p>{ST.t(L,"booksintro")}</p>'
-            +ST.store_index_body(L,fn,_books)
-            +f'<p class="note"><a href="{fn("cart.html",L)}">{ST.t(L,"cart")}</a></p>'
-            +'<div class="adslot" data-surface="store" data-slot="inline" data-page="books"></div>')
-    page(L,'books.html',ST.t(L,'books'),_bbody,canon=f'/{L}/store/books/')
-    os.makedirs(OUT+f'/{L}/store/books',exist_ok=True)
-    os.replace(OUT+f'/{L}/store/books.html',OUT+f'/{L}/store/books/index.html')
-    S[L].append(dict(t=ST.t(L,'books'),u=fn('books.html',L),k=t['section'],y=''))
-    page(L,'cart.html',ST.t(L,'cart'),ST.cart_body(L,fn))
+    # library page: the Telegram files only (the store listing that used to sit
+    # under it is gone with the store)
+    _ln,_ld = t['stores']['library']
+    page(L,'library.html',_ln,f'<h1>{_ln}</h1><p>{_ld}</p>'+_tg_files(L))
+    S[L].append(dict(t=_ln,u=fn('library.html',L),k=t['section'],y=''))
+    # The store is retired. Nothing below runs: no store front, no books or apps
+    # store, no product pages, no seller pages, no cart, no catalogue or search
+    # index. src/store.py, src/sellers.py and src/products.json stay in the repo
+    # (and in git history), so flipping STORE_ON back to True restores all of it.
+    if STORE_ON:
+        for s,(n,d) in t['stores'].items():
+            if s=='books':
+                continue
+            want={'apps':('app',),'extensions':('ext',)}.get(s,())
+            prods=[x for x in ST.PRODUCTS if (x.get('kind') or '') in want] if want else ST.PRODUCTS
+            _idx = ST.apps_body(L,fn,prods) if s=='apps' else ST.store_index_body(L,fn,prods)
+            sbody=('<h1>'+n+'</h1><p>'+d+'</p>'+(_tg_files(L) if s=='library' else '')+_idx+f'<p class="note"><a href="{fn("cart.html",L)}">{ST.t(L,"cart")}</a></p>')
+            page(L,f'{s}.html',n,sbody); S[L].append(dict(t=n,u=fn(f'{s}.html',L),k=t['section'],y=''))
+        for _p in ST.PRODUCTS:
+            page(L,f'p-{_p["id"]}.html',ST.pick(_p['title'],L),ST.product_body(L,_p,fn),desc=ST.pick(_p['desc'],L),kind='product')
+            S[L].append(dict(t=ST.pick(_p['title'],L),u=fn(f'p-{_p["id"]}.html',L),k=t['section'],y=''))
+        _books=[x for x in ST.PRODUCTS if ST.store_of(x)=='books']
+        _bbody=(f'<h1>{ST.t(L,"books")}</h1><p>{ST.t(L,"booksintro")}</p>'
+                +ST.store_index_body(L,fn,_books)
+                +f'<p class="note"><a href="{fn("cart.html",L)}">{ST.t(L,"cart")}</a></p>'
+                +'<div class="adslot" data-surface="store" data-slot="inline" data-page="books"></div>')
+        page(L,'books.html',ST.t(L,'books'),_bbody,canon=f'/{L}/store/books/')
+        os.makedirs(OUT+f'/{L}/store/books',exist_ok=True)
+        os.replace(OUT+f'/{L}/store/books.html',OUT+f'/{L}/store/books/index.html')
+        S[L].append(dict(t=ST.t(L,'books'),u=fn('books.html',L),k=t['section'],y=''))
+        page(L,'cart.html',ST.t(L,'cart'),ST.cart_body(L,fn))
     page(L,'account.html',AC.tx(L,'title'),AC.account_body(L).replace('src="/account.js"',f'src="{PREFIX}/account.js"'))
     page(L,'ai.html',AI.tx(L,'title'),AI.ai_body(L).replace('src="/ai.js"',f'src="{PREFIX}/ai.js"'))
     S[L].append(dict(t=AI.tx(L,'title'),u=fn('ai.html',L),k=t['section'],y=''))
-    _sbody=f'<h1>{ST.t(L,"store")}</h1>'+ST.store_index_body(L,fn)+f'<p class="note"><a href="{fn("cart.html",L)}">{ST.t(L,"cart")}</a></p>'
-    _sbody+='<div class="adslot" data-surface="store" data-slot="inline" data-page="store"></div>'
-    page(L,'storepage.html',ST.t(L,'store'),_sbody,canon=f'/{L}/store/')
-    os.makedirs(OUT+f'/{L}/store',exist_ok=True)
-    os.replace(OUT+f'/{L}/storepage.html',OUT+f'/{L}/store/index.html')
-    _prods={'version':1,'updated':'2026-12-04','lang':L,'currency':'EGP','site':PUB,
-            'note':'Single source of truth for the catalogue. price_egp null means price on request; draft true means a placeholder product. deliverable is the file type the bot sends.',
-            'products':[{'id':_p['id'],'kind':_p['kind'],'deliverable':ST.DELIVERY.get(_p['kind'],'file'),'draft':bool(_p.get('draft')),
-                         'title':ST.pick(_p['title'],L),'description':ST.pick(_p['desc'],L),'features':ST.pick(_p['features'],L) or [],
-                         'price_egp':_p.get('price'),'currency':'EGP','url':PUB+'/'+L+route(f'p-{_p["id"]}.html')} for _p in ST.PRODUCTS]}
-    open(OUT+f'/{L}/store/products.json','w',encoding='utf-8').write(json.dumps(_prods,ensure_ascii=False,indent=2))
-    # ---- Google-shaped routes: book details per title, apps details/dev and publisher by query id ----
-    _books=[x for x in ST.PRODUCTS if ST.store_of(x)=='books']
-    _apps=[x for x in ST.PRODUCTS if x.get('kind')=='app']
-    _bslug=lambda x: (x['id'][5:] if x['id'].startswith('book-') else x['id'])
-    _bpath=lambda x: f'/store/books/details/{_bslug(x)}'
-    _bcanon=lambda x: f'{PREFIX}/{L}{_bpath(x)}?id={x["id"]}'
-    for _x in _books:
-        _others=[y for y in _books if y['id']!=_x['id']]
-        _pub=[y for y in _others if (y.get('seller') or 'ahmed-sami')==(_x.get('seller') or 'ahmed-sami')]
-        _sim=[y for y in _others if y not in _pub][:4]
-        _b=DT.book_detail_body(L,_x,fn,siblings=_sim,more_from=_pub[:4],
-                               href_of=lambda y: f'{PREFIX}/{L}{_bpath(y)}')
-        page_at(L,_bpath(_x)+'/',ST.pick(_x['title'],L),_b,desc=ST.pick(_x.get('desc'),L),kind='product',canon=_bcanon(_x))
-        S[L].append(dict(t=ST.pick(_x['title'],L),u=_bcanon(_x),k=t['section'],y=''))
-    _amap={x['id']: DT.app_detail_body(L,x,fn,siblings=[y for y in _apps if y['id']!=x['id']][:4],
-            href_of=lambda y: f'{PREFIX}/{L}/store/apps/details?id={y["id"]}',
-            dev_href=f'{PREFIX}/{L}/store/apps/dev?id={x.get("seller") or "mostashar"}') for x in _apps}
-    page_at(L,'/store/apps/details/',ST.t(L,'apps'),
-            '<div id="detail-host"></div><script type="application/json" id="ms-details">'+json.dumps(_amap,ensure_ascii=False)+
-            '</script><script type="application/json" id="ms-listtitle">'+json.dumps(ST.t(L,'apps'),ensure_ascii=False)+'</script>',
-            canon=f'{PREFIX}/{L}/store/apps/details')
-    _dmap={}
-    _pmap={}
-    for _sel in SL.SELLERS:
-        _mine_apps=[x for x in _apps if (x.get('seller') or 'ahmed-sami')==_sel['id']]
-        _mine_books=[x for x in _books if (x.get('seller') or 'ahmed-sami')==_sel['id']]
-        _nm=_sel['name']['ar'] if L=='ar' else _sel['name']['en']
-        _bio=_sel['bio']['ar'] if L=='ar' else _sel['bio']['en']
-        if 'developer' in _sel['roles']:
-            _dmap[_sel['id']]=(f'<h1>{E(_nm)}</h1><p class="meta"><span class="tag">{E(SL.ROLE["developer"]["ar"] if L=="ar" else SL.ROLE["developer"]["en"])}</span></p>'
-                               f'<p>{E(_bio)}</p>'+(ST.store_index_body(L,fn,_mine_apps) if _mine_apps else f'<p class="note">{SL.tx(L,"none")}</p>'))
-        if 'publisher' in _sel['roles']:
-            _pmap[_sel['id']]=(f'<h1>{E(_nm)}</h1><p class="meta"><span class="tag">{E(SL.ROLE["publisher"]["ar"] if L=="ar" else SL.ROLE["publisher"]["en"])}</span></p>'
-                               f'<p>{E(_bio)}</p>'+(ST.store_index_body(L,fn,_mine_books) if _mine_books else f'<p class="note">{SL.tx(L,"none")}</p>'))
-    page_at(L,'/store/apps/dev/',ST.t(L,'apps'),
-            '<div id="detail-host"></div><script type="application/json" id="ms-details">'+json.dumps(_dmap,ensure_ascii=False)+'</script>',
-            canon=f'{PREFIX}/{L}/store/apps/dev')
-    page_at(L,'/store/books/publisher/',ST.t(L,'books'),
-            '<div id="detail-host"></div><script type="application/json" id="ms-details">'+json.dumps(_pmap,ensure_ascii=False)+'</script>',
-            canon=f'{PREFIX}/{L}/store/books/publisher')
-    # store search index (one file, all three stores + seller pages)
-    _si=[]
-    for _x in ST.PRODUCTS:
-        if ST.store_of(_x)=='books': _u=f'{PREFIX}/{L}{_bpath(_x)}?id={_x["id"]}'
-        elif _x.get('kind')=='app': _u=f'{PREFIX}/{L}/store/apps/details?id={_x["id"]}'
-        else: _u=fn(f'p-{_x["id"]}.html',L)
-        _si.append(dict(t_ar=ST.pick(_x['title'],'ar'),t_en=ST.pick(_x['title'],'en'),kind=ST.kind_label(_x,L),url=_u,store=ST.store_of(_x)))
-    for _sel in SL.SELLERS:
-        for _role in _sel['roles']:
-            if _role=='developer': _u=f'{PREFIX}/{L}/store/apps/dev?id={_sel["id"]}'
-            elif _role=='publisher': _u=f'{PREFIX}/{L}/store/books/publisher?id={_sel["id"]}'
-            else: continue
-            _si.append(dict(t_ar=_sel['name']['ar']+' - '+SL.ROLE[_role]['ar'],t_en=_sel['name']['en']+' - '+SL.ROLE[_role]['en'],
-                            kind=SL.ROLE[_role]['ar'],url=_u,store='seller'))
-    _os.makedirs(OUT+'/store',exist_ok=True)
-    open(OUT+'/store/search.json','w',encoding='utf-8').write(json.dumps(_si,ensure_ascii=False))
-    # public catalogue: one normalized JSON the store API, the bots and any client read
-    _cat={'version':1,'updated':'2026-12-04','currency':'EGP','site':PUB,'lang':L,'count':len(ST.PRODUCTS),'items':[]}
-    for _x in ST.PRODUCTS:
-        _st=ST.store_of(_x)
-        _url=(f'{PREFIX}/{L}{_bpath(_x)}?id={_x["id"]}' if _st=='books' else
-              (f'{PREFIX}/{L}/store/apps/details?id={_x["id"]}' if _x.get('kind')=='app' else fn(f'p-{_x["id"]}.html',L)))
-        _cat['items'].append(dict(
-            id=_x['id'], kind=_x.get('kind'), store=_st, platform=_x.get('platform'),
-            title=_x.get('title'), description=_x.get('desc'), features=_x.get('features'),
-            price=_x.get('price'), currency='EGP', free=bool(_x.get('free') or _x.get('price')==0),
-            draft=bool(_x.get('draft')), seller=_x.get('seller') or 'ahmed-sami',
-            pages=_x.get('pages'), cover=((_x['cover'] if str(_x['cover']).startswith('http') else BASE+_x['cover']) if _x.get('cover') else None),
-            download_url=(_x['file'] if str(_x['file']).startswith('http') else BASE+_x['file']) if _x.get('file') else None,
-            url=BASE+_url))
-    open(OUT+'/store/catalogue.json','w',encoding='utf-8').write(json.dumps(_cat,ensure_ascii=False,indent=2))
-    # redirects from the old store shapes to the Google shapes
-    for _x in _books:
-        _rl.append(f'/{L}/store/{_bslug(_x)} /{L}{_bpath(_x)}?id={_x["id"]} 301')
-        _rl.append(f'/{L}/store/p-{_x["id"]} /{L}{_bpath(_x)}?id={_x["id"]} 301')
-    for _sel in SL.SELLERS:
-        if 'developer' in _sel['roles']: _rl.append(f'/{L}/seller-{_sel["id"]}-developer /{L}/store/apps/dev?id={_sel["id"]} 301')
-        if 'publisher' in _sel['roles']: _rl.append(f'/{L}/seller-{_sel["id"]}-publisher /{L}/store/books/publisher?id={_sel["id"]} 301')
+    if STORE_ON:
+        _sbody=f'<h1>{ST.t(L,"store")}</h1>'+ST.store_index_body(L,fn)+f'<p class="note"><a href="{fn("cart.html",L)}">{ST.t(L,"cart")}</a></p>'
+        _sbody+='<div class="adslot" data-surface="store" data-slot="inline" data-page="store"></div>'
+        page(L,'storepage.html',ST.t(L,'store'),_sbody,canon=f'/{L}/store/')
+        os.makedirs(OUT+f'/{L}/store',exist_ok=True)
+        os.replace(OUT+f'/{L}/storepage.html',OUT+f'/{L}/store/index.html')
+        _prods={'version':1,'updated':'2026-12-04','lang':L,'currency':'EGP','site':PUB,
+                'note':'Single source of truth for the catalogue. price_egp null means price on request; draft true means a placeholder product. deliverable is the file type the bot sends.',
+                'products':[{'id':_p['id'],'kind':_p['kind'],'deliverable':ST.DELIVERY.get(_p['kind'],'file'),'draft':bool(_p.get('draft')),
+                             'title':ST.pick(_p['title'],L),'description':ST.pick(_p['desc'],L),'features':ST.pick(_p['features'],L) or [],
+                             'price_egp':_p.get('price'),'currency':'EGP','url':PUB+'/'+L+route(f'p-{_p["id"]}.html')} for _p in ST.PRODUCTS]}
+        open(OUT+f'/{L}/store/products.json','w',encoding='utf-8').write(json.dumps(_prods,ensure_ascii=False,indent=2))
+        # ---- Google-shaped routes: book details per title, apps details/dev and publisher by query id ----
+        _books=[x for x in ST.PRODUCTS if ST.store_of(x)=='books']
+        _apps=[x for x in ST.PRODUCTS if x.get('kind')=='app']
+        _bslug=lambda x: (x['id'][5:] if x['id'].startswith('book-') else x['id'])
+        _bpath=lambda x: f'/store/books/details/{_bslug(x)}'
+        _bcanon=lambda x: f'{PREFIX}/{L}{_bpath(x)}?id={x["id"]}'
+        for _x in _books:
+            _others=[y for y in _books if y['id']!=_x['id']]
+            _pub=[y for y in _others if (y.get('seller') or 'ahmed-sami')==(_x.get('seller') or 'ahmed-sami')]
+            _sim=[y for y in _others if y not in _pub][:4]
+            _b=DT.book_detail_body(L,_x,fn,siblings=_sim,more_from=_pub[:4],
+                                   href_of=lambda y: f'{PREFIX}/{L}{_bpath(y)}')
+            page_at(L,_bpath(_x)+'/',ST.pick(_x['title'],L),_b,desc=ST.pick(_x.get('desc'),L),kind='product',canon=_bcanon(_x))
+            S[L].append(dict(t=ST.pick(_x['title'],L),u=_bcanon(_x),k=t['section'],y=''))
+        _amap={x['id']: DT.app_detail_body(L,x,fn,siblings=[y for y in _apps if y['id']!=x['id']][:4],
+                href_of=lambda y: f'{PREFIX}/{L}/store/apps/details?id={y["id"]}',
+                dev_href=f'{PREFIX}/{L}/store/apps/dev?id={x.get("seller") or "mostashar"}') for x in _apps}
+        page_at(L,'/store/apps/details/',ST.t(L,'apps'),
+                '<div id="detail-host"></div><script type="application/json" id="ms-details">'+json.dumps(_amap,ensure_ascii=False)+
+                '</script><script type="application/json" id="ms-listtitle">'+json.dumps(ST.t(L,'apps'),ensure_ascii=False)+'</script>',
+                canon=f'{PREFIX}/{L}/store/apps/details')
+        _dmap={}
+        _pmap={}
+        for _sel in SL.SELLERS:
+            _mine_apps=[x for x in _apps if (x.get('seller') or 'ahmed-sami')==_sel['id']]
+            _mine_books=[x for x in _books if (x.get('seller') or 'ahmed-sami')==_sel['id']]
+            _nm=_sel['name']['ar'] if L=='ar' else _sel['name']['en']
+            _bio=_sel['bio']['ar'] if L=='ar' else _sel['bio']['en']
+            if 'developer' in _sel['roles']:
+                _dmap[_sel['id']]=(f'<h1>{E(_nm)}</h1><p class="meta"><span class="tag">{E(SL.ROLE["developer"]["ar"] if L=="ar" else SL.ROLE["developer"]["en"])}</span></p>'
+                                   f'<p>{E(_bio)}</p>'+(ST.store_index_body(L,fn,_mine_apps) if _mine_apps else f'<p class="note">{SL.tx(L,"none")}</p>'))
+            if 'publisher' in _sel['roles']:
+                _pmap[_sel['id']]=(f'<h1>{E(_nm)}</h1><p class="meta"><span class="tag">{E(SL.ROLE["publisher"]["ar"] if L=="ar" else SL.ROLE["publisher"]["en"])}</span></p>'
+                                   f'<p>{E(_bio)}</p>'+(ST.store_index_body(L,fn,_mine_books) if _mine_books else f'<p class="note">{SL.tx(L,"none")}</p>'))
+        page_at(L,'/store/apps/dev/',ST.t(L,'apps'),
+                '<div id="detail-host"></div><script type="application/json" id="ms-details">'+json.dumps(_dmap,ensure_ascii=False)+'</script>',
+                canon=f'{PREFIX}/{L}/store/apps/dev')
+        page_at(L,'/store/books/publisher/',ST.t(L,'books'),
+                '<div id="detail-host"></div><script type="application/json" id="ms-details">'+json.dumps(_pmap,ensure_ascii=False)+'</script>',
+                canon=f'{PREFIX}/{L}/store/books/publisher')
+        # store search index (one file, all three stores + seller pages)
+        _si=[]
+        for _x in ST.PRODUCTS:
+            if ST.store_of(_x)=='books': _u=f'{PREFIX}/{L}{_bpath(_x)}?id={_x["id"]}'
+            elif _x.get('kind')=='app': _u=f'{PREFIX}/{L}/store/apps/details?id={_x["id"]}'
+            else: _u=fn(f'p-{_x["id"]}.html',L)
+            _si.append(dict(t_ar=ST.pick(_x['title'],'ar'),t_en=ST.pick(_x['title'],'en'),kind=ST.kind_label(_x,L),url=_u,store=ST.store_of(_x)))
+        for _sel in SL.SELLERS:
+            for _role in _sel['roles']:
+                if _role=='developer': _u=f'{PREFIX}/{L}/store/apps/dev?id={_sel["id"]}'
+                elif _role=='publisher': _u=f'{PREFIX}/{L}/store/books/publisher?id={_sel["id"]}'
+                else: continue
+                _si.append(dict(t_ar=_sel['name']['ar']+' - '+SL.ROLE[_role]['ar'],t_en=_sel['name']['en']+' - '+SL.ROLE[_role]['en'],
+                                kind=SL.ROLE[_role]['ar'],url=_u,store='seller'))
+        _os.makedirs(OUT+'/store',exist_ok=True)
+        open(OUT+'/store/search.json','w',encoding='utf-8').write(json.dumps(_si,ensure_ascii=False))
+        # public catalogue: one normalized JSON the store API, the bots and any client read
+        _cat={'version':1,'updated':'2026-12-04','currency':'EGP','site':PUB,'lang':L,'count':len(ST.PRODUCTS),'items':[]}
+        for _x in ST.PRODUCTS:
+            _st=ST.store_of(_x)
+            _url=(f'{PREFIX}/{L}{_bpath(_x)}?id={_x["id"]}' if _st=='books' else
+                  (f'{PREFIX}/{L}/store/apps/details?id={_x["id"]}' if _x.get('kind')=='app' else fn(f'p-{_x["id"]}.html',L)))
+            _cat['items'].append(dict(
+                id=_x['id'], kind=_x.get('kind'), store=_st, platform=_x.get('platform'),
+                title=_x.get('title'), description=_x.get('desc'), features=_x.get('features'),
+                price=_x.get('price'), currency='EGP', free=bool(_x.get('free') or _x.get('price')==0),
+                draft=bool(_x.get('draft')), seller=_x.get('seller') or 'ahmed-sami',
+                pages=_x.get('pages'), cover=((_x['cover'] if str(_x['cover']).startswith('http') else BASE+_x['cover']) if _x.get('cover') else None),
+                download_url=(_x['file'] if str(_x['file']).startswith('http') else BASE+_x['file']) if _x.get('file') else None,
+                url=BASE+_url))
+        open(OUT+'/store/catalogue.json','w',encoding='utf-8').write(json.dumps(_cat,ensure_ascii=False,indent=2))
+        # redirects from the old store shapes to the Google shapes
+        for _x in _books:
+            _rl.append(f'/{L}/store/{_bslug(_x)} /{L}{_bpath(_x)}?id={_x["id"]} 301')
+            _rl.append(f'/{L}/store/p-{_x["id"]} /{L}{_bpath(_x)}?id={_x["id"]} 301')
+        for _sel in SL.SELLERS:
+            if 'developer' in _sel['roles']: _rl.append(f'/{L}/seller-{_sel["id"]}-developer /{L}/store/apps/dev?id={_sel["id"]} 301')
+            if 'publisher' in _sel['roles']: _rl.append(f'/{L}/seller-{_sel["id"]}-publisher /{L}/store/books/publisher?id={_sel["id"]} 301')
 
     body=f'<h1>{t["author"]}</h1><p>{t["authorbio"]}</p><h2>{t["content"]}</h2><div class="grid">'+''.join(card(L,f'video-{x[0]}.html',vt(x),t['video'],th(x[0])) for x in V)+'</div>'
     page(L,AUTHOR_ID+'.html',t['author'],body); S[L].append(dict(t=t['author'],u=fn(AUTHOR_ID+'.html',L),k=t['authorlabel'],y=''))
@@ -463,29 +486,30 @@ for L in LANGS:
                   f'<h1>{E(tt)}</h1><p class="meta">{LR.UPD["ar"] if L=="ar" else LR.UPD["en"]}</p>{secs}</article>')
             page(L,'legal-'+rk+'-'+which+'.html',tt,body,tt)
             S[L].append(dict(t=tt,u=fn('legal-'+rk+'-'+which+'.html',L),k=t['section'],y=''))
-    # seller pages: one per (seller, role) - developer, publisher, merchant
-    for sel in SL.SELLERS:
-        for role in sel['roles']:
-            store_key = SL.ROLE[role]['store']
-            mine = [p for p in ST.PRODUCTS if ST.store_of(p) == store_key
-                    and (p.get('seller') or 'ahmed-sami') == sel['id']]
-            rn = SL.ROLE[role]['ar'] if L=='ar' else SL.ROLE[role]['en']
-            sn = sel['name']['ar'] if L=='ar' else sel['name']['en']
-            bio = sel['bio']['ar'] if L=='ar' else sel['bio']['en']
-            listing = ST.store_index_body(L, fn, mine) if mine else f'<p class="note">{SL.tx(L,"none")}</p>'
-            _dl = [p for p in mine if p.get('file')]
-            if _dl:
-                _rows = ''.join(
-                    f'<li><a href="{E(p["file"])}" download>{E(ST.pick(p["title"], L))}</a>'
-                    + (f' <span class="note">({p["pages"]} ' + ST.t(L,'pages') + ')</span>' if p.get('pages') else '')
-                    + '</li>' for p in _dl)
-                listing = ('<h3>' + ST.t(L,'download') + '</h3><ul class="dllist">' + _rows + '</ul>') + listing
-            body = (f'<article class="art" lang="{"ar" if L=="ar" else "en"}" dir="{"rtl" if L=="ar" else "ltr"}">'
-                    f'<nav class="crumb"><a href="{home}">{t["home"]}</a> / <a href="{fn(SL.ROLE[role]["store"]+".html",L)}">{E(SL.STORE[store_key]["ar"] if L=="ar" else SL.STORE[store_key]["en"])}</a></nav>'
-                    f'<h1>{E(sn)}</h1><p class="meta"><span class="tag">{E(rn)}</span> · {SL.tx(L,"since")} {sel["since"]}</p>'
-                    f'<h2>{SL.tx(L,"bio")}</h2><p>{E(bio)}</p><h2>{SL.tx(L,"items")}</h2>{listing}</article>')
-            page(L,'seller-'+sel['id']+'-'+role+'.html',sn+' - '+rn,body,bio)
-            S[L].append(dict(t=sn+' - '+rn,u=fn('seller-'+sel['id']+'-'+role+'.html',L),k=t['section'],y=''))
+    if STORE_ON:
+        # seller pages: one per (seller, role) - developer, publisher, merchant
+        for sel in SL.SELLERS:
+            for role in sel['roles']:
+                store_key = SL.ROLE[role]['store']
+                mine = [p for p in ST.PRODUCTS if ST.store_of(p) == store_key
+                        and (p.get('seller') or 'ahmed-sami') == sel['id']]
+                rn = SL.ROLE[role]['ar'] if L=='ar' else SL.ROLE[role]['en']
+                sn = sel['name']['ar'] if L=='ar' else sel['name']['en']
+                bio = sel['bio']['ar'] if L=='ar' else sel['bio']['en']
+                listing = ST.store_index_body(L, fn, mine) if mine else f'<p class="note">{SL.tx(L,"none")}</p>'
+                _dl = [p for p in mine if p.get('file')]
+                if _dl:
+                    _rows = ''.join(
+                        f'<li><a href="{E(p["file"])}" download>{E(ST.pick(p["title"], L))}</a>'
+                        + (f' <span class="note">({p["pages"]} ' + ST.t(L,'pages') + ')</span>' if p.get('pages') else '')
+                        + '</li>' for p in _dl)
+                    listing = ('<h3>' + ST.t(L,'download') + '</h3><ul class="dllist">' + _rows + '</ul>') + listing
+                body = (f'<article class="art" lang="{"ar" if L=="ar" else "en"}" dir="{"rtl" if L=="ar" else "ltr"}">'
+                        f'<nav class="crumb"><a href="{home}">{t["home"]}</a> / <a href="{fn(SL.ROLE[role]["store"]+".html",L)}">{E(SL.STORE[store_key]["ar"] if L=="ar" else SL.STORE[store_key]["en"])}</a></nav>'
+                        f'<h1>{E(sn)}</h1><p class="meta"><span class="tag">{E(rn)}</span> · {SL.tx(L,"since")} {sel["since"]}</p>'
+                        f'<h2>{SL.tx(L,"bio")}</h2><p>{E(bio)}</p><h2>{SL.tx(L,"items")}</h2>{listing}</article>')
+                page(L,'seller-'+sel['id']+'-'+role+'.html',sn+' - '+rn,body,bio)
+                S[L].append(dict(t=sn+' - '+rn,u=fn('seller-'+sel['id']+'-'+role+'.html',L),k=t['section'],y=''))
     # assistive sections
     for key,sec in SECTIONS.items():
         rows=''
@@ -549,7 +573,6 @@ for L in LANGS:
     hp=''.join(card(L,e['slug']+'.html',et(e),t['podcast']) for e in eps[:4])
     fy=''.join(f'<a class="ycard" href="{fn(f"year-{k}.html",L)}">{v}</a>' for k,v in t['yrs'].items())
     hb=''.join(card(L,p['id']+'.html',p[L]['t'],p[L]['d'],th(p['vid'])) for p in POSTS)
-    st=''.join(f'<a href="{fn(s+".html",L)}"><b>{n}</b><span>{t["home_stores"]}</span></a>' for s,(n,d) in t['stores'].items())
     tc=''.join(f'<a class="ycard" href="{fn(k+".html",L)}">{v["name"][L]}</a>' for k,v in SECTIONS.items())
     body=f'''<section class="hero"><h1>{t['name']}</h1><p class="slogan">{t['slogan']}</p><p>{t['tagline']}</p><p class="sub">{t['tag2']}</p>
 <form class="sbox big" action="{fn('search.html',L)}" method="get"><input type="search" name="q" placeholder="{t['ph2']}" aria-label="{t['search']}"><button>{t['search']}</button></form></section>
@@ -559,7 +582,7 @@ for L in LANGS:
 <section><h2>{t['podsec']}</h2><div class="grid">{hp}</div><p><a href="{fn('year-3.html',L)}#pods">{t['allp']}</a></p></section>
 <section><h2>{t['blog']}</h2><div class="grid">{hb}</div><p><a href="{fn('blog.html',L)}">{t['blog']} {ARW(L)}</a></p></section>
 <section><h2>{t['sectionslabel']}</h2><div class="years">{tc}</div><p><a href="{fn('sections.html',L)}">{t['sectionslabel']} {ARW(L)}</a></p></section>
-<section class="stores">{st}</section>'''
+'''
     page(L,'index.html',t['home'],body)
     page(L,'search.html',t['search'],f'<h1>{t["search"]}</h1><div id="results" data-src="{PREFIX}/search-{L}.json" data-res="{t["results"]}" data-empty="{t["typeq"]}"></div>')
     json.dump(S[L],open(OUT+f'/search-{L}.json','w',encoding='utf-8'),ensure_ascii=False)
@@ -703,7 +726,7 @@ for _f in ('index.html', 'icon.svg', 'icon-192.png', 'icon-512.png', 'maskable-5
 
 _W = 'https://mostashar-bots.elmostashar-official.workers.dev/dl/'
 _path_rl = [
-    '/store /ar/store 302',
+
     '/desktop/download /desktop/ 302',
     '/desktop/download/windows ' + _W + 'MostasharDesktop-0.4.exe 302',
     '/desktop/download/linux ' + _W + 'MostasharDesktop-0.4-linux 302',
