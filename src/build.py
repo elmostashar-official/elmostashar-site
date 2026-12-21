@@ -226,6 +226,8 @@ for _L0 in LANGS:
     _rl.append(f'/{_L0}/apps /{_L0}/ 301')
     _rl.append(f'/{_L0}/extensions /{_L0}/ 301')
     _rl.append(f'/{_L0}/cart /{_L0}/ 301')
+    _rl.append(f'/{_L0}/seller-* /{_L0}/ 301')
+    _rl.append(f'/{_L0}/p-* /{_L0}/ 301')
 _rl.append('/store /ar/ 301')
 _rl.append('/ar/store/account /ar/account 301')
 for _L0 in LANGS:
