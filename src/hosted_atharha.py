@@ -98,7 +98,7 @@ footer.site{{border-top:1px solid var(--line);background:#fff;padding:22px 0;col
 </div></header>
 <main><div class="wrap">{body}<div class="adslot" data-surface="store" data-slot="inline" data-page="atharha"></div></div></main>
 <footer class="site"><div class="wrap">
-  <p>{E(NAME)} - موقع مستضاف على بنية المستشار. <a href="/ar/store/">المتجر</a></p>
+  <p>{E(NAME)} - موقع مستضاف على بنية المستشار.</p>
 </div></footer>
 <script src="/ads.js" defer></script>
 <script defer src="https://elmostashar-stats.pages.dev/b.js"></script>
@@ -139,7 +139,7 @@ def pages():
   <div class="card"><div class="ph">صورة</div><h3>منتج يدوي ٣</h3><p class="lead">الوصف - محتاج النص</p><p><b>السعر:</b> محتاج</p></div>
   <div class="card"><div class="ph">صورة</div><h3>منتج يدوي ٤</h3><p class="lead">الوصف - محتاج النص</p><p><b>السعر:</b> محتاج</p></div>
 </div>
-<p><a class="btn" href="/ar/seller-atharha-merchant">صفحة البيع على المتجر</a></p>'''
+'''
     about = f'''
 <h1>الحكاية <span class="badge">{E(PH)}</span></h1>
 <div class="ph">نص الحكاية الكامل - محتاجينه من صاحب المشروع</div>
